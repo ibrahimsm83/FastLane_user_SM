@@ -32,11 +32,12 @@ class CustomTitleDesWidget extends StatelessWidget {
         Visibility(
           visible:isDes,
           child: Padding(
-            padding: const EdgeInsets.only(top: 19,left: 25),
+            padding: const EdgeInsets.only(top: 19,left: 21,right: 21),
             child: Text(
               description,
+              textAlign: TextAlign.center,
               style: getlightStyle(
-                color: ColorManager.kWhiteColor,
+                color: ColorManager.kSubtitleTextColor,
                 fontSize: 16,
                 lineHeight: 20,
               ),

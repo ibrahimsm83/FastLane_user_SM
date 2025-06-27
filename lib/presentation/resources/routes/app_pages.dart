@@ -24,50 +24,15 @@ class AppPages {
       name: AppRoutes.kSignupScreen,
       page: () => SignupScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kResetPasswordScreen,
- //      page: () => ResetPasswordScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kSignupScreen,
- //      page: () => SignupScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kDateOfBirthAndGenderScreen,
- //      page: () => DateOfBirthAndGenderScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kAboutMeScreen,
- //      page: () => AboutMeScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kWhatElseMakesYouScreen,
- //      page: () => WhatElseMakesYouScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kSelectMeetupOptionScreen,
- //      page: () => SelectMeetupOptionScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kPlatonicRelationshipPage,
- //      page: () => PlatonicRelationshipPage(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kLifeStyleHabitScreen,
- //      page: () => LifeStyleHabitScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kAddYourRecentPictureScreen,
- //      page: () => AddYourRecentPictureScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kWhoIWantToDateScreen,
- //      page: () => WhoIWantToDate(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kWhereAreYouFromScreen,
- //      page: () => WhereAreYouFromScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kOtpSendScreen,
+      page: () => OtpSendScreen(),
+    ),
+       GetPage(
+      name: AppRoutes.kOtpVerifyScreen,
+      page: () => OtpVerifyScreen(),
+    ),
+
  //    GetPage(
  //      name: AppRoutes.kHomeScreen,
  //      page: () => HomeScreen(),

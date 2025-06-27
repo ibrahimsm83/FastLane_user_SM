@@ -11,10 +11,6 @@ class ImageAssets {
   static const String kAppSplashIcon = "$ICON_PATH/appIcon.svg";
   static const String kAppLogoIcon = "$ICON_PATH/appLogo.svg";
 
-
-
-
-
   ///Login
   static const String mail = "$ICON_PATH/mail.svg";
   static const String kGoogleIcon = "$ICON_PATH/google.svg";
@@ -25,6 +21,7 @@ class ImageAssets {
 
   ///Signup
   static const String kLock = "$ICON_PATH/lock.svg";
+  static const String kLocation = "$ICON_PATH/location.svg";
   static const String kPhone = "$ICON_PATH/phone.svg";
   static const String kUser = "$ICON_PATH/user.svg";
   static const String kEmailIcon = "$ICON_PATH/emailIcon.svg";

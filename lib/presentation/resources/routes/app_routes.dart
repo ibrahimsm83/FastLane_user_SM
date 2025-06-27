@@ -5,8 +5,8 @@ class AppRoutes {
   static const String kOnboardingScreen= '/OnboardingScreen';
   static const String kOnboardingWelcomeScreen= '/OnboardingWelcomeScreen';
   static const String kLogin = '/login';
-  // static const String passwordRecovery = '/PasswordRecoveryScreen';
-  // static const String kOtpVerifyScreen = '/OtpVerifyScreen';
+  static const String kOtpSendScreen= '/OtpSendScreen';
+  static const String kOtpVerifyScreen = '/OtpVerifyScreen';
   // static const String kResetPasswordScreen = '/ResetPasswordScreen';
   static const String kSignupScreen = '/SignupScreen';
   // static const String kDateOfBirthAndGenderScreen = '/DateOfBirthAndGenderScreen';

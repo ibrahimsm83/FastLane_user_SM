@@ -32,11 +32,11 @@ class AppStrings {
   static const String kDontHaveAnAccount = "Don’t have an account?";
 
   ///Signup
-  static const String fullName = "Full Name";
+  static const String kFullName = "Full Name";
   static const String kPhoneNumber = "Phone Number";
   static const String kAddress = "Address";
   static const String signUPC = "SIGN UP";
-  static const String youHaveAnAccount = "Already have an account?\t";
+  static const String kAlreadyHaveAn = "Already have an account?\t";
 
   ///Forgot Password
   static const String kPasswordRecovery = "Password Recovery";
@@ -44,12 +44,16 @@ class AppStrings {
   static const String kForgotPasswordWithTill= "Forgot Password!";
   static const String kEnterYourEmail = "Enter email address to get a verification code";
 
+   ///OtpSendScreen
+
+  static const String  kEnterEmailAddressToGetA= "Enter email address to get a verification code";
+
   ///Otp verify Code
   static const String  kOTP= "OTP!";
   static const String kContinue= "Continue";
   static const String resendCode = "Resend";
-  static const String kDontReceiveCode = "Don't Receive Code?";
-  static const String verifyCodeDesc = "Please check your email for verification code.Your code is 6 digits in length";
+  static const String kDonReceiveCode = "Don't Receive Code?";
+  static const String kPleaseCheckYourEmail = "Please check your email for verification code.Your code is 6 digits in length";
 
   ///Change password
   static const String kResetPassword = "Reset Password!";
@@ -69,8 +73,9 @@ class AppStrings {
   static const String otpCode = "Otp Code";
   static const String otpValidator = "Please fill all Fields";
   static const String enterEmailAddress = "Enter email address";
-  static const String enterfullName = "Enter full name";
-  static const String enterPhoneNumer = "Enter phone number";
+  static const String enterFullName = "Enter full name";
+  static const String enterPhoneNumber = "Enter phone number";
+  static const String enterYourAddress = "Enter your address";
   static const String enterConfirmPassword = "Enter Confirm Password ";
   static const String enterPassword = "Enter Password";
   static const String passwordNotMatched = "Password not matched";

@@ -21,6 +21,9 @@ class ColorManager {
   static Color kBorderColor = const Color(0xffC5C6CC);
   static Color kGreyColor = const Color(0xffB5B5C3);
   static Color kHintTextColor = const Color(0xff4C4C4C);
+  static Color kSubtitleTextColor = const Color(0xff948B94);
+
+
   static Color kLightBlackColor = const Color(0xff5F5F6B);
   static Color kGreenColor = const Color(0xff1CA046);
   static Color kBrownColor = const Color(0xffC07547);

@@ -12,7 +12,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-
   final _formKey = GlobalKey<FormState>();
   FocusNode node = FocusNode();
   final _emailController = TextEditingController();
@@ -58,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
                           child: AppLogoView(),
                         ),
                         SizedBox(height: 25),
-                        CustomTitleDesWidget(title: AppStrings.kSignIn,),
+                        CustomTitleDesWidget(title: AppStrings.kSignIn),
                         SizedBox(height: 45),
                         CustomeTextFormField(
                           hintText: AppStrings.kEmailHintText,
@@ -97,14 +96,21 @@ class _LoginPageState extends State<LoginPage> {
                         // SizedBox(height: 10),
                         Align(
                           alignment: Alignment.topRight,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 20,right: 22,bottom: 20),
-                            child: Text(
-                              AppStrings.kForgotPassword,
-                              style: getsemiboldStyle(
-                                color: ColorManager.primary,
-                                fontSize: AppSize.s14,
-                                lineHeight: 11,
+                          child: GestureDetector(
+                            onTap: () => Get.toNamed(AppRoutes.kOtpSendScreen),
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                top: 20,
+                                right: 22,
+                                bottom: 20,
+                              ),
+                              child: Text(
+                                AppStrings.kForgotPassword,
+                                style: getsemiboldStyle(
+                                  color: ColorManager.primary,
+                                  fontSize: AppSize.s14,
+                                  lineHeight: 11,
+                                ),
                               ),
                             ),
                           ),
@@ -146,8 +152,7 @@ class _LoginPageState extends State<LoginPage> {
                         BottomTextSpan(
                           text1: AppStrings.kDontHaveAnAccount,
                           text2: AppStrings.kSignup,
-                          onTap: ()=>Get.toNamed(AppRoutes.kSignupScreen),
-
+                          onTap: () => Get.toNamed(AppRoutes.kSignupScreen),
                         ),
                         SizedBox(height: 10),
                       ],
