@@ -6,3 +6,4 @@ export 'Auth/login_screen/login_screen.dart';
 export 'Auth/signup_screen/signup_screen.dart';
 export 'Auth/forgot_password/otp_send_screen.dart';
 export 'Auth/forgot_password/otp_verify_screen.dart';
+export 'Auth/change_reset_password/change_or_reset_password_screen.dart';

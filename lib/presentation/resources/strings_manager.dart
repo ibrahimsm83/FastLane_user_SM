@@ -39,7 +39,7 @@ class AppStrings {
   static const String kAlreadyHaveAn = "Already have an account?\t";
 
   ///Forgot Password
-  static const String kPasswordRecovery = "Password Recovery";
+  // static const String kResetPassword= "Reset Password!";
   static const String kChangedPassword = "Changed Password";
   static const String kForgotPasswordWithTill= "Forgot Password!";
   static const String kEnterYourEmail = "Enter email address to get a verification code";
@@ -60,7 +60,8 @@ class AppStrings {
   static const String kNewPassword = "New Password";
   static const String kConfirmNewPassword= "Confirm New Password";
   static const String kUpdate= "Update";
-
+  static const String kChangePassword= "Change Password";
+  static const String kUpdatePassword= "Update Password";
   static const String kPasswordDidNotMatch= "Password did'nt match";
 
   ///Custom Dialogs

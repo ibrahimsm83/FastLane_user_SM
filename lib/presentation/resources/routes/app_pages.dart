@@ -32,6 +32,10 @@ class AppPages {
       name: AppRoutes.kOtpVerifyScreen,
       page: () => OtpVerifyScreen(),
     ),
+   GetPage(
+      name: AppRoutes.kChangeOrResetPasswordScreen,
+      page: () => ChangeOrResetPasswordScreen(),
+    ),
 
  //    GetPage(
  //      name: AppRoutes.kHomeScreen,

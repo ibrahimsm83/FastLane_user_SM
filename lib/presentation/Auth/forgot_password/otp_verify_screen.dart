@@ -160,9 +160,9 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                             snackBar("OTP Verified!!");
                           },
                         );
-                        // Get.toNamed(AppRoutes.kResetPasswordScreen,
-                        //   arguments: {'isChangePassword': false},
-                        // );
+                        Get.toNamed(AppRoutes.kChangeOrResetPasswordScreen,
+                          arguments: {'isChangePassword': false},
+                        );
 
                       }
                     },
