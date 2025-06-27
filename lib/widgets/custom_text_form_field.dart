@@ -8,7 +8,7 @@ class CustomeTextFormField extends StatefulWidget {
   double horizontalMergin;
   bool readOnly ;
   int maxLines;
-  Color fillColor;
+  Color? fillColor;
   TextInputType? keyboardType;
   TextEditingController? controller;
   Widget? suffixIcon;
@@ -20,7 +20,7 @@ class CustomeTextFormField extends StatefulWidget {
     this.hintText,
     this.validator,
     this.readOnly=false,
-    this.fillColor = Colors.white,
+    this.fillColor ,
     this.keyboardType,
     this.focusNode,
     this.maxLines = 1,
@@ -56,29 +56,31 @@ class _CustomeTextFormFieldState extends State<CustomeTextFormField> {
         focusNode: widget.focusNode,
         controller: widget.controller,
         maxLines: widget.maxLines,
-        style: getRegularStyle(color: ColorManager.textInputColor),
+        style: getRegularStyle(color: ColorManager.kWhiteColor),
         decoration: InputDecoration(
           filled: true,
           errorMaxLines: 2,
           //isCollapsed: true,
-          fillColor: widget.fillColor,
-          hintText: widget.hintText,
+          fillColor: widget.fillColor??ColorManager.kTextFieldFillColor,
+          labelText: widget.hintText,
+          //hintText: widget.hintText,
           prefixIcon: widget.prefixIcon ?? null,
-          hintStyle: getlightStyle(color: ColorManager.kHintTextColor,),
+          labelStyle: getlightStyle(color: ColorManager.kHintTextColor,),
+          //hintStyle: getlightStyle(color: ColorManager.kHintTextColor,),
           contentPadding: const EdgeInsets.fromLTRB(14, 14.0, 14.0, 14.0),
           enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(0.0),
+              borderRadius: BorderRadius.circular(10.0),
               borderSide:
-              BorderSide(color: ColorManager.kBorderColor, width: 1.5)),
+              BorderSide(color: ColorManager.kHintTextColor, width: 1.5)),
           focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(0.0),
+              borderRadius: BorderRadius.circular(10.0),
               borderSide:
-              BorderSide(color: ColorManager.kBorderColor, width: 1.5)),
+              BorderSide(color: ColorManager.kHintTextColor, width: 1.5)),
           focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(0.0),
+              borderRadius: BorderRadius.circular(10.0),
               borderSide: BorderSide(color: ColorManager.primary, width: 1.5)),
           errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(0.0),
+              borderRadius: BorderRadius.circular(10.0),
               borderSide: BorderSide(color: ColorManager.kRedColor, width: 1.5)),
           suffixIcon: widget.suffixIcon ??
               Visibility(

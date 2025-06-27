@@ -5,6 +5,7 @@ class ColorManager {
   static Color primaryDark = const Color(0xffD69E0D);
   static Color secondary = const Color(0xffF2DC6C);
   static Color kAppBlackColor = const Color(0xff191A1F);
+  static Color kTextFieldFillColor = const Color(0xff202020);
 
 
 
@@ -19,7 +20,7 @@ class ColorManager {
   static Color kRedColor = Color(0xffFF0000);
   static Color kBorderColor = const Color(0xffC5C6CC);
   static Color kGreyColor = const Color(0xffB5B5C3);
-  static Color kHintTextColor = const Color(0xff8F9098);
+  static Color kHintTextColor = const Color(0xff4C4C4C);
   static Color kLightBlackColor = const Color(0xff5F5F6B);
   static Color kGreenColor = const Color(0xff1CA046);
   static Color kBrownColor = const Color(0xffC07547);

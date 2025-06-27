@@ -44,7 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 padding: EdgeInsets.symmetric(
                     horizontal: AppSize.sizeWidth(context) * 0.2),
                 child: SvgPicture.asset(
-                  ImageAssets.kAppLogoIcon,
+                  ImageAssets.kAppSplashIcon,
                 ),
               ),
             ),

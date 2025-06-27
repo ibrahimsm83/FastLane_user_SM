@@ -12,18 +12,18 @@ class AppPages {
       name: AppRoutes.kOnboardingScreen,
       page: () => OnboardingScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.passwordRecovery,
- //      page: () => PasswordRecoveryScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.login,
- //      page: () => LoginPage(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kOtpVerifyScreen,
- //      page: () => OtpVerifyScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kOnboardingWelcomeScreen,
+      page: () => OnBoardingWelcomeScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.kLogin,
+      page: () => LoginPage(),
+    ),
+    GetPage(
+      name: AppRoutes.kSignupScreen,
+      page: () => SignupScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kResetPasswordScreen,
  //      page: () => ResetPasswordScreen(),

@@ -26,14 +26,14 @@ class BottomTextSpan extends StatelessWidget {
         text: TextSpan(
           text: text1,
           style: getRegularStyle(
-            color: ColorManager.kGreyColor,
+            color: ColorManager.kHintTextColor,
             fontSize:AppSize.s16,
           ),
           children: [
             TextSpan(
               text: text2,
               style: TextStyle(
-                color: ColorManager.secondary,
+                color: ColorManager.primaryDark,
                 decoration: TextDecoration.underline,
                 fontFamily: FontConstants.fontFamily,
                 fontWeight: FontWeightManager.bold,

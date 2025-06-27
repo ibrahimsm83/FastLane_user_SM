@@ -12,7 +12,7 @@ class CustomPrefixIcon extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12.0),
       child: SvgPicture.asset(iconPath,
-          color: ColorManager.primary), // Replace with your custom icon asset
+          color: ColorManager.primaryDark), // Replace with your custom icon asset
     );
   }
 }

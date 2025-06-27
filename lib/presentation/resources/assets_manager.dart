@@ -8,7 +8,8 @@ class ImageAssets {
   static const String kOnboardingImage1 = "$IMAGE_PATH/LoadingUserImage.png";
   static const String kOnboardingImage2 = "$IMAGE_PATH/LoadingUserImage1.png";
   //Svg icons
-  static const String kAppLogoIcon = "$ICON_PATH/appIcon.svg";
+  static const String kAppSplashIcon = "$ICON_PATH/appIcon.svg";
+  static const String kAppLogoIcon = "$ICON_PATH/appLogo.svg";
 
 
 

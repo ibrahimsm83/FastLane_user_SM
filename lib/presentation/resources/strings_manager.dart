@@ -18,7 +18,8 @@ class AppStrings {
   ///Login
   static const String kEmail = "Email";
   static const String kSignIn= "Sign In";
-  static const String kSignup = "\tSign Up";
+  static const String kLogIn= "Log in";
+  static const String kSignup = "\tSignup";
   static const String kPassword = "Password";
   static const String kRememberMe = "Remember Me";
   static const String kEmailHintText = "Enter Email";
