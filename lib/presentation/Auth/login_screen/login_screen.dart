@@ -124,7 +124,7 @@ class _LoginPageState extends State<LoginPage> {
                               if (_formKey.currentState!.validate()) {
                                 print(_emailController.text);
                                 print(_passwordController.text);
-                                // Get.offAllNamed(AppRoutes.kHomeScreen);
+                                 Get.offAllNamed(AppRoutes.kDashboardScreen);
                                 CustomSnacksBar.showSnackBar(
                                   context,
                                   "Login Successfully",

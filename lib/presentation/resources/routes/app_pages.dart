@@ -37,10 +37,10 @@ class AppPages {
       page: () => ChangeOrResetPasswordScreen(),
     ),
 
- //    GetPage(
- //      name: AppRoutes.kHomeScreen,
- //      page: () => HomeScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kDashboardScreen,
+      page: () => DashboardScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kEditProfileScreen,
  //      page: () => EditProfileScreen(),

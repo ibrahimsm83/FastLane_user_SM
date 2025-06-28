@@ -9,6 +9,7 @@ class AppRoutes {
   static const String kOtpVerifyScreen = '/OtpVerifyScreen';
   static const String kChangeOrResetPasswordScreen = '/ChangeOrResetPasswordScreen';
   static const String kSignupScreen = '/SignupScreen';
+  static const String kDashboardScreen= '/DashboardScreen';
   // static const String kDateOfBirthAndGenderScreen = '/DateOfBirthAndGenderScreen';
   // static const String kAboutMeScreen = '/AboutMeScreenScreen';
   // static const String kWhatElseMakesYouScreen= '/WhatElseMakesYouScreen';
@@ -18,7 +19,7 @@ class AppRoutes {
   // static const String kAddYourRecentPictureScreen= '/AddYourRecentPictureScreen';
   // static const String kWhoIWantToDateScreen= '/WhoIWantToDateScreen';
   // static const String kWhereAreYouFromScreen= '/WhereAreYouFromScreen';
-  // static const String kHomeScreen= '/HomeScreen';
+
   // static const String kEditProfileScreen= '/EditProfileScreen';
   // static const String kDatingFilterScreen= '/DatingFilterScreen';
   // static const String kProfileDetailsScreen= '/ProfileDetailsScreen';

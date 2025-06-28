@@ -70,6 +70,14 @@ class AppStrings {
   static const String kPasswordUpdatedSuccessfully = "Password updated successfully.!";
 
 
+  ///Home
+  static const String kHome= "Home";
+  static const String kMyTickets= "My Tickets";
+  static const String kFavorites= "Favorites";
+  static const String kNotifications= "Notifications";
+  static const String kSearchClubs= "Search clubs";
+
+
   ///Validator
   static const String otpCode = "Otp Code";
   static const String otpValidator = "Please fill all Fields";

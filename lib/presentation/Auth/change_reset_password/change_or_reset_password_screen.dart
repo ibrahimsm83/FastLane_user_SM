@@ -144,6 +144,38 @@ class _ChangeOrResetPasswordScreenState extends State<ChangeOrResetPasswordScree
                             text:widget.isChangePassword?AppStrings.kChangePassword :AppStrings.kUpdate,
                             onTap: () {
                               if (_formKey.currentState!.validate()) {
+                                showDialog(
+                                  context: context,
+                                  builder: (_) => CustomConfirmationDialog(
+                                    icon: Icons.check,
+                                    iconBackgroundColor: Colors.amber,
+                                    title: 'Successfully!',
+                                    message: 'Password updated successfully.',
+                                    primaryButtonText: 'Ok',
+                                    onPrimaryPressed: () {
+                                      Navigator.pop(context);
+                                      Get.offAllNamed(AppRoutes.kLogin);
+                                      },
+                                  ),
+                                );
+                                // showDialog(
+                                //   context: context,
+                                //   builder: (_) => CustomConfirmationDialog(
+                                //     icon: Icons.delete,
+                                //     iconBackgroundColor: Colors.amber,
+                                //     title: 'Delete Account!',
+                                //     message: 'Are you sure you want to delete your account?',
+                                //     primaryButtonText: 'Yes',
+                                //     onPrimaryPressed: () {
+                                //       // Delete logic
+                                //     },
+                                //     secondaryButtonText: 'No',
+                                //     onSecondaryPressed: () {
+                                //       Navigator.pop(context);
+                                //     },
+                                //   ),
+                                // );
+
 
                               }
                             },

@@ -19,7 +19,7 @@ class ColorManager {
   // static Color kRedColor = Colors.red;
   static Color kRedColor = Color(0xffFF0000);
   static Color kBorderColor = const Color(0xffC5C6CC);
-  static Color kGreyColor = const Color(0xffB5B5C3);
+  static Color kGreyColor = const Color(0xffa8a8a8);
   static Color kHintTextColor = const Color(0xff4C4C4C);
   static Color kSubtitleTextColor = const Color(0xff948B94);
 

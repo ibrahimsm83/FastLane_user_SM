@@ -26,6 +26,21 @@ class ImageAssets {
   static const String kUser = "$ICON_PATH/user.svg";
   static const String kEmailIcon = "$ICON_PATH/emailIcon.svg";
 
+  ///Home
+
+  static const String kHome= "$ICON_PATH/home.svg";
+  static const String kHomeBlack= "$ICON_PATH/homeBlack.svg";
+  static const String kSearchIcon= "$ICON_PATH/searchIcon.svg";
+  static const String kSideManu= "$ICON_PATH/sideManue.svg";
+
+  static const String kFavourite= "$ICON_PATH/favourite.svg";
+  static const String kFavouriteBlack= "$ICON_PATH/favourite_black.svg";
+
+  static const String kMyTickets= "$ICON_PATH/my_tickets.svg";
+  static const String kMyTicketsBlack= "$ICON_PATH/my_tickets_black.svg";
+
+  static const String kNotification= "$ICON_PATH/notification.svg";
+  static const String kNotificationBlack= "$ICON_PATH/notification_black.svg";
 
    
 }
