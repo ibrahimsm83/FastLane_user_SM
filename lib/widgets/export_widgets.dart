@@ -10,4 +10,5 @@ export 'custom_sufix_icon.dart';
 export 'custom_snackbar.dart';
 export 'custom_confirmation_dialog.dart';
 export 'animated_drawer_container.dart';
+export 'top_icon_multiline_field.dart';
 // export 'custom_dialogbox.dart';

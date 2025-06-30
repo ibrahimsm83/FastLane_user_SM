@@ -60,6 +60,7 @@ class _CustomeTextFormFieldState extends State<CustomeTextFormField> {
         decoration: InputDecoration(
           filled: true,
           errorMaxLines: 2,
+          alignLabelWithHint: true,  // important for multiline alignment
           //isCollapsed: true,
           fillColor: widget.fillColor??ColorManager.kTextFieldFillColor,
           labelText: widget.hintText,

@@ -11,7 +11,7 @@ class AppRoutes {
   static const String kSignupScreen = '/SignupScreen';
   static const String kDashboardScreen= '/DashboardScreen';
   static const String kAboutUsScreen= '/AboutUsScreen';
-  // static const String kAboutMeScreen = '/AboutMeScreenScreen';
+  static const String kContactUsScreen = '/ContactUsScreen';
   // static const String kWhatElseMakesYouScreen= '/WhatElseMakesYouScreen';
   // static const String kSelectMeetupOptionScreen= '/SelectMeetupOptionScreen';
   // static const String kPlatonicRelationshipPage= '/PlatonicRelationshipPage';

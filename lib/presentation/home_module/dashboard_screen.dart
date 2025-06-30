@@ -30,115 +30,135 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return AnimatedDrawerContainer(
-        key: _drawerKey,
-        drawerContent: CustomDrawer(
-          onClose: () {
-            _drawerKey.currentState?.closeDrawer();
-          },
-          userName: "harrisonjack 235",
-          userEmail: "harrisonjack@email.com",
-          profileImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnVnTc-yabKHd9ZBsEXbqnumpa-FYUlS2RWLb2w9kocKd3LNb14pVr0UTs_XR3S0ENGiM&usqp=CAU",
-          onMenuSelected: (menuKey) {
-            _drawerKey.currentState?.closeDrawer(); // Close drawer first
+      key: _drawerKey,
+      drawerContent: CustomDrawer(
+        onClose: () {
+          _drawerKey.currentState?.closeDrawer();
+        },
+        userName: "harrisonjack 235",
+        userEmail: "harrisonjack@email.com",
+        profileImageUrl:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnVnTc-yabKHd9ZBsEXbqnumpa-FYUlS2RWLb2w9kocKd3LNb14pVr0UTs_XR3S0ENGiM&usqp=CAU",
+        onMenuSelected: (menuKey) {
+          _drawerKey.currentState?.closeDrawer(); // Close drawer first
 
-            // Then navigate
-            switch (menuKey) {
-              case 'profile':
-                Navigator.of(context).pushNamed('/profile');
-                break;
-              case 'about':
-                Get.toNamed(AppRoutes.kAboutUsScreen);
-                // Navigator.of(context).pushNamed('/about');
-                break;
-              case 'contact':
-                Navigator.of(context).pushNamed('/contact');
-                break;
-              case 'privacy':
-                Navigator.of(context).pushNamed('/privacy');
-                break;
-              case 'terms':
-                Navigator.of(context).pushNamed('/terms');
-                break;
-              case 'logout':
-              // Handle logout logic here
-                Navigator.of(context).pushReplacementNamed('/logout');
-                break;
-            }
-          },
-        ),
-
-child:
-        Scaffold(
-      key: _scaffoldKey,
-      // attach the key here
-      backgroundColor: ColorManager.kAppBlackColor,
-      // drawer: CustomDrawer(
-      //   onClose: () => Navigator.pop(context),
-      // ),
-      // drawer:
-
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        leading: GestureDetector(
-          onTap: ()=> _drawerKey.currentState?.openDrawer(),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: ColorManager.kHintTextColor,
-                shape: BoxShape.circle,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset(ImageAssets.kSideManu),
-              ),
-            ),
-          ),
-        ),
-        title: Text(
-          _currentIndex == 0
-              ? "New York"
-              : _currentIndex == 1
-              ? "My Tickets"
-              : _currentIndex == 2
-              ? "Favourites"
-              : "Notifications",
-          style: getmediumStyle(
-            color: ColorManager.kWhiteColor,
-            fontSize: 20,
-            lineHeight: 14,
-          ),
-        ),
-        centerTitle: true,
-      ),
-
-      extendBody: true,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView(
-                scrollDirection: Axis.horizontal,
-                physics: NeverScrollableScrollPhysics(),
-                controller: _pagecontroller,
-                onPageChanged: (val) {
-                  setState(() {
-                    _currentIndex = val;
-                  });
+          // Then navigate
+          switch (menuKey) {
+            case 'profile':
+              Navigator.of(context).pushNamed('/profile');
+              break;
+            case 'about':
+              Get.toNamed(
+                AppRoutes.kAboutUsScreen,
+                arguments: {
+                  'appBarTitle': AppStrings.kAboutUs,
+                  'heading': 'Lorem Ipsum',
+                  'description': AppStrings.kLoremIpsumDummyText,
                 },
-                children: <Widget>[
-                  Container(child: Text("Home")),
-                  Container(child: Text("My Tickets")),
-                  Container(child: Text("Favourites")),
-                  Container(child: Text("Notifications")),
-                ],
+              );
+              break;
+            case 'contact':
+              Get.toNamed(AppRoutes.kContactUsScreen);
+              break;
+            case 'privacy':
+              Get.toNamed(
+                AppRoutes.kAboutUsScreen,
+                arguments: {
+                  'appBarTitle': AppStrings.kPrivacyPolicy,
+                  'heading': 'Lorem Ipsum',
+                  'description': AppStrings.kLoremIpsumDummyText,
+                },
+              );
+              break;
+            case 'terms':
+              Get.toNamed(
+                AppRoutes.kAboutUsScreen,
+                arguments: {
+                  'appBarTitle': AppStrings.kTermsAndConditions,
+                  'heading': 'Lorem Ipsum',
+                  'description': AppStrings.kLoremIpsumDummyText,
+                },
+              );
+              break;
+            case 'logout':
+              // Handle logout logic here
+              // Navigator.of(context).pushReplacementNamed('/logout');
+              break;
+          }
+        },
+      ),
+
+      child: Scaffold(
+        key: _scaffoldKey,
+        // attach the key here
+        backgroundColor: ColorManager.kAppBlackColor,
+
+        // drawer: CustomDrawer(
+        //   onClose: () => Navigator.pop(context),
+        // ),
+        // drawer:
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          leading: GestureDetector(
+            onTap: () => _drawerKey.currentState?.openDrawer(),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: ColorManager.kHintTextColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SvgPicture.asset(ImageAssets.kSideManu),
+                ),
               ),
             ),
-          ],
+          ),
+          title: Text(
+            _currentIndex == 0
+                ? "New York"
+                : _currentIndex == 1
+                ? "My Tickets"
+                : _currentIndex == 2
+                ? "Favourites"
+                : "Notifications",
+            style: getmediumStyle(
+              color: ColorManager.kWhiteColor,
+              fontSize: 20,
+              lineHeight: 14,
+            ),
+          ),
+          centerTitle: true,
         ),
+
+        extendBody: true,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: PageView(
+                  scrollDirection: Axis.horizontal,
+                  physics: NeverScrollableScrollPhysics(),
+                  controller: _pagecontroller,
+                  onPageChanged: (val) {
+                    setState(() {
+                      _currentIndex = val;
+                    });
+                  },
+                  children: <Widget>[
+                    Container(child: Text("Home")),
+                    Container(child: Text("My Tickets")),
+                    Container(child: Text("Favourites")),
+                    Container(child: Text("Notifications")),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: _buildBottomNavBar(),
       ),
-      bottomNavigationBar: _buildBottomNavBar(),
-    ),
     );
   }
 
@@ -174,28 +194,40 @@ child:
             items: [
               bottomNavbaritem(
                 title: AppStrings.kHome,
-                IconName: _currentIndex == 0?ImageAssets.kHomeBlack:ImageAssets.kHome,
+                IconName:
+                    _currentIndex == 0
+                        ? ImageAssets.kHomeBlack
+                        : ImageAssets.kHome,
                 currentindex: 0,
                 selectedColor: Colors.black,
                 unselectedColor: Colors.black45,
               ),
               bottomNavbaritem(
                 title: AppStrings.kMyTickets,
-                IconName: _currentIndex == 1?ImageAssets.kMyTicketsBlack:ImageAssets.kMyTickets,
+                IconName:
+                    _currentIndex == 1
+                        ? ImageAssets.kMyTicketsBlack
+                        : ImageAssets.kMyTickets,
                 currentindex: 1,
                 selectedColor: Colors.black,
                 unselectedColor: Colors.black45,
               ),
               bottomNavbaritem(
                 title: AppStrings.kFavorites,
-                IconName: _currentIndex == 2?ImageAssets.kFavouriteBlack:ImageAssets.kFavourite,
+                IconName:
+                    _currentIndex == 2
+                        ? ImageAssets.kFavouriteBlack
+                        : ImageAssets.kFavourite,
                 currentindex: 2,
                 selectedColor: Colors.black,
                 unselectedColor: Colors.black45,
               ),
               bottomNavbaritem(
                 title: AppStrings.kNotifications,
-                IconName: _currentIndex == 3?ImageAssets.kNotificationBlack:ImageAssets.kNotification,
+                IconName:
+                    _currentIndex == 3
+                        ? ImageAssets.kNotificationBlack
+                        : ImageAssets.kNotification,
                 currentindex: 3,
                 selectedColor: Colors.black,
                 unselectedColor: Colors.black45,

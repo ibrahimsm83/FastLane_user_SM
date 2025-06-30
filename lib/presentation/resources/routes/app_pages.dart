@@ -44,10 +44,10 @@ class AppPages {
       name: AppRoutes.kAboutUsScreen,
       page: () => AboutUsScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kDatingFilterScreen,
- //      page: () => DatingFilterScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kContactUsScreen,
+      page: () => ContactUsScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kProfileDetailsScreen,
  //      page: () => ProfileDetailsScreen(),

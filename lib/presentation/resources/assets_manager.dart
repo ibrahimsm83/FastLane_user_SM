@@ -49,5 +49,9 @@ class ImageAssets {
   static const String kPrivacyPolicy= "$ICON_PATH/privacy_policy.svg";
   static const String kProfileSettings= "$ICON_PATH/profile_settings.svg";
 
+  /// Contact Us
+
+  static const String kMessage= "$ICON_PATH/message.svg";
+  static const String kSubject= "$ICON_PATH/subject.svg";
 
 }
