@@ -36,15 +36,14 @@ class AppPages {
       name: AppRoutes.kChangeOrResetPasswordScreen,
       page: () => ChangeOrResetPasswordScreen(),
     ),
-
     GetPage(
       name: AppRoutes.kDashboardScreen,
       page: () => DashboardScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kEditProfileScreen,
- //      page: () => EditProfileScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kAboutUsScreen,
+      page: () => AboutUsScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kDatingFilterScreen,
  //      page: () => DatingFilterScreen(),

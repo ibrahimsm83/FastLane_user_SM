@@ -42,5 +42,12 @@ class ImageAssets {
   static const String kNotification= "$ICON_PATH/notification.svg";
   static const String kNotificationBlack= "$ICON_PATH/notification_black.svg";
 
-   
+  /// Side Manu
+  static const String kLogout= "$ICON_PATH/logout.svg";
+  static const String kAboutUs= "$ICON_PATH/about_us.svg";
+  static const String kContactUs= "$ICON_PATH/contact_Us.svg";
+  static const String kPrivacyPolicy= "$ICON_PATH/privacy_policy.svg";
+  static const String kProfileSettings= "$ICON_PATH/profile_settings.svg";
+
+
 }

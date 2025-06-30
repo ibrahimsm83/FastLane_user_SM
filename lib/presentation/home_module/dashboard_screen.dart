@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-
 import '../../export_fastilne_user.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -38,7 +37,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           },
           userName: "harrisonjack 235",
           userEmail: "harrisonjack@email.com",
-          profileImageUrl: "https://your-profile-image-url.com",
+          profileImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnVnTc-yabKHd9ZBsEXbqnumpa-FYUlS2RWLb2w9kocKd3LNb14pVr0UTs_XR3S0ENGiM&usqp=CAU",
           onMenuSelected: (menuKey) {
             _drawerKey.currentState?.closeDrawer(); // Close drawer first
 
@@ -48,7 +47,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 Navigator.of(context).pushNamed('/profile');
                 break;
               case 'about':
-                Navigator.of(context).pushNamed('/about');
+                Get.toNamed(AppRoutes.kAboutUsScreen);
+                // Navigator.of(context).pushNamed('/about');
                 break;
               case 'contact':
                 Navigator.of(context).pushNamed('/contact');

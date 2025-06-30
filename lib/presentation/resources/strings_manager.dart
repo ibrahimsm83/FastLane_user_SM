@@ -76,6 +76,13 @@ class AppStrings {
   static const String kFavorites= "Favorites";
   static const String kNotifications= "Notifications";
   static const String kSearchClubs= "Search clubs";
+  static const String kProfileSettings= "Profile Settings";
+  static const String kLogout= "Logout";
+  static const String kAboutUs= "About Us";
+  static const String kContactUs= "Contact Us";
+  static const String kPrivacyPolicy= "Privacy Policy";
+  static const String kTermsAndConditions= "Terms & Conditions";
+
 
 
   ///Validator

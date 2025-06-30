@@ -10,7 +10,7 @@ class AppRoutes {
   static const String kChangeOrResetPasswordScreen = '/ChangeOrResetPasswordScreen';
   static const String kSignupScreen = '/SignupScreen';
   static const String kDashboardScreen= '/DashboardScreen';
-  // static const String kDateOfBirthAndGenderScreen = '/DateOfBirthAndGenderScreen';
+  static const String kAboutUsScreen= '/AboutUsScreen';
   // static const String kAboutMeScreen = '/AboutMeScreenScreen';
   // static const String kWhatElseMakesYouScreen= '/WhatElseMakesYouScreen';
   // static const String kSelectMeetupOptionScreen= '/SelectMeetupOptionScreen';

@@ -29,7 +29,7 @@ class CustomDrawer extends StatelessWidget {
       backgroundColor: Colors.black,
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Column(
             children: [
               /// Close button
@@ -63,43 +63,43 @@ class CustomDrawer extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
 
               /// Menu grid
               Expanded(
                 child: GridView.count(
                   crossAxisCount: 2,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
                   children: [
                     _buildMenuItem(
-                      icon: Icons.settings,
-                      label: "Profile Settings",
+                      icon: ImageAssets.kProfileSettings,
+                      label: AppStrings.kProfileSettings,
                       onTap: () => onMenuSelected("profile"),
                     ),
                     _buildMenuItem(
-                      icon: Icons.info_outline,
-                      label: "About Us",
+                      icon: ImageAssets.kAboutUs,
+                      label: AppStrings.kAboutUs,
                       onTap: () => onMenuSelected("about"),
                     ),
                     _buildMenuItem(
-                      icon: Icons.mail_outline,
-                      label: "Contact Us",
+                      icon: ImageAssets.kContactUs,
+                      label:AppStrings.kContactUs,
                       onTap: () => onMenuSelected("contact"),
                     ),
                     _buildMenuItem(
-                      icon: Icons.privacy_tip_outlined,
-                      label: "Privacy Policy",
+                      icon: ImageAssets.kPrivacyPolicy,
+                      label:AppStrings.kPrivacyPolicy,
                       onTap: () => onMenuSelected("privacy"),
                     ),
                     _buildMenuItem(
-                      icon: Icons.description_outlined,
-                      label: "Terms & Conditions",
+                      icon:ImageAssets.kPrivacyPolicy,
+                      label: AppStrings.kTermsAndConditions,
                       onTap: () => onMenuSelected("terms"),
                     ),
                     _buildMenuItem(
-                      icon: Icons.logout,
-                      label: "Logout",
+                      icon:ImageAssets.kLogout,
+                      label:AppStrings.kLogout,
                       onTap: () => onMenuSelected("logout"),
                     ),
                   ],
@@ -113,7 +113,7 @@ class CustomDrawer extends StatelessWidget {
   }
 
   Widget _buildMenuItem({
-    required IconData icon,
+    required String icon,
     required String label,
     required VoidCallback onTap,
   }) {
@@ -121,22 +121,23 @@ class CustomDrawer extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.amber, width: 1),
+          borderRadius: BorderRadius.circular(25),
+          border: Border.all(color: ColorManager.primaryDark, width: 1),
           color: Colors.transparent,
         ),
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.amber, size: 28),
+            SvgPicture.asset(icon),
+            //Icon(icon, color: Colors.amber, size: 28),
             const SizedBox(height: 8),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.amber,
-                fontSize: 13,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: getboldStyle(color: ColorManager.kWhiteColor,fontSize: 16)
               ),
             )
           ],

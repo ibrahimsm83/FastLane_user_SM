@@ -13,3 +13,4 @@ export 'home_module/my_tickets_screen.dart';
 export 'home_module/notification_screen.dart';
 export 'home_module/home_screen.dart';
 export 'home_module/custom_drawer.dart';
+export 'about_us/about_us_screen.dart';
