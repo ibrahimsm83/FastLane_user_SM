@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../export_fastilne_user.dart';
 
 class CustomConfirmationDialog extends StatelessWidget {
-  final IconData icon;
-  final Color iconBackgroundColor;
+  final String icon;
   final String title;
   final String message;
 
@@ -17,7 +17,6 @@ class CustomConfirmationDialog extends StatelessWidget {
   const CustomConfirmationDialog({
     super.key,
     required this.icon,
-    required this.iconBackgroundColor,
     required this.title,
     required this.message,
     required this.primaryButtonText,
@@ -31,7 +30,7 @@ class CustomConfirmationDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: Colors.black,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(25),
         side: const BorderSide(color: Colors.amber, width: 1),
       ),
       child: Padding(
@@ -51,15 +50,8 @@ class CustomConfirmationDialog extends StatelessWidget {
             const SizedBox(height: 12),
 
             // Icon in circle
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: iconBackgroundColor,
-              ),
-              child: Icon(icon, size: 32, color: Colors.black),
-            ),
-            const SizedBox(height: 16),
+            SvgPicture.asset(icon),
+
             // Title
             Text(
               title,

@@ -45,7 +45,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // Then navigate
           switch (menuKey) {
             case 'profile':
-              Navigator.of(context).pushNamed('/profile');
+              Get.toNamed(AppRoutes.kProfileSettingScreen);
               break;
             case 'about':
               Get.toNamed(
@@ -81,8 +81,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
               );
               break;
             case 'logout':
-              // Handle logout logic here
-              // Navigator.of(context).pushReplacementNamed('/logout');
+              showDialog(
+                context: context,
+                builder:
+                    (_) => CustomConfirmationDialog(
+                      icon:ImageAssets.kDeleteIcon,
+                      title: 'Logout!',
+                      message: 'Are you sure you want to logout?',
+                      primaryButtonText: 'Yes',
+                      secondaryButtonText: 'No',
+                      onPrimaryPressed: () {
+                        Navigator.pop(context);
+                        Get.offAllNamed(AppRoutes.kLogin);
+                      },
+                      onSecondaryPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+              );
               break;
           }
         },

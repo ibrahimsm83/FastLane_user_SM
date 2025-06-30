@@ -139,7 +139,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     return null;
                   },
                 ),
-                SizedBox(height: 21),
+                SizedBox(height: 50),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 21),
               child: CustomButton(
@@ -149,8 +149,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     showDialog(
                       context: context,
                       builder: (_) => CustomConfirmationDialog(
-                        icon: Icons.check,
-                        iconBackgroundColor: Colors.amber,
+                        icon:ImageAssets.kCheckIcon,
                         title: 'Message Sent!',
                         message: 'Your form has been submitted successfully.',
                         primaryButtonText: 'Ok',

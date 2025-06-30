@@ -48,10 +48,10 @@ class AppPages {
       name: AppRoutes.kContactUsScreen,
       page: () => ContactUsScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kProfileDetailsScreen,
- //      page: () => ProfileDetailsScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kProfileSettingScreen,
+      page: () => EditProfileScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kFullImageViewScreen,
  //      page: () => FullImageViewScreen(),
