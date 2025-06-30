@@ -30,7 +30,7 @@ class ImageAssets {
   static const String kUser = "$ICON_PATH/user.svg";
   static const String kEmailIcon = "$ICON_PATH/emailIcon.svg";
 
-  ///Home
+  ///Dashboard
 
   static const String kHome= "$ICON_PATH/home.svg";
   static const String kHomeBlack= "$ICON_PATH/homeBlack.svg";
@@ -46,6 +46,18 @@ class ImageAssets {
   static const String kNotification= "$ICON_PATH/notification.svg";
   static const String kNotificationBlack= "$ICON_PATH/notification_black.svg";
 
+  ///Home
+  static const String kOpenNow= "$ICON_PATH/open_now.svg";
+  static const String kClub1= "$IMAGE_PATH/club1.jpg";
+  static const String kTonight= "$ICON_PATH/tonight.svg";
+  static const String kTrending= "$ICON_PATH/trending.svg";
+  static const String kFreeEntry= "$ICON_PATH/free_entry.svg";
+  static const String kVipAccess= "$ICON_PATH/vip_access.svg";
+  static const String kLadiesFree= "$ICON_PATH/ladies_free.svg";
+  static const String kNewlyListed= "$ICON_PATH/newly_listed.svg";
+  static const String kStudentFriendly= "$ICON_PATH/student_friendly.svg";
+
+
   /// Side Manu
   static const String kLogout= "$ICON_PATH/logout.svg";
   static const String kAboutUs= "$ICON_PATH/about_us.svg";
@@ -57,5 +69,7 @@ class ImageAssets {
 
   static const String kMessage= "$ICON_PATH/message.svg";
   static const String kSubject= "$ICON_PATH/subject.svg";
+
+
 
 }

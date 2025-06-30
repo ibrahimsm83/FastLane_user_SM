@@ -85,7 +85,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 context: context,
                 builder:
                     (_) => CustomConfirmationDialog(
-                      icon:ImageAssets.kDeleteIcon,
+                      icon: ImageAssets.kDeleteIcon,
                       title: 'Logout!',
                       message: 'Are you sure you want to logout?',
                       primaryButtonText: 'Yes',
@@ -108,11 +108,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         key: _scaffoldKey,
         // attach the key here
         backgroundColor: ColorManager.kAppBlackColor,
-
-        // drawer: CustomDrawer(
-        //   onClose: () => Navigator.pop(context),
-        // ),
-        // drawer:
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           leading: GestureDetector(
@@ -131,20 +126,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
           ),
-          title: Text(
-            _currentIndex == 0
-                ? "New York"
-                : _currentIndex == 1
-                ? "My Tickets"
-                : _currentIndex == 2
-                ? "Favourites"
-                : "Notifications",
-            style: getmediumStyle(
-              color: ColorManager.kWhiteColor,
-              fontSize: 20,
-              lineHeight: 14,
-            ),
-          ),
+          title:
+              _currentIndex == 0
+                  ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    // crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Icon(Icons.location_on, color: Colors.grey),
+                      SizedBox(width: 4),
+                      Text(
+                        "New York",
+                        style: getmediumStyle(
+                          color: ColorManager.kWhiteColor,
+                          fontSize: 20,
+                          lineHeight: 14,
+                        ),
+                      ),
+                      SizedBox(width: 50),
+                    ],
+                  )
+                  : Text(
+                    _currentIndex == 1
+                        ? "My Tickets"
+                        : _currentIndex == 2
+                        ? "Favourites"
+                        : "Notifications",
+                    style: getmediumStyle(
+                      color: ColorManager.kWhiteColor,
+                      fontSize: 20,
+                      lineHeight: 14,
+                    ),
+                  ),
           centerTitle: true,
         ),
 
@@ -163,7 +175,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     });
                   },
                   children: <Widget>[
-                    Container(child: Text("Home")),
+                    HomeScreen(),
+                    // Container(child: Text("Home")),
                     Container(child: Text("My Tickets")),
                     Container(child: Text("Favourites")),
                     Container(child: Text("Notifications")),

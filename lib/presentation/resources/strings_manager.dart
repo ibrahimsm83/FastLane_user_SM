@@ -83,6 +83,17 @@ class AppStrings {
   static const String kPrivacyPolicy= "Privacy Policy";
   static const String kTermsAndConditions= "Terms & Conditions";
 
+  static const String kFreeEntry= "Free Entry";
+  static const String kTrending= "Trending";
+  static const String kTonight= "Tonight";
+  static const String kVIPAccess= "VIP Access";
+  static const String kOpenNow= "Open Now";
+  static const String kLadiesFree= "Ladies Free";
+  static const String kNewlyListed= "Newly Listed";
+  static const String kStudentFriendly= "Student Friendly";
+
+
+
   static const String kLoremIpsumDummyText= ''' Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. 
 
 It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum
@@ -97,6 +108,8 @@ It was popularised in the 1960s with the release of Letraset sheets containing L
   static const String kEnterSubject= "Enter Subject";
   static const String kWriteMessage= "Write Message";
   static const String kSubmit= "Submit";
+
+
 
 
   ///Validator
