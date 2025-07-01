@@ -13,7 +13,7 @@ class AppRoutes {
   static const String kAboutUsScreen= '/AboutUsScreen';
   static const String kContactUsScreen = '/ContactUsScreen';
   static const String kProfileSettingScreen= '/EditProfileScreen';
-  // static const String kSelectMeetupOptionScreen= '/SelectMeetupOptionScreen';
+  static const String kTicketDetailsScreen= '/TicketDetailsScreen';
   // static const String kPlatonicRelationshipPage= '/PlatonicRelationshipPage';
   // static const String kLifeStyleHabitScreen= '/LifeStyleHabitScreen';
   // static const String kAddYourRecentPictureScreen= '/AddYourRecentPictureScreen';

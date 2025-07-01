@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import '../../../export_fastilne_user.dart';
+import '../../ticket_detail/ticket_details_screen.dart';
 
 
 class AppPages {
@@ -52,10 +53,10 @@ class AppPages {
       name: AppRoutes.kProfileSettingScreen,
       page: () => EditProfileScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kFullImageViewScreen,
- //      page: () => FullImageViewScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kTicketDetailsScreen,
+      page: () => TicketDetailsScreen(),
+    ),
  //
  //    GetPage(
  //      name: AppRoutes.kHookMessageScreen,

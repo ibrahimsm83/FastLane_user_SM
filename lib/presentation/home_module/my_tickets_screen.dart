@@ -1,5 +1,6 @@
 import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class TicketScreen extends StatefulWidget {
   @override
@@ -108,12 +109,22 @@ class _TicketScreenState extends State<TicketScreen> {
             itemCount: tickets.length,
             separatorBuilder: (_, __) => const SizedBox(height: 15),
             itemBuilder: (context, index) {
+              print("sadkfjadklsjfadklsjfkladsj");
               return Padding(
-                padding: EdgeInsets.only(
-                  top: index == 0 ? 20 : 0.0,
-                  bottom: index == tickets.length - 1 ? 20 : 0.0,
-                ),
-                child: TicketCard(ticket: tickets[index]),
+              padding: EdgeInsets.only(
+                top: index == 0 ? 20 : 0.0,
+                bottom: index == tickets.length - 1 ? 20 : 0.0,
+              ),
+              child:  TicketCard(
+                ticket: tickets[index],
+                onTap: () {
+                  print(index);
+                  // Navigate or show details
+                  // Get.toNamed(AppRoutes.kTicketDetailsScreen);
+                  Get.toNamed(AppRoutes.kTicketDetailsScreen, arguments: tickets[index]);
+                 //Get.toNamed('/ticketDetails', arguments: tickets[index]);
+                },
+              ),
               );
             },
           ),
@@ -203,129 +214,135 @@ class ToggleTabs extends StatelessWidget {
 
 class TicketCard extends StatelessWidget {
   final Map<String, dynamic> ticket;
+  final VoidCallback? onTap;
 
-  const TicketCard({super.key, required this.ticket});
+  const TicketCard({super.key, required this.ticket,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: TicketClipper(),
-      child: Container(
-        color: Colors.white,
-        child: Row(
-          children: [
-            Container(
-              width: 100,
-              height: 120,
-              padding: const EdgeInsets.all(8),
-              child:
-                  ticket['isQR']
-                      ? const Icon(Icons.qr_code_2, size: 60)
-                      : Image.asset(ticket['image'], fit: BoxFit.cover),
-            ),
-            // const VerticalDivider(thickness: 1),
-            DashLineVertical(
-              height: 100,
-              dashHeight: 6.0,
-              dashSpacing: 4.0,
-              color: Colors.grey,
-              thickness: 1.0,
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 10,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      ticket['title'],
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
+    return InkWell(
+      onTap: onTap,
+      child: ClipPath(
+        clipper: TicketClipper(),
+        child: Container(
+          color: Colors.white,
+          child: Row(
+            children: [
+              Container(
+                width: 100,
+                height: 120,
+                padding: const EdgeInsets.all(8),
+                child:
+                    ticket['isQR']
+                        ? const Icon(Icons.qr_code_2, size: 60)
+                        : Image.asset(ticket['image'], fit: BoxFit.cover),
+              ),
+              // const VerticalDivider(thickness: 1),
+              DashLineVertical(
+                height: 100,
+                dashHeight: 6.0,
+                dashSpacing: 4.0,
+                color: Colors.grey,
+                thickness: 1.0,
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        ticket['title'],
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          children: [
-                            //date
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Date: ",
-                                  style: getRegularStyle(color: Colors.grey),
-                                ),
-                                Text(
-                                  ticket['date'],
-                                  style: getRegularStyle(
-                                    color: ColorManager.kBlackColor,
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            children: [
+                              //date
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Date: ",
+                                    style: getRegularStyle(color: Colors.grey),
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            //Location
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Venue",
-                                  style: getRegularStyle(color: Colors.grey),
-                                ),
-                                Text(ticket['venue']),
-                              ],
-                            ),
-                          ],
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Time",
-                                  style: getRegularStyle(color: Colors.grey),
-                                ),
-                                Text(
-                                  ticket['time'],
-                                  style: getRegularStyle(
-                                    color: ColorManager.kBlackColor,
+                                  Text(
+                                    ticket['date'],
+                                    style: getRegularStyle(
+                                      color: ColorManager.kBlackColor,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Ticket",
-                                  style: getRegularStyle(color: Colors.grey),
-                                ),
-                                Text(
-                                  ticket['ticket'],
-                                  style: getRegularStyle(
-                                    color: ColorManager.kBlackColor,
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              //Location
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Venue",
+                                    style: getRegularStyle(color: Colors.grey),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+                                  Text(ticket['venue']),
+                                ],
+                              ),
+                            ],
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Time",
+                                    style: getRegularStyle(color: Colors.grey),
+                                  ),
+                                  Text(
+                                    ticket['time'],
+                                    style: getRegularStyle(
+                                      color: ColorManager.kBlackColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Ticket",
+                                    style: getRegularStyle(color: Colors.grey),
+                                  ),
+                                  Text(
+                                    ticket['ticket'],
+                                    style: getRegularStyle(
+                                      color: ColorManager.kBlackColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
