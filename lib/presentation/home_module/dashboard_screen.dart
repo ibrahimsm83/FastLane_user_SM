@@ -176,8 +176,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   },
                   children: <Widget>[
                     HomeScreen(),
+                    TicketScreen(),
                     // Container(child: Text("Home")),
-                    Container(child: Text("My Tickets")),
+                   // Container(child: Text("My Tickets")),
                     Container(child: Text("Favourites")),
                     Container(child: Text("Notifications")),
                   ],

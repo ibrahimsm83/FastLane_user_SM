@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import 'controller/dashboard_controller.dart';
+import 'model/event_model.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -18,12 +19,12 @@ class HomeScreen extends StatelessWidget {
         _buildSearchBar(),
         const SizedBox(height: 16),
         _buildFilterGrid(controller),
-         const SizedBox(height: 15),
-         _buildSectionHeader("Browse Latest Clubs", controller),
-         _buildHorizontalCardList(),
-        // const SizedBox(height: 24),
-        // _buildSectionHeader("Events Near You", controller),
-        // _buildHorizontalCardList(),
+        const SizedBox(height: 15),
+        _buildSectionHeader("Browse Latest Clubs", controller),
+        _buildHorizontalCardList(latestClubs),
+        const SizedBox(height: 10),
+        _buildSectionHeader("Events Near You", controller),
+        _buildHorizontalCardList(nearbyEvents),
       ],
     );
   }
@@ -125,21 +126,24 @@ class HomeScreen extends StatelessWidget {
         children: [
           Text(
             title,
-            style:getboldStyle(color: ColorManager.kWhiteColor,fontSize: 18),
+            style: getextraboldStyle(
+              color: ColorManager.kWhiteColor,
+              fontSize: 20,
+            ),
           ),
           TextButton(
             onPressed: () => controller.viewAll(title),
-            child:  Text(
+            child: Text(
               "View all",
               style: TextStyle(
-              color: ColorManager.primary,
-              fontFamily: FontConstants.fontFamily,
-              fontWeight: FontWeightManager.semibold,
-              decoration: TextDecoration.underline,
-              decorationColor: ColorManager.primary,
-              decorationStyle: TextDecorationStyle.solid,
-              fontSize: AppSize.s14,
-            ),
+                color: ColorManager.primary,
+                fontFamily: FontConstants.fontFamily,
+                fontWeight: FontWeightManager.semibold,
+                decoration: TextDecoration.underline,
+                decorationColor: ColorManager.primary,
+                decorationStyle: TextDecorationStyle.solid,
+                fontSize: AppSize.s14,
+              ),
             ),
           ),
         ],
@@ -147,52 +151,106 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHorizontalCardList() {
+  Widget _buildHorizontalCardList(List<EventItem> event) {
     return SizedBox(
-      height: 220,
+      height: 210,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: 5,
+        itemCount: event.length,
         itemBuilder: (_, index) {
           return Container(
             width: 160,
-            margin: const EdgeInsets.only(right: 12),
+            margin: const EdgeInsets.only(right: 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               image: DecorationImage(
-                image: AssetImage(
-                  ImageAssets.kClub1,
-                  //"https://source.unsplash.com/random/400x400?party,$index",
-                ),
+                image: AssetImage(event[index].imageUrl),
                 fit: BoxFit.cover,
-                colorFilter: ColorFilter.mode(
-                  Colors.black.withOpacity(0.3),
-                  BlendMode.darken,
-                ),
               ),
             ),
-            child: Stack(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Positioned(
-                  bottom: 12,
-                  left: 12,
-                  right: 12,
+                Align(
+                  alignment: Alignment.topRight,
+                  child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Container(
+                      height: 30,
+                      width: 30,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.6),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              event[index].startDateTime.split(' ')[0],
+                              style: getmediumStyle(
+                                color: ColorManager.kWhiteColor,
+                                fontSize: 8,
+                              ),
+                            ),
+                            Text(
+                              event[index].startDateTime.split(' ')[1],
+                              // 'Jan',
+                              style: getmediumStyle(
+                                color: ColorManager.kWhiteColor,
+                                fontSize: 8,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5.0, vertical: 8.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text(
-                        "Event Name",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            event[index].eventName,
+                            style: getboldStyle(
+                              color: ColorManager.kWhiteColor,
+                              fontSize: 14,
+                            ),
+                          ),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: ColorManager.primary,
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0,
+                                vertical: 5.0,
+                              ),
+                              child: Text(
+                                event[index].paymentType,
+                                style: getboldStyle(
+                                  color: ColorManager.kWhiteColor,
+                                  fontSize: 8,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       SizedBox(height: 4),
                       Text(
-                        "Budapest, Hungary - 10:00 PM",
-                        style: TextStyle(color: Colors.white70, fontSize: 11),
+                        event[index].location,
+                        style: getmediumStyle(
+                          color: ColorManager.kWhiteColor,
+                          fontSize: 10,
+                        ),
                       ),
                     ],
                   ),

@@ -48,7 +48,6 @@ class ImageAssets {
 
   ///Home
   static const String kOpenNow= "$ICON_PATH/open_now.svg";
-  static const String kClub1= "$IMAGE_PATH/club1.jpg";
   static const String kTonight= "$ICON_PATH/tonight.svg";
   static const String kTrending= "$ICON_PATH/trending.svg";
   static const String kFreeEntry= "$ICON_PATH/free_entry.svg";
@@ -56,6 +55,12 @@ class ImageAssets {
   static const String kLadiesFree= "$ICON_PATH/ladies_free.svg";
   static const String kNewlyListed= "$ICON_PATH/newly_listed.svg";
   static const String kStudentFriendly= "$ICON_PATH/student_friendly.svg";
+
+  ///Events
+  static const String kClub1= "$IMAGE_PATH/club1.jpg";
+  static const String kClub2= "$IMAGE_PATH/club2.png";
+  static const String kClub3= "$IMAGE_PATH/club3.png";
+  static const String kClub4= "$IMAGE_PATH/club4.png";
 
 
   /// Side Manu
