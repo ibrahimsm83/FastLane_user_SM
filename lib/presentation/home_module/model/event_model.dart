@@ -78,3 +78,73 @@ final List<EventItem> nearbyEvents = [
     startDateTime: '12 jun',
   ),
 ];
+
+
+final List<EventItem> favouriteEventsList = [
+  EventItem(
+    eventName: "Oliver Tree",
+    paymentType: 'Paid',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl:ImageAssets.kClub1,
+    startDateTime: '12 jun',
+  ),
+  EventItem(
+    eventName: "Cocktail Night",
+    paymentType: 'Free',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub2,
+    startDateTime: '12 jun',
+  ),
+  // Add more items...
+  EventItem(
+    eventName: "Oliver Tree",
+    paymentType: 'Paid',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub3,
+    startDateTime: '12 jun',
+  ),
+  EventItem(
+    eventName: "Cocktail Night",
+    paymentType: 'Free',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub4,
+    startDateTime: '12 jun',
+  ),
+  EventItem(
+    eventName: "Cocktail Night",
+    paymentType: 'Free',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub2,
+    startDateTime: '12 jun',
+  ),
+  EventItem(
+    eventName: "Oliver Tree",
+    paymentType: 'Paid',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub3,
+    startDateTime: '12 jun',
+  ),
+  EventItem(
+    eventName: "Oliver Tree",
+    paymentType: 'Paid',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl:ImageAssets.kClub1,
+    startDateTime: '12 jun',
+  ),
+
+  EventItem(
+    eventName: "Cocktail Night",
+    paymentType: 'Free',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub2,
+    startDateTime: '12 jun',
+  ),
+  EventItem(
+    eventName: "Oliver Tree",
+    paymentType: 'Paid',
+    location: "Budapest, Hungary - 10:00 PM",
+    imageUrl: ImageAssets.kClub3,
+    startDateTime: '12 jun',
+  ),
+];
+

@@ -159,7 +159,8 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: event.length,
         itemBuilder: (_, index) {
-          return Container(
+          return
+            Container(
             width: 160,
             margin: const EdgeInsets.only(right: 8),
             decoration: BoxDecoration(

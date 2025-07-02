@@ -109,22 +109,24 @@ class _TicketScreenState extends State<TicketScreen> {
             itemCount: tickets.length,
             separatorBuilder: (_, __) => const SizedBox(height: 15),
             itemBuilder: (context, index) {
-              print("sadkfjadklsjfadklsjfkladsj");
               return Padding(
-              padding: EdgeInsets.only(
-                top: index == 0 ? 20 : 0.0,
-                bottom: index == tickets.length - 1 ? 20 : 0.0,
-              ),
-              child:  TicketCard(
-                ticket: tickets[index],
-                onTap: () {
-                  print(index);
-                  // Navigate or show details
-                  // Get.toNamed(AppRoutes.kTicketDetailsScreen);
-                  Get.toNamed(AppRoutes.kTicketDetailsScreen, arguments: tickets[index]);
-                 //Get.toNamed('/ticketDetails', arguments: tickets[index]);
-                },
-              ),
+                padding: EdgeInsets.only(
+                  top: index == 0 ? 20 : 0.0,
+                  bottom: index == tickets.length - 1 ? 20 : 0.0,
+                ),
+                child: TicketCard(
+                  ticket: tickets[index],
+                  onTap: () {
+                    print(index);
+                    // Navigate or show details
+                    // Get.toNamed(AppRoutes.kTicketDetailsScreen);
+                    Get.toNamed(
+                      AppRoutes.kTicketDetailsScreen,
+                      arguments: tickets[index],
+                    );
+                    //Get.toNamed('/ticketDetails', arguments: tickets[index]);
+                  },
+                ),
               );
             },
           ),
@@ -143,7 +145,7 @@ class ToggleTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: AppSize.sizeWidth(context)*0.8,
+      width: AppSize.sizeWidth(context) * 0.8,
       height: 40,
       decoration: BoxDecoration(
         color: Colors.grey[900],
@@ -188,8 +190,11 @@ class ToggleTabs extends StatelessWidget {
                 decoration:
                     !isCurrent
                         ? BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFFFD700), Color(0xFFF8B500)],
+                          gradient: LinearGradient(
+                            colors: [
+                              ColorManager.secondary,
+                              ColorManager.primary,
+                            ],
                           ),
                           borderRadius: BorderRadius.circular(30),
                         )
@@ -216,9 +221,7 @@ class TicketCard extends StatelessWidget {
   final Map<String, dynamic> ticket;
   final VoidCallback? onTap;
 
-  const TicketCard({super.key, required this.ticket,
-    this.onTap,
-  });
+  const TicketCard({super.key, required this.ticket, this.onTap});
 
   @override
   Widget build(BuildContext context) {

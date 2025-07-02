@@ -1,9 +1,12 @@
 
 
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app/app.dart';
+import 'firebase_options.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,15 +14,15 @@ void main() async{
     SystemUiOverlayStyle(statusBarColor: Colors.transparent),
   );
 
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   print('✅ Firebase Initialized'); // 👈 Your log message here
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
 // Get FCM token
-//   String? token = await FirebaseMessaging.instance.getToken();
-//   print('📱 Device Token: $token');
+  String? token = await FirebaseMessaging.instance.getToken();
+  print('📱 Device Token: $token');
   runApp(MyApp());
 }
