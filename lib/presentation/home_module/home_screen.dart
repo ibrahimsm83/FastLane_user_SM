@@ -46,7 +46,10 @@ class HomeScreen extends StatelessWidget {
             Expanded(
               child: TextField(
                 style: const TextStyle(color: Colors.white),
+                readOnly: true,
+                onTap: ()=>Get.toNamed(AppRoutes.kAllClubsAndEventsScreen),
                 decoration: const InputDecoration(
+
                   border: InputBorder.none,
                   hintText: "Search clubs",
                   hintStyle: TextStyle(color: Colors.grey),

@@ -3,6 +3,7 @@ import 'package:fastline_user/presentation/all_clubs_and_events/controller.dart'
 import 'package:fastline_user/presentation/all_clubs_and_events/model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 class AllClubsAndEventsScreen extends StatelessWidget {
   final EventController controller = Get.put(EventController());
@@ -15,13 +16,37 @@ class AllClubsAndEventsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
+      
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 16),
             // Search Bar
-            _buildSearchBar(),
+            Row(
+              children: [
+                InkWell(
+                  onTap: ()=>Get.back(),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: Container(
+                      height: 30,width: 30,
+                      decoration: BoxDecoration(
+                        color: ColorManager.kHintTextColor,
+                        shape: BoxShape.circle,
+
+                      ),
+                      child: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
+                      // IconButton(
+                      //   onPressed: () => Get.back(),
+                      //   icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
+                      // ),
+                    ),
+                  ),
+                ),
+                Flexible(child: _buildSearchBar()),
+              ],
+            ),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -31,54 +56,17 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                     children: [
                       Icon(Icons.filter_list, color: Colors.white),
                       SizedBox(width: 10.0),
-                      Text("Filters ",style: getRegularStyle(color: ColorManager.kWhiteColor),),
+                      Text(
+                        "Filters ",
+                        style: getRegularStyle(color: ColorManager.kWhiteColor),
+                      ),
                     ],
                   ),
                 ),
-              //  SizedBox(width: 20.0),
-                Expanded(child: Categories()),
+                //  SizedBox(width: 20.0),
+                Expanded(child: Categories(context)),
               ],
             ),
-            // Filter Row
-            // Obx(
-            //   () => SingleChildScrollView(
-            //     scrollDirection: Axis.horizontal,
-            //     padding: const EdgeInsets.symmetric(horizontal: 16),
-            //     child: Row(
-            //       children: [
-            //         Icon(Icons.filter_list, color: Colors.white),
-            //         SizedBox(width: 20.0),
-            //
-            //         FilterChip(
-            //           label: Text('Date'),
-            //           selected: controller.selectedFilter.value == 'Date',
-            //           onSelected: (_) => controller.setFilter('Date'),
-            //           selectedColor: Colors.amber,
-            //           backgroundColor: Colors.transparent,
-            //           labelStyle: TextStyle(color: Colors.white),
-            //         ),
-            //         SizedBox(width: 8),
-            //         FilterChip(
-            //           label: Text('Free Entry'),
-            //           selected: controller.selectedFilter.value == 'Free',
-            //           onSelected: (_) => controller.setFilter('Free'),
-            //           selectedColor: Colors.amber,
-            //           backgroundColor: Colors.grey.shade800,
-            //           labelStyle: TextStyle(color: Colors.white),
-            //         ),
-            //         SizedBox(width: 8),
-            //         FilterChip(
-            //           label: Text('Paid Entry'),
-            //           selected: controller.selectedFilter.value == 'Paid',
-            //           onSelected: (_) => controller.setFilter('Paid'),
-            //           selectedColor: Colors.amber,
-            //           backgroundColor: Colors.grey.shade800,
-            //           labelStyle: TextStyle(color: Colors.white),
-            //         ),
-            //       ],
-            //     ),
-            //   ),
-            // ),
             SizedBox(height: 12),
             // Event List
             Expanded(
@@ -103,12 +91,15 @@ class AllClubsAndEventsScreen extends StatelessWidget {
     );
   }
 
-  Widget Categories() {
+  Widget Categories(BuildContext context) {
     return Obx(
       () => ToggleButtonList(
         selected: controller.selectedCategoryIndex.value,
         callback: (int index) {
           controller.setSelectedCategory(index);
+          if (controller.selectedCategoryIndex.value == 0) {
+            showCalendarBottomSheet(context);
+          }
           // Optional: add your pageController.jumpToPage(index);
         },
         categories: _categories,
@@ -118,7 +109,7 @@ class AllClubsAndEventsScreen extends StatelessWidget {
 
   Widget _buildSearchBar() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.only(right: 16,left: 8.0),
       child: Container(
         height: 48,
         decoration: BoxDecoration(
@@ -179,27 +170,36 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                           children: [
                             Text(
                               event.title,
-                              style: getboldStyle(color: ColorManager.kBlackColor,fontSize: 16)
+                              style: getboldStyle(
+                                color: ColorManager.kBlackColor,
+                                fontSize: 16,
+                              ),
                             ),
                             SizedBox(height: 3.0),
                             Text(
-                                event.location,
-                                style: getmediumStyle(color: ColorManager.kBlackColor,fontSize: 12)
+                              event.location,
+                              style: getmediumStyle(
+                                color: ColorManager.kBlackColor,
+                                fontSize: 12,
+                              ),
                             ),
                           ],
                         ),
                       ),
                       Obx(
-                            () => IconButton(
-
+                        () => IconButton(
                           icon: Icon(
                             event.isFavorite.value
                                 ? Icons.favorite
                                 : Icons.favorite_border,
-                            color: event.isFavorite.value ? ColorManager.primaryDark : ColorManager.primary,
+                            color:
+                                event.isFavorite.value
+                                    ? ColorManager.primaryDark
+                                    : ColorManager.primary,
                           ),
                           onPressed: () {
-                            event.isFavorite.toggle(); // ✅ This updates RxBool directly
+                            event.isFavorite
+                                .toggle(); // ✅ This updates RxBool directly
                           },
                         ),
                       ),
@@ -210,15 +210,18 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              event.date,
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            Text(event.month, style:getRegularStyle(color:   Colors.grey)),
-                          ],
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            event.date,
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          Text(
+                            event.month,
+                            style: getRegularStyle(color: Colors.grey),
+                          ),
+                        ],
                       ),
 
                       Column(
@@ -228,7 +231,10 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                             event.day,
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          Text(event.time, style:getRegularStyle(color:   Colors.grey)),
+                          Text(
+                            event.time,
+                            style: getRegularStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
                     ],
@@ -236,12 +242,9 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                   SizedBox(height: 5),
                   Container(
                     margin: EdgeInsets.symmetric(vertical: 5.0),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color:ColorManager.primary.withOpacity(0.3),
+                      color: ColorManager.primary.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: ColorManager.primaryDark),
                     ),
@@ -254,10 +257,197 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                 ],
               ),
             ),
-
           ],
         ),
       ),
+    );
+  }
+
+  void showCalendarBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      builder: (context) {
+        return SafeArea(
+          child: DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.7,
+            maxChildSize: 1.0,
+            minChildSize: 0.5,
+            builder: (_, controller) {
+              return Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: ColorManager.kWhiteColor,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox.shrink(),
+                        Text(
+                          "Filter",
+                          style: getsemiboldStyle(
+                            color: ColorManager.kBlackColor,
+                            fontSize: 22,
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () => Get.back(),
+                          child: Icon(Icons.cancel),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 10.0),
+                    calenderWidget(),
+                    SizedBox(height: 10.0),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 21),
+                      child: CustomButton(
+                        text: AppStrings.kContinue,
+                        onTap: () {
+                          print("on taped---");
+                        },
+                      ),
+                    ),
+                    //SizedBox(height: 10.0),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget calenderWidget() {
+    return Container(
+      decoration: BoxDecoration(
+        color: ColorManager.kWhiteColor,
+         borderRadius: BorderRadius.circular(10.0),
+        border: Border.all(color: Colors.grey.shade200)
+      ),
+      child: Obx(() =>  TableCalendar(
+        firstDay: DateTime.utc(2010, 10, 16),
+        lastDay: DateTime.utc(2030, 3, 14),
+        focusedDay: controller.focusedDay.value,//_focusedDay,
+        daysOfWeekVisible: true,
+        selectedDayPredicate: (day) {
+          // return isSameDay(_selectedDay, day);
+          return isSameDay(controller.selectedDay.value, day);
+        },
+        onDaySelected: (selectedDay, focusedDay) {
+          // setState(() {
+          //   _selectedDay = selectedDay;
+          //   _focusedDay = focusedDay; // update `_focusedDay` here as well
+          // });
+          controller.updateSelectedDay(selectedDay);
+          controller.updateFocusedDay(focusedDay);
+        },
+        daysOfWeekHeight: 42,
+
+        daysOfWeekStyle: DaysOfWeekStyle(
+          weekdayStyle: getboldStyle(
+            color: ColorManager.kBlackColor,
+            fontSize: 16,
+          ),
+          weekendStyle: getboldStyle(
+            color: ColorManager.kRedColor,
+            fontSize: 16,
+          ),
+          //decoration: BoxDecoration(shape: BoxShape.circle, color: ColorManager.kWhiteColor,
+
+          //),
+        ),
+
+        headerStyle:
+
+        HeaderStyle(
+          // Customize the text style of week day labels here
+          headerPadding: const EdgeInsets.symmetric(horizontal: 40.0),
+          formatButtonVisible: false,
+          titleCentered: true,
+          leftChevronVisible: true,
+          titleTextStyle: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: ColorManager.kBlackColor,
+            fontSize: 18,
+          ),
+          rightChevronMargin: const EdgeInsets.only(right: 0),
+          rightChevronIcon: Container(
+            padding: const EdgeInsets.all(4.0),
+            decoration: BoxDecoration(
+              gradient:LinearGradient(
+                colors: [ColorManager.secondary, ColorManager.primaryDark], // Static gradient
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.chevron_right, color: ColorManager.kBlackColor),
+          ),
+          leftChevronIcon: Container(
+            padding: const EdgeInsets.all(4.0),
+            decoration: BoxDecoration(
+              gradient:LinearGradient(
+                colors: [ColorManager.secondary, ColorManager.primaryDark], // Static gradient
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              shape: BoxShape.circle
+            ),
+            child: Icon(Icons.chevron_left, color: ColorManager.kBlackColor),
+          ),
+          leftChevronMargin: const EdgeInsets.only(left: 0),
+        ),
+        calendarStyle: CalendarStyle(
+          defaultTextStyle: getsemiboldStyle(
+            color: ColorManager.kBlackColor,
+            fontSize: 15,
+          ),
+          // tableBorder: TableBorder(
+          //   borderRadius: BorderRadius.all(Radius.circular(10.0)),
+          //   top: BorderSide(color: Colors.grey.shade200,),right: BorderSide(color: Colors.grey.shade200),
+          // left: BorderSide(color: Colors.grey.shade200,),bottom: BorderSide(color: Colors.grey.shade200,),
+          // ),
+
+          todayTextStyle: getboldStyle(
+            color: ColorManager.kBlackColor,
+            fontSize: 16,
+          ),
+          outsideTextStyle: getsemiboldStyle(
+            color: ColorManager.kGreyColor,
+            fontSize: 15,
+          ),
+          selectedTextStyle: getsemiboldStyle(
+            color: ColorManager.kWhiteColor,
+            fontSize: 15,
+          ),
+          // outsideDecoration: ,
+          todayDecoration: BoxDecoration(
+            color: ColorManager.secondary,
+            shape: BoxShape.circle,
+          ),
+          selectedDecoration: BoxDecoration(
+            color: ColorManager.primary,
+            shape: BoxShape.circle,
+          ),
+          // weekendDecoration: BoxDecoration(
+          //     shape: BoxShape.circle, color: Colors.grey.withOpacity(0.3)),
+          weekendTextStyle: getsemiboldStyle(
+            color: ColorManager.kRedColor,
+            fontSize: 15,
+          ),
+        ), // Change the color as needed
+      ),
+      )
     );
   }
 }

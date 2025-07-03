@@ -3,6 +3,10 @@ import 'package:fastline_user/presentation/all_clubs_and_events/model.dart';
 import 'package:get/get.dart';
 
 class EventController extends GetxController {
+
+  var selectedDay = DateTime.now().obs;
+  var focusedDay = DateTime.now().obs;
+
   var selectedFilter = ''.obs;
 
   var events = <EventModel>[
@@ -108,5 +112,13 @@ class EventController extends GetxController {
       events[index].isFavorite.value = !events[index].isFavorite.value;
       events.refresh(); // Tell GetX to update the UI
     }
+  }
+
+  void updateSelectedDay(DateTime day) {
+    selectedDay.value = day;
+  }
+
+  void updateFocusedDay(DateTime day) {
+    focusedDay.value = day;
   }
 }
