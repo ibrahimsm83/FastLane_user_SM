@@ -16,3 +16,4 @@ export 'home_module/custom_drawer.dart';
 export 'about_us/about_us_screen.dart';
 export 'contact_us/contact_us_screen.dart';
 export 'profile_setting/profile_setting_screen.dart';
+export 'all_clubs_and_events/all_clubs_and_events_screen.dart';

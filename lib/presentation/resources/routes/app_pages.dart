@@ -58,10 +58,10 @@ class AppPages {
       page: () => TicketDetailsScreen(),
     ),
  //
- //    GetPage(
- //      name: AppRoutes.kHookMessageScreen,
- //      page: () => HookMessageScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kAllClubsAndEventsScreen,
+      page: () => AllClubsAndEventsScreen(),
+    ),
  //
  //    GetPage(
  //      name: AppRoutes.kSubscriptionPlanScreen,

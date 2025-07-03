@@ -11,4 +11,5 @@ export 'custom_snackbar.dart';
 export 'custom_confirmation_dialog.dart';
 export 'animated_drawer_container.dart';
 export 'top_icon_multiline_field.dart';
+export 'toggle_button_widget.dart';
 // export 'custom_dialogbox.dart';

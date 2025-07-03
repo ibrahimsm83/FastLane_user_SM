@@ -1,3 +1,4 @@
+import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
@@ -13,6 +14,8 @@ class HomeController extends GetxController {
   }
 
   void viewAll(String section) {
-    Get.toNamed('/section', arguments: {"section": section});
+    Get.toNamed(AppRoutes.kAllClubsAndEventsScreen,
+        //arguments: {"section": section}
+    );
   }
 }
