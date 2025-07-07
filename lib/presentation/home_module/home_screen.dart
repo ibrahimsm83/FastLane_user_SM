@@ -163,105 +163,108 @@ class HomeScreen extends StatelessWidget {
         itemCount: event.length,
         itemBuilder: (_, index) {
           return
-            Container(
-            width: 160,
-            margin: const EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              image: DecorationImage(
-                image: AssetImage(event[index].imageUrl),
-                fit: BoxFit.cover,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Align(
-                  alignment: Alignment.topRight,
-                  child: Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.6),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              event[index].startDateTime.split(' ')[0],
-                              style: getmediumStyle(
-                                color: ColorManager.kWhiteColor,
-                                fontSize: 8,
-                              ),
-                            ),
-                            Text(
-                              event[index].startDateTime.split(' ')[1],
-                              // 'Jan',
-                              style: getmediumStyle(
-                                color: ColorManager.kWhiteColor,
-                                fontSize: 8,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+            GestureDetector(
+              onTap: ()=>Get.toNamed(AppRoutes.kEventDetailScreen),
+              child: Container(
+              width: 160,
+              margin: const EdgeInsets.only(right: 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(
+                  image: AssetImage(event[index].imageUrl),
+                  fit: BoxFit.cover,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 5.0, vertical: 8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            event[index].eventName,
-                            style: getboldStyle(
-                              color: ColorManager.kWhiteColor,
-                              fontSize: 14,
-                            ),
-                          ),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: ColorManager.primary,
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8.0,
-                                vertical: 5.0,
-                              ),
-                              child: Text(
-                                event[index].paymentType,
-                                style: getboldStyle(
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Container(
+                        height: 30,
+                        width: 30,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.6),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                event[index].startDateTime.split(' ')[0],
+                                style: getmediumStyle(
                                   color: ColorManager.kWhiteColor,
                                   fontSize: 8,
                                 ),
                               ),
-                            ),
+                              Text(
+                                event[index].startDateTime.split(' ')[1],
+                                // 'Jan',
+                                style: getmediumStyle(
+                                  color: ColorManager.kWhiteColor,
+                                  fontSize: 8,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        event[index].location,
-                        style: getmediumStyle(
-                          color: ColorManager.kWhiteColor,
-                          fontSize: 10,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-          );
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.0, vertical: 8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              event[index].eventName,
+                              style: getboldStyle(
+                                color: ColorManager.kWhiteColor,
+                                fontSize: 14,
+                              ),
+                            ),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: ColorManager.primary,
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8.0,
+                                  vertical: 5.0,
+                                ),
+                                child: Text(
+                                  event[index].paymentType,
+                                  style: getboldStyle(
+                                    color: ColorManager.kWhiteColor,
+                                    fontSize: 8,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          event[index].location,
+                          style: getmediumStyle(
+                            color: ColorManager.kWhiteColor,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+                        ),
+            );
         },
       ),
     );

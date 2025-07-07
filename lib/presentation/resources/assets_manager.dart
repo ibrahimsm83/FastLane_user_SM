@@ -75,6 +75,9 @@ class ImageAssets {
   static const String kMessage= "$ICON_PATH/message.svg";
   static const String kSubject= "$ICON_PATH/subject.svg";
 
+  ///event details
+  static const String kCalendar= "$ICON_PATH/calendar.svg";
+
 
 
 }

@@ -63,14 +63,14 @@ class AppPages {
       page: () => AllClubsAndEventsScreen(),
     ),
  //
- //    GetPage(
- //      name: AppRoutes.kSubscriptionPlanScreen,
- //      page: () => SubscriptionPlanScreen(),
- //    ),
- //    GetPage(
- //      name: AppRoutes.kSettingsScreen,
- //      page: () => SettingsScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kEventDetailScreen,
+      page: () => EventDetailScreen(eventId: "1",),
+    ),
+    GetPage(
+      name: AppRoutes.kBuyTicketScreen,
+      page: () => BuyTicketScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kWhoViewYourProfileScreen,
  //      page: () => WhoViewYourProfileScreen(),
