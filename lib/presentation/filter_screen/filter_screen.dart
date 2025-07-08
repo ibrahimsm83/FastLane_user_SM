@@ -1,4 +1,5 @@
 import 'package:fastline_user/presentation/filter_screen/controller.dart';
+import 'package:fastline_user/presentation/filter_screen/placeas_search_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -20,7 +21,7 @@ class FilterScreen extends StatelessWidget {
 
   final List<String> entryTypes = ['Free Entry', 'Paid Entry'];
 
-   String googleApiKey = "AIzaSyCN-orHhvX_VLrGkgwqrfU1RDUaSlyHUj0";
+  String googleApiKey = "AIzaSyCN-orHhvX_VLrGkgwqrfU1RDUaSlyHUj0";
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,14 @@ class FilterScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSearchBar(),
+            _buildSearchBar(() async {
+              final result = await Get.to(
+                () => PlaceSearchScreen(controller: controller),
+              );
+              if (result != null) {
+                controller.selectedLocation.value = result;
+              }
+            }),
             Divider(color: Colors.white12),
 
             SizedBox(height: 10),
@@ -171,83 +179,103 @@ class FilterScreen extends StatelessWidget {
     );
   }
 
-
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: Container(
-        height: 48,
-        decoration: BoxDecoration(
-          color: Color(0xFF1E1E1E),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(
-          children: [
-            SvgPicture.asset(ImageAssets.kLocation),
-            const SizedBox(width: 8),
-            Expanded(
-              child: TextField(
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(
-                  border: InputBorder.none,
-                  hintText: "Location",
-                  hintStyle: TextStyle(color: Colors.grey),
+  Widget _buildSearchBar(void Function()? onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Container(
+          height: 48,
+          decoration: BoxDecoration(
+            color: Color(0xFF1E1E1E),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              SvgPicture.asset(ImageAssets.kLocation),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Obx(
+                  () => TextField(
+                    enabled: false,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText:
+                          controller.selectedLocation.isEmpty
+                              ? "Location"
+                              : controller.selectedLocation.value,
+                      hintStyle: const TextStyle(color: Colors.grey),
+                    ),
+                  ),
                 ),
+
+                // TextField(
+                //   onTap: onTap,
+                //   style: const TextStyle(color: Colors.white),
+                //   readOnly: true,
+                //   decoration: const InputDecoration(
+                //     border: InputBorder.none,
+                //     hintText: "Location",
+                //     hintStyle: TextStyle(color: Colors.grey),
+                //   ),
+                // ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
-//   Widget _buildSearchBar() {
-//     return Padding(
-//       padding: const EdgeInsets.symmetric(horizontal: 10),
-//       child: GestureDetector(
-//         onTap: () async {
-//           Prediction? prediction = await PlacesAutocomplete.show(
-//             context: Get.context!,
-//             apiKey: googleApiKey,
-//             mode: Mode.overlay, // or Mode.fullscreen
-//             language: "en",
-//             components: [Component(Component.country, "pk")], // optional
-//           );
-//
-//           if (prediction != null) {
-//             // You can extract place description or placeId here
-//             print("Selected place: ${prediction.description}");
-//
-//             // Optional: Store it in your controller
-//             // controller.selectedLocation.value = prediction.description!;
-//           }
-//         },
-//         child: Container(
-//           height: 48,
-//           decoration: BoxDecoration(
-//             color: Color(0xFF1E1E1E),
-//             borderRadius: BorderRadius.circular(12),
-//           ),
-//           padding: const EdgeInsets.symmetric(horizontal: 12),
-//           child: Row(
-//             children: [
-//               SvgPicture.asset(ImageAssets.kLocation),
-//               const SizedBox(width: 8),
-//               Expanded(
-//                 child: IgnorePointer(
-//                   child: TextField(
-//                     style: const TextStyle(color: Colors.white),
-//                     decoration: const InputDecoration(
-//                       border: InputBorder.none,
-//                       hintText: "Location",
-//                       hintStyle: TextStyle(color: Colors.grey),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
+
+  //   Widget _buildSearchBar() {
+  //     return Padding(
+  //       padding: const EdgeInsets.symmetric(horizontal: 10),
+  //       child: GestureDetector(
+  //         onTap: () async {
+  //           Prediction? prediction = await PlacesAutocomplete.show(
+  //             context: Get.context!,
+  //             apiKey: googleApiKey,
+  //             mode: Mode.overlay, // or Mode.fullscreen
+  //             language: "en",
+  //             components: [Component(Component.country, "pk")], // optional
+  //           );
+  //
+  //           if (prediction != null) {
+  //             // You can extract place description or placeId here
+  //             print("Selected place: ${prediction.description}");
+  //
+  //             // Optional: Store it in your controller
+  //             // controller.selectedLocation.value = prediction.description!;
+  //           }
+  //         },
+  //         child: Container(
+  //           height: 48,
+  //           decoration: BoxDecoration(
+  //             color: Color(0xFF1E1E1E),
+  //             borderRadius: BorderRadius.circular(12),
+  //           ),
+  //           padding: const EdgeInsets.symmetric(horizontal: 12),
+  //           child: Row(
+  //             children: [
+  //               SvgPicture.asset(ImageAssets.kLocation),
+  //               const SizedBox(width: 8),
+  //               Expanded(
+  //                 child: IgnorePointer(
+  //                   child: TextField(
+  //                     style: const TextStyle(color: Colors.white),
+  //                     decoration: const InputDecoration(
+  //                       border: InputBorder.none,
+  //                       hintText: "Location",
+  //                       hintStyle: TextStyle(color: Colors.grey),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ),
+  //     );
 }

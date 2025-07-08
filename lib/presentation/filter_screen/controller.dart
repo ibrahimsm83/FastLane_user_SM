@@ -1,6 +1,9 @@
 import 'package:get/get.dart';
 
 class FilterController extends GetxController {
+
+  String googleApiKey="AIzaSyCN-orHhvX_VLrGkgwqrfU1RDUaSlyHUj0";
+  // String googleApiKey="AIzaSyCymmgkhB3C_TdQc44guNOCufsGtqQe7U4";//Amarsidy map api
   var selectedLocation = ''.obs;
 
   var selectedClubTypes = <String>[].obs;

@@ -47,6 +47,8 @@ dependencies:
   firebase_core: ^3.12.1
   firebase_messaging: ^15.2.4
   google_maps_flutter: ^2.11.0
+  http: ^1.4.0
+#  flutter_launcher_icons: ^0.14.3
 
 
 
@@ -55,7 +57,12 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  change_app_package_name: ^1.5.0
+#  change_app_package_name: ^1.5.0
+#flutter_launcher_icons:
+#  android: "launcher_icon"
+#  ios: true
+#  image_path: "assets/applogo.png"
+#  min_sdk_android: 21 # android min sdk min:16, default 21
 #  dart run change_app_package_name:main com.pixelgenesys.fastline_user
 #  dart run change_app_package_name:main com.pixelgenesys.fastlineuser
 
