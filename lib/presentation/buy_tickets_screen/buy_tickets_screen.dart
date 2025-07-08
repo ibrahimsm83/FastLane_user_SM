@@ -28,9 +28,9 @@ class BuyTicketScreen extends StatelessWidget {
             ),
           ),
         ),
-        title:  Text(
-         "Buy Ticket",
-          style:getboldStyle(color: ColorManager.kWhiteColor,fontSize: 18),
+        title: Text(
+          "Buy Ticket",
+          style: getboldStyle(color: ColorManager.kWhiteColor, fontSize: 18),
         ),
         centerTitle: true,
       ),
@@ -42,7 +42,10 @@ class BuyTicketScreen extends StatelessWidget {
             // Ticket Tier Selection
             Text(
               'Select Ticket Tier',
-              style: getboldStyle(color: ColorManager.kWhiteColor,fontSize: 18),
+              style: getboldStyle(
+                color: ColorManager.kWhiteColor,
+                fontSize: 18,
+              ),
             ),
             SizedBox(height: 30),
 
@@ -224,31 +227,6 @@ class BuyTicketScreen extends StatelessWidget {
                 ),
               ),
             ),
-            // SizedBox(
-            //   width: double.infinity,
-            //   child: ElevatedButton(
-            //     style: ElevatedButton.styleFrom(
-            //       padding: EdgeInsets.symmetric(vertical: 15),
-            //       backgroundColor: Colors.yellow,
-            //       shape: RoundedRectangleBorder(
-            //         borderRadius: BorderRadius.circular(30),
-            //       ),
-            //     ),
-            //     onPressed: () {
-            //       // Handle Buy Action
-            //       Get.snackbar(
-            //         'Success',
-            //         'Tickets purchased successfully!',
-            //         backgroundColor: Colors.green,
-            //         colorText: Colors.white,
-            //       );
-            //     },
-            //     child: Text(
-            //       'Buy Now',
-            //       style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
       ),

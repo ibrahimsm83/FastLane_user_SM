@@ -12,7 +12,7 @@ class EventDetailsController extends GetxController {
       isLoading.value = true;
 
       // Simulate API call
-      await Future.delayed(Duration(seconds: 1)); // simulate delay
+      await Future.delayed(Duration(milliseconds:500)); // simulate delay
 
       // Replace with your real API response
       event.value = EventDetailsModel(

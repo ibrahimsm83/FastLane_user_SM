@@ -77,6 +77,8 @@ class ImageAssets {
 
   ///event details
   static const String kCalendar= "$ICON_PATH/calendar.svg";
+  static const String kClubType= "$ICON_PATH/club_Type.svg";
+  static const String kEntryType= "$ICON_PATH/EntryType.svg";
 
 
 

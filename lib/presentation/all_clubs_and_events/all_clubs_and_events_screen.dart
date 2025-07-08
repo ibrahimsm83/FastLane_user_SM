@@ -16,7 +16,7 @@ class AllClubsAndEventsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      
+
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,17 +26,20 @@ class AllClubsAndEventsScreen extends StatelessWidget {
             Row(
               children: [
                 InkWell(
-                  onTap: ()=>Get.back(),
+                  onTap: () => Get.back(),
                   child: Padding(
                     padding: const EdgeInsets.only(left: 8.0),
                     child: Container(
-                      height: 30,width: 30,
+                      height: 30,
+                      width: 30,
                       decoration: BoxDecoration(
                         color: ColorManager.kHintTextColor,
                         shape: BoxShape.circle,
-
                       ),
-                      child: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
+                      child: Icon(
+                        Icons.arrow_back_ios_sharp,
+                        color: Colors.white,
+                      ),
                       // IconButton(
                       //   onPressed: () => Get.back(),
                       //   icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
@@ -50,17 +53,20 @@ class AllClubsAndEventsScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 16),
-                  child: Row(
-                    children: [
-                      Icon(Icons.filter_list, color: Colors.white),
-                      SizedBox(width: 10.0),
-                      Text(
-                        "Filters ",
-                        style: getRegularStyle(color: ColorManager.kWhiteColor),
-                      ),
-                    ],
+                InkWell(
+                  onTap: ()=>Get.toNamed(AppRoutes.kFilterScreen),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: Row(
+                      children: [
+                        Icon(Icons.filter_list, color: Colors.white),
+                        SizedBox(width: 10.0),
+                        Text(
+                          "Filters ",
+                          style: getRegularStyle(color: ColorManager.kWhiteColor),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 //  SizedBox(width: 20.0),
@@ -77,8 +83,7 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final event = controller.filteredEvents[index];
                     return GestureDetector(
-                      onTap: () {},
-                      //=> Get.to(() => EventDetailScreen(event: event)),
+                      onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen),
                       child: _buildEventCard(event),
                     );
                   },
@@ -109,7 +114,7 @@ class AllClubsAndEventsScreen extends StatelessWidget {
 
   Widget _buildSearchBar() {
     return Padding(
-      padding: const EdgeInsets.only(right: 16,left: 8.0),
+      padding: const EdgeInsets.only(right: 16, left: 8.0),
       child: Container(
         height: 48,
         decoration: BoxDecoration(
@@ -331,123 +336,129 @@ class AllClubsAndEventsScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: ColorManager.kWhiteColor,
-         borderRadius: BorderRadius.circular(10.0),
-        border: Border.all(color: Colors.grey.shade200)
+        borderRadius: BorderRadius.circular(10.0),
+        border: Border.all(color: Colors.grey.shade200),
       ),
-      child: Obx(() =>  TableCalendar(
-        firstDay: DateTime.utc(2010, 10, 16),
-        lastDay: DateTime.utc(2030, 3, 14),
-        focusedDay: controller.focusedDay.value,//_focusedDay,
-        daysOfWeekVisible: true,
-        selectedDayPredicate: (day) {
-          // return isSameDay(_selectedDay, day);
-          return isSameDay(controller.selectedDay.value, day);
-        },
-        onDaySelected: (selectedDay, focusedDay) {
-          // setState(() {
-          //   _selectedDay = selectedDay;
-          //   _focusedDay = focusedDay; // update `_focusedDay` here as well
-          // });
-          controller.updateSelectedDay(selectedDay);
-          controller.updateFocusedDay(focusedDay);
-        },
-        daysOfWeekHeight: 42,
+      child: Obx(
+        () => TableCalendar(
+          firstDay: DateTime.utc(2010, 10, 16),
+          lastDay: DateTime.utc(2030, 3, 14),
+          focusedDay: controller.focusedDay.value,
+          //_focusedDay,
+          daysOfWeekVisible: true,
+          selectedDayPredicate: (day) {
+            // return isSameDay(_selectedDay, day);
+            return isSameDay(controller.selectedDay.value, day);
+          },
+          onDaySelected: (selectedDay, focusedDay) {
+            // setState(() {
+            //   _selectedDay = selectedDay;
+            //   _focusedDay = focusedDay; // update `_focusedDay` here as well
+            // });
+            controller.updateSelectedDay(selectedDay);
+            controller.updateFocusedDay(focusedDay);
+          },
+          daysOfWeekHeight: 42,
 
-        daysOfWeekStyle: DaysOfWeekStyle(
-          weekdayStyle: getboldStyle(
-            color: ColorManager.kBlackColor,
-            fontSize: 16,
+          daysOfWeekStyle: DaysOfWeekStyle(
+            weekdayStyle: getboldStyle(
+              color: ColorManager.kBlackColor,
+              fontSize: 16,
+            ),
+            weekendStyle: getboldStyle(
+              color: ColorManager.kRedColor,
+              fontSize: 16,
+            ),
+            //decoration: BoxDecoration(shape: BoxShape.circle, color: ColorManager.kWhiteColor,
+
+            //),
           ),
-          weekendStyle: getboldStyle(
-            color: ColorManager.kRedColor,
-            fontSize: 16,
-          ),
-          //decoration: BoxDecoration(shape: BoxShape.circle, color: ColorManager.kWhiteColor,
 
-          //),
-        ),
-
-        headerStyle:
-
-        HeaderStyle(
-          // Customize the text style of week day labels here
-          headerPadding: const EdgeInsets.symmetric(horizontal: 40.0),
-          formatButtonVisible: false,
-          titleCentered: true,
-          leftChevronVisible: true,
-          titleTextStyle: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: ColorManager.kBlackColor,
-            fontSize: 18,
-          ),
-          rightChevronMargin: const EdgeInsets.only(right: 0),
-          rightChevronIcon: Container(
-            padding: const EdgeInsets.all(4.0),
-            decoration: BoxDecoration(
-              gradient:LinearGradient(
-                colors: [ColorManager.secondary, ColorManager.primaryDark], // Static gradient
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+          headerStyle: HeaderStyle(
+            // Customize the text style of week day labels here
+            headerPadding: const EdgeInsets.symmetric(horizontal: 40.0),
+            formatButtonVisible: false,
+            titleCentered: true,
+            leftChevronVisible: true,
+            titleTextStyle: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: ColorManager.kBlackColor,
+              fontSize: 18,
+            ),
+            rightChevronMargin: const EdgeInsets.only(right: 0),
+            rightChevronIcon: Container(
+              padding: const EdgeInsets.all(4.0),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    ColorManager.secondary,
+                    ColorManager.primaryDark,
+                  ], // Static gradient
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                shape: BoxShape.circle,
               ),
+              child: Icon(Icons.chevron_right, color: ColorManager.kBlackColor),
+            ),
+            leftChevronIcon: Container(
+              padding: const EdgeInsets.all(4.0),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    ColorManager.secondary,
+                    ColorManager.primaryDark,
+                  ], // Static gradient
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.chevron_left, color: ColorManager.kBlackColor),
+            ),
+            leftChevronMargin: const EdgeInsets.only(left: 0),
+          ),
+          calendarStyle: CalendarStyle(
+            defaultTextStyle: getsemiboldStyle(
+              color: ColorManager.kBlackColor,
+              fontSize: 15,
+            ),
+
+            // tableBorder: TableBorder(
+            //   borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            //   top: BorderSide(color: Colors.grey.shade200,),right: BorderSide(color: Colors.grey.shade200),
+            // left: BorderSide(color: Colors.grey.shade200,),bottom: BorderSide(color: Colors.grey.shade200,),
+            // ),
+            todayTextStyle: getboldStyle(
+              color: ColorManager.kBlackColor,
+              fontSize: 16,
+            ),
+            outsideTextStyle: getsemiboldStyle(
+              color: ColorManager.kGreyColor,
+              fontSize: 15,
+            ),
+            selectedTextStyle: getsemiboldStyle(
+              color: ColorManager.kWhiteColor,
+              fontSize: 15,
+            ),
+            // outsideDecoration: ,
+            todayDecoration: BoxDecoration(
+              color: ColorManager.secondary,
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.chevron_right, color: ColorManager.kBlackColor),
-          ),
-          leftChevronIcon: Container(
-            padding: const EdgeInsets.all(4.0),
-            decoration: BoxDecoration(
-              gradient:LinearGradient(
-                colors: [ColorManager.secondary, ColorManager.primaryDark], // Static gradient
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              shape: BoxShape.circle
+            selectedDecoration: BoxDecoration(
+              color: ColorManager.primary,
+              shape: BoxShape.circle,
             ),
-            child: Icon(Icons.chevron_left, color: ColorManager.kBlackColor),
-          ),
-          leftChevronMargin: const EdgeInsets.only(left: 0),
+            // weekendDecoration: BoxDecoration(
+            //     shape: BoxShape.circle, color: Colors.grey.withOpacity(0.3)),
+            weekendTextStyle: getsemiboldStyle(
+              color: ColorManager.kRedColor,
+              fontSize: 15,
+            ),
+          ), // Change the color as needed
         ),
-        calendarStyle: CalendarStyle(
-          defaultTextStyle: getsemiboldStyle(
-            color: ColorManager.kBlackColor,
-            fontSize: 15,
-          ),
-          // tableBorder: TableBorder(
-          //   borderRadius: BorderRadius.all(Radius.circular(10.0)),
-          //   top: BorderSide(color: Colors.grey.shade200,),right: BorderSide(color: Colors.grey.shade200),
-          // left: BorderSide(color: Colors.grey.shade200,),bottom: BorderSide(color: Colors.grey.shade200,),
-          // ),
-
-          todayTextStyle: getboldStyle(
-            color: ColorManager.kBlackColor,
-            fontSize: 16,
-          ),
-          outsideTextStyle: getsemiboldStyle(
-            color: ColorManager.kGreyColor,
-            fontSize: 15,
-          ),
-          selectedTextStyle: getsemiboldStyle(
-            color: ColorManager.kWhiteColor,
-            fontSize: 15,
-          ),
-          // outsideDecoration: ,
-          todayDecoration: BoxDecoration(
-            color: ColorManager.secondary,
-            shape: BoxShape.circle,
-          ),
-          selectedDecoration: BoxDecoration(
-            color: ColorManager.primary,
-            shape: BoxShape.circle,
-          ),
-          // weekendDecoration: BoxDecoration(
-          //     shape: BoxShape.circle, color: Colors.grey.withOpacity(0.3)),
-          weekendTextStyle: getsemiboldStyle(
-            color: ColorManager.kRedColor,
-            fontSize: 15,
-          ),
-        ), // Change the color as needed
       ),
-      )
     );
   }
 }

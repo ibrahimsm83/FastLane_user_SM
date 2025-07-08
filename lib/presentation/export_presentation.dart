@@ -19,3 +19,4 @@ export 'profile_setting/profile_setting_screen.dart';
 export 'all_clubs_and_events/all_clubs_and_events_screen.dart';
 export 'events_details_screen/event_details_screen.dart';
 export 'buy_tickets_screen/buy_tickets_screen.dart';
+export 'filter_screen/filter_screen.dart';

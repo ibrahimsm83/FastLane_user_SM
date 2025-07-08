@@ -17,7 +17,7 @@ class AppRoutes {
   static const String kAllClubsAndEventsScreen= '/AllClubsAndEventsScreen';
   static const String kEventDetailScreen= '/EventDetailScreen';
   static const String kBuyTicketScreen= '/BuyTicketScreen';
-  // static const String kWhoIWantToDateScreen= '/WhoIWantToDateScreen';
+  static const String kFilterScreen= '/FilterScreen';
   // static const String kWhereAreYouFromScreen= '/WhereAreYouFromScreen';
 
   // static const String kEditProfileScreen= '/EditProfileScreen';

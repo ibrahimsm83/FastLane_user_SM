@@ -71,10 +71,10 @@ class AppPages {
       name: AppRoutes.kBuyTicketScreen,
       page: () => BuyTicketScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kWhoViewYourProfileScreen,
- //      page: () => WhoViewYourProfileScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kFilterScreen,
+      page: () => FilterScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kNotificationScreen,
  //      page: () => NotificationScreen(),
