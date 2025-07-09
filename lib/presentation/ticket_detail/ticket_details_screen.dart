@@ -31,71 +31,69 @@ class TicketDetailsScreen extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              border: Border.all(color: ColorManager.primary),
-              borderRadius: BorderRadius.circular(25),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(25),
-              child: ClipPath(
-                clipper: TicketClipper(),
-                child: Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Dummy QR or Image
-                      Icon(Icons.qr_code_2, size: 200),
-                      const SizedBox(height: 10),
-                      Text(
-                        ticket['title'],
-                        //'Oliver Tree Concert: Hungary',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                          color: Colors.black,
-                        ),
+      body: Padding(
+        padding:  EdgeInsets.only(left: 24.0,right: 24,top: AppSize.sizeHeight(context)*0.1),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            border: Border.all(color: ColorManager.primary),
+            borderRadius: BorderRadius.circular(25),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(25),
+            child: ClipPath(
+              clipper: TicketClipper(),
+              child: Container(
+                color: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Dummy QR or Image
+                    Icon(Icons.qr_code_2, size: 200),
+                    const SizedBox(height: 10),
+                    Text(
+                      ticket['title'],
+                      //'Oliver Tree Concert: Hungary',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: Colors.black,
                       ),
-                      const SizedBox(height: 12),
-                      const Divider(thickness: 1, color: Colors.black12),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 12,
-                        ),
-                        child: Column(
-                          children: [
-                            rowItem(
-                              'Date',
-                              'Time',
-                              ticket['date'],
-                              ticket['time'],
-                            ),
-                            SizedBox(height: 10.0),
-                            rowItem(
-                              'Venue',
-                              'Ticket',
-                              ticket['venue'],
-                              ticket['ticket'],
-                            ),
-                            SizedBox(height: 10.0),
-                            rowItem(
-                              'Perks',
-                              '',
-                              'Complementary Two Glass Drink',
-                              '',
-                            ),
-                          ],
-                        ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Divider(thickness: 1, color: Colors.black12),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
                       ),
-                    ],
-                  ),
+                      child: Column(
+                        children: [
+                          rowItem(
+                            'Date',
+                            'Time',
+                            ticket['date'],
+                            ticket['time'],
+                          ),
+                          SizedBox(height: 10.0),
+                          rowItem(
+                            'Venue',
+                            'Ticket',
+                            ticket['venue'],
+                            ticket['ticket'],
+                          ),
+                          SizedBox(height: 10.0),
+                          rowItem(
+                            'Perks',
+                            '',
+                            'Complementary Two Glass Drink',
+                            '',
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

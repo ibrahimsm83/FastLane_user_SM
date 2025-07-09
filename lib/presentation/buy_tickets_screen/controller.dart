@@ -14,7 +14,7 @@ class TicketController extends GetxController {
   }
 
   void decreaseGeneral() {
-    if (generalQty.value > 1) generalQty.value--;
+    if (generalQty.value >= 1) generalQty.value--;
   }
 
   void increaseVip() {
@@ -22,6 +22,6 @@ class TicketController extends GetxController {
   }
 
   void decreaseVip() {
-    if (vipQty.value > 1) vipQty.value--;
+    if (vipQty.value >= 1) vipQty.value--;
   }
 }

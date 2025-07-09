@@ -10,7 +10,8 @@ class HomeController extends GetxController {
 
   void navigateToFilter(String filterName) {
     // e.g. you can use this to navigate to filter results
-    Get.toNamed('/filterResults', arguments: {"filter": filterName});
+    // Get.toNamed('/filterResults', arguments: {"filter": filterName});
+    Get.toNamed(AppRoutes.kAllClubsAndEventsScreen,);
   }
 
   void viewAll(String section) {

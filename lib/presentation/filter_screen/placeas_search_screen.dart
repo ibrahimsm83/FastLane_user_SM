@@ -23,7 +23,6 @@ class _PlaceSearchScreenState extends State<PlaceSearchScreen> {
     setState(() {
       isLoading = true;
     });
-print(widget.controller.googleApiKey);
     final url =
         "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$query&types=(cities)&key=${widget.controller.googleApiKey}";
     final response = await http.get(Uri.parse(url));

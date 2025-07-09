@@ -154,17 +154,19 @@ class _SignupScreenState extends State<SignupScreen> {
                             text: AppStrings.kSignup,
                             onTap: () {
                               if (_formKey.currentState!.validate()) {
-                                print(_emailController.text);
-                                print(_passwordController.text);
+                                Get.back();
+                                // print(_emailController.text);
+                                // print(_passwordController.text);
                                 // Get.offAllNamed(AppRoutes.kHomeScreen);
                                 CustomSnacksBar.showSnackBar(
                                   context,
-                                  "Login Successfully",
+                                  "SignUp Successfully",
                                   icon: Icon(
                                     Icons.check,
                                     color: ColorManager.kWhiteColor,
                                   ),
                                 );
+
                               }
                             },
                           ),

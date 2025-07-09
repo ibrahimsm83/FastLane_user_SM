@@ -22,7 +22,7 @@ void main() async{
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
 // Get FCM token
-  String? token = await FirebaseMessaging.instance.getToken();
-  print('📱 Device Token: $token');
+//   String? token = await FirebaseMessaging.instance.getToken();
+//   print('📱 Device Token: $token');
   runApp(MyApp());
 }

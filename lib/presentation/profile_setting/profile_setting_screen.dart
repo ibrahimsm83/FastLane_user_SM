@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../export_fastilne_user.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -10,6 +13,10 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
+  File? _profileImage;
+  final ImagePicker _picker = ImagePicker();
+
+
   bool isEditing = false;
 
   final TextEditingController nameController = TextEditingController(
@@ -80,19 +87,36 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               alignment: Alignment.bottomRight,
               children: [
                 CircleAvatar(
-                  radius: 50,
-                  backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
-                ),
+                    radius: 50,
+                    backgroundImage: _profileImage != null
+                        ? FileImage(_profileImage!)
+                        : const NetworkImage('https://i.pravatar.cc/300') as ImageProvider,
+                // CircleAvatar(
+                //   radius: 50,
+                //   backgroundImage: NetworkImage('https://i.pravatar.cc/300'),
+                 ),
                 if (isEditing)
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: ColorManager.primary,
-                    child: Icon(
-                      Icons.camera_alt,
-                      size: 16,
-                      color: Colors.black,
+                  GestureDetector(
+                    onTap: _showImagePickerBottomSheet,
+                    child: CircleAvatar(
+                      radius: 16,
+                      backgroundColor: ColorManager.primary,
+                      child: const Icon(
+                        Icons.camera_alt,
+                        size: 16,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
+                  // CircleAvatar(
+                  //   radius: 16,
+                  //   backgroundColor: ColorManager.primary,
+                  //   child: Icon(
+                  //     Icons.camera_alt,
+                  //     size: 16,
+                  //     color: Colors.black,
+                  //   ),
+                  // ),
               ],
             ),
             const SizedBox(height: 12),
@@ -250,4 +274,48 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ),
     );
   }
+
+  Future<void> _pickImage(ImageSource source) async {
+    final pickedFile = await _picker.pickImage(source: source);
+    if (pickedFile != null) {
+      setState(() {
+        _profileImage = File(pickedFile.path);
+      });
+    }
+  }
+
+  void _showImagePickerBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: ColorManager.kAppBlackColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.camera_alt, color: Colors.amber),
+                title: const Text('Camera', style: TextStyle(color: Colors.white)),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.camera);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library, color: Colors.amber),
+                title: const Text('Gallery', style: TextStyle(color: Colors.white)),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.gallery);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
 }
