@@ -1,4 +1,4 @@
-package com.example.fastline_user
+package com.pixelgenesys.fastlineuser
 
 import io.flutter.embedding.android.FlutterActivity
 

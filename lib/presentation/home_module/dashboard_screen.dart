@@ -1,0 +1,311 @@
+// ignore_for_file: deprecated_member_use
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import '../../export_fastilne_user.dart';
+
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  late PageController _pagecontroller;
+  var _currentIndex = 0;
+
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  late final GlobalKey<AnimatedDrawerContainerState> _drawerKey;
+
+  @override
+  void initState() {
+    _pagecontroller = PageController(initialPage: _currentIndex);
+    _drawerKey = GlobalKey<AnimatedDrawerContainerState>();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedDrawerContainer(
+      key: _drawerKey,
+      drawerContent: CustomDrawer(
+        onClose: () {
+          _drawerKey.currentState?.closeDrawer();
+        },
+        userName: "harrisonjack 235",
+        userEmail: "harrisonjack@email.com",
+        profileImageUrl:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnVnTc-yabKHd9ZBsEXbqnumpa-FYUlS2RWLb2w9kocKd3LNb14pVr0UTs_XR3S0ENGiM&usqp=CAU",
+        onMenuSelected: (menuKey) {
+          _drawerKey.currentState?.closeDrawer(); // Close drawer first
+
+          // Then navigate
+          switch (menuKey) {
+            case 'profile':
+              Get.toNamed(AppRoutes.kProfileSettingScreen);
+              break;
+            case 'about':
+              Get.toNamed(
+                AppRoutes.kAboutUsScreen,
+                arguments: {
+                  'appBarTitle': AppStrings.kAboutUs,
+                  'heading': 'Lorem Ipsum',
+                  'description': AppStrings.kLoremIpsumDummyText,
+                },
+              );
+              break;
+            case 'contact':
+              Get.toNamed(AppRoutes.kContactUsScreen);
+              break;
+            case 'privacy':
+              Get.toNamed(
+                AppRoutes.kAboutUsScreen,
+                arguments: {
+                  'appBarTitle': AppStrings.kPrivacyPolicy,
+                  'heading': 'Lorem Ipsum',
+                  'description': AppStrings.kLoremIpsumDummyText,
+                },
+              );
+              break;
+            case 'terms':
+              Get.toNamed(
+                AppRoutes.kAboutUsScreen,
+                arguments: {
+                  'appBarTitle': AppStrings.kTermsAndConditions,
+                  'heading': 'Lorem Ipsum',
+                  'description': AppStrings.kLoremIpsumDummyText,
+                },
+              );
+              break;
+            case 'logout':
+              showDialog(
+                context: context,
+                builder:
+                    (_) => CustomConfirmationDialog(
+                      icon: ImageAssets.kDeleteIcon,
+                      title: 'Logout!',
+                      message: 'Are you sure you want to logout?',
+                      primaryButtonText: 'Yes',
+                      secondaryButtonText: 'No',
+                      onPrimaryPressed: () {
+                        Navigator.pop(context);
+                        Get.offAllNamed(AppRoutes.kLogin);
+                      },
+                      onSecondaryPressed: () {
+                        Navigator.pop(context);
+                      },
+                    ),
+              );
+              break;
+          }
+        },
+      ),
+
+      child: Scaffold(
+        key: _scaffoldKey,
+        // attach the key here
+        backgroundColor: ColorManager.kAppBlackColor,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          leading: GestureDetector(
+            onTap: () => _drawerKey.currentState?.openDrawer(),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: ColorManager.kHintTextColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SvgPicture.asset(ImageAssets.kSideManu),
+                ),
+              ),
+            ),
+          ),
+          title:
+              _currentIndex == 0
+                  ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    // crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Icon(Icons.location_on, color: Colors.grey),
+                      SizedBox(width: 4),
+                      Text(
+                        "New York",
+                        style: getmediumStyle(
+                          color: ColorManager.kWhiteColor,
+                          fontSize: 20,
+                          lineHeight: 14,
+                        ),
+                      ),
+                      SizedBox(width: 50),
+                    ],
+                  )
+                  : Text(
+                    _currentIndex == 1
+                        ? "My Tickets"
+                        : _currentIndex == 2
+                        ? "Favourites"
+                        : "Notifications",
+                    style: getmediumStyle(
+                      color: ColorManager.kWhiteColor,
+                      fontSize: 20,
+                      lineHeight: 14,
+                    ),
+                  ),
+          centerTitle: true,
+        ),
+
+        extendBody: true,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: PageView(
+                  scrollDirection: Axis.horizontal,
+                  physics: NeverScrollableScrollPhysics(),
+                  controller: _pagecontroller,
+                  onPageChanged: (val) {
+                    setState(() {
+                      _currentIndex = val;
+                    });
+                  },
+                  children: <Widget>[
+                    HomeScreen(),
+                    TicketScreen(),
+                    FavoritesScreen(),
+                    NotificationScreen(),
+                    // Container(child: Text("Home")),
+                   // Container(child: Text("My Tickets")),
+                   //  Container(child: Text("Favourites")),
+                   // Container(child: Text("Notifications")),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: _buildBottomNavBar(),
+      ),
+    );
+  }
+
+  Widget _buildBottomNavBar() {
+    return Padding(
+      padding: const EdgeInsets.all(0.0),
+      child: ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(26.0),
+          topRight: Radius.circular(26.0),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [ColorManager.secondary, ColorManager.primaryDark],
+              // Static gradient
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            currentIndex: _currentIndex,
+            backgroundColor: Colors.transparent,
+            showUnselectedLabels: true,
+            selectedFontSize: 0.0,
+            unselectedFontSize: 0.0,
+            elevation: 0.0,
+            onTap: (value) {
+              setState(() => _currentIndex = value);
+              _pagecontroller.jumpToPage(value);
+            },
+            items: [
+              bottomNavbaritem(
+                title: AppStrings.kHome,
+                IconName:
+                    _currentIndex == 0
+                        ? ImageAssets.kHomeBlack
+                        : ImageAssets.kHome,
+                currentindex: 0,
+                selectedColor: Colors.black,
+                unselectedColor: Colors.black45,
+              ),
+              bottomNavbaritem(
+                title: AppStrings.kMyTickets,
+                IconName:
+                    _currentIndex == 1
+                        ? ImageAssets.kMyTicketsBlack
+                        : ImageAssets.kMyTickets,
+                currentindex: 1,
+                selectedColor: Colors.black,
+                unselectedColor: Colors.black45,
+              ),
+              bottomNavbaritem(
+                title: AppStrings.kFavorites,
+                IconName:
+                    _currentIndex == 2
+                        ? ImageAssets.kFavouriteBlack
+                        : ImageAssets.kFavourite,
+                currentindex: 2,
+                selectedColor: Colors.black,
+                unselectedColor: Colors.black45,
+              ),
+              bottomNavbaritem(
+                title: AppStrings.kNotifications,
+                IconName:
+                    _currentIndex == 3
+                        ? ImageAssets.kNotificationBlack
+                        : ImageAssets.kNotification,
+                currentindex: 3,
+                selectedColor: Colors.black,
+                unselectedColor: Colors.black45,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  BottomNavigationBarItem bottomNavbaritem({
+    String? title,
+    String? IconName,
+    int? currentindex,
+    required Color selectedColor,
+    required Color unselectedColor,
+  }) {
+    return BottomNavigationBarItem(
+      label: "",
+      icon: Padding(
+        padding: const EdgeInsets.only(top: 15.0, bottom: 10.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgPicture.asset(
+              IconName!,
+              color:
+                  currentindex == _currentIndex
+                      ? selectedColor
+                      : unselectedColor,
+            ),
+            SizedBox(height: 5.0),
+            Text(
+              title ?? "",
+              style: TextStyle(
+                fontSize: 10.sp,
+                color:
+                    currentindex == _currentIndex
+                        ? selectedColor
+                        : unselectedColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
