@@ -33,6 +33,7 @@ class AppStrings {
 
   ///Signup
   static const String kFullName = "Full Name";
+  static const String kClubName = "Club Name";
   static const String kPhoneNumber = "Phone Number";
   static const String kAddress = "Address";
   static const String signUPC = "SIGN UP";

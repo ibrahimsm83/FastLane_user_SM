@@ -81,5 +81,9 @@ class ImageAssets {
   static const String kEntryType= "$ICON_PATH/EntryType.svg";
 
 
+  ///Club
+  static const String kClub= "$ICON_PATH/club.svg";
+
+
 
 }

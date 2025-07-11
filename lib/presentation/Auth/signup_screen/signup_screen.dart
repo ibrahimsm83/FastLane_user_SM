@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../export_fastilne_user.dart';
 
@@ -11,6 +12,13 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
 
+  bool isExpanded = false;
+
+  // Dummy options
+  final List<String> options = ['Night Club', 'Lounge', 'Pub','Bar','BLive Music Venue','Beach/Pool Club'];
+
+  // Track selected options
+  final Set<String> selectedOptions = {};
   final _formKey = GlobalKey<FormState>();
 
   FocusNode node = FocusNode();
@@ -19,7 +27,7 @@ class _SignupScreenState extends State<SignupScreen> {
   FocusNode node2 = FocusNode();
   FocusNode node3 = FocusNode();
 
-  final _userNameController = TextEditingController();
+  final _clubNameController = TextEditingController();
   final _phoneNumberController = TextEditingController();
   final _addressController = TextEditingController();
   final _emailController = TextEditingController();
@@ -33,7 +41,7 @@ class _SignupScreenState extends State<SignupScreen> {
   void clear(){
     _emailController.clear();
     _passwordController.clear();
-    _userNameController.clear();
+    _clubNameController.clear();
     _phoneNumberController.clear();
     _addressController.clear();
   }
@@ -56,7 +64,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         SizedBox(height: 40),
                         GestureDetector(
                           onTap: () {
-                            _userNameController.text="jhon";
+                            _clubNameController.text="jhon";
                             _phoneNumberController.text="025896125585";
                             _emailController.text = "abc@gmail.com";
                             _passwordController.text = "Abcd@1234";
@@ -66,19 +74,28 @@ class _SignupScreenState extends State<SignupScreen> {
                         ),
                         SizedBox(height: 25),
                         CustomTitleDesWidget(title: AppStrings.kSignup,),
-                        SizedBox(height: 25),
+                        SizedBox(height: 15),
+                        Align(
+                            alignment: Alignment.topLeft,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 21.0),
+                              child: Text("Personal Info",style: getmediumStyle(color: ColorManager.kWhiteColor,fontSize: 16),),
+                            )),
+                        SizedBox(height: 10),
                         CustomeTextFormField(
-                          hintText: AppStrings.kFullName,
+                          hintText: AppStrings.kEmailHintText,
                           prefixIcon: CustomPrefixIcon(
-                            iconPath: ImageAssets.kUser
+                            iconPath: ImageAssets.kEmailIcon,
                           ),
-                          focusNode: node,
-                          controller: _userNameController,
+                          focusNode: node1,
+                          controller: _emailController,
                           validator: (String? val) {
                             if (val == null || val.isEmpty) {
-                              return AppStrings.enterFullName;
+                              return AppStrings.enterEmailAddress;
+                            } else if (val.isValidEmail) {
+                              return null;
                             }
-                            return null;
+                            return 'Invalid Email';
                           },
                         ),
                         SizedBox(height: 25),
@@ -99,23 +116,6 @@ class _SignupScreenState extends State<SignupScreen> {
                         ),
                         SizedBox(height: 25),
                         CustomeTextFormField(
-                          hintText: AppStrings.kEmailHintText,
-                          prefixIcon: CustomPrefixIcon(
-                            iconPath: ImageAssets.kEmailIcon,
-                          ),
-                          focusNode: node1,
-                          controller: _emailController,
-                          validator: (String? val) {
-                            if (val == null || val.isEmpty) {
-                              return AppStrings.enterEmailAddress;
-                            } else if (val.isValidEmail) {
-                              return null;
-                            }
-                            return 'Invalid Email';
-                          },
-                        ),
-                        SizedBox(height: 25),
-                        CustomeTextFormField(
                           controller: _passwordController,
                           obscureText: true,
                           focusNode: node2,
@@ -131,6 +131,85 @@ class _SignupScreenState extends State<SignupScreen> {
                             }
                             return AppStrings.passwordvalidator;
                           },
+                        ),
+                        SizedBox(height: 20),
+                        Align(
+                            alignment: Alignment.topLeft,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 21.0),
+                              child: Text("Club Info",style: getmediumStyle(color: ColorManager.kWhiteColor,fontSize: 16),),
+                            )),
+                        SizedBox(height: 10),
+                        CustomeTextFormField(
+                          hintText: AppStrings.kClubName,
+                          prefixIcon: CustomPrefixIcon(
+                            iconPath: ImageAssets.kClub
+                          ),
+                          focusNode: node,
+                          controller: _clubNameController,
+                          validator: (String? val) {
+                            if (val == null || val.isEmpty) {
+                              return AppStrings.enterFullName;
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 25),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 21),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color:ColorManager.kAppBlackColor,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: ColorManager.kHintTextColor)
+                              // boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+                            ),
+                            child: ExpansionTile(
+                              title: Text(
+                                'Club Type',
+                                style: getmediumStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              leading: SvgPicture.asset(ImageAssets.kClub),
+                              trailing: AnimatedRotation(
+                                turns: isExpanded ? 0.5 : 0,
+                                duration: const Duration(milliseconds: 300),
+                                child: Icon(
+                                  isExpanded ? Icons.keyboard_arrow_up : Icons.add_circle,
+                                  color: ColorManager.primary,
+                                ),
+                              ),
+                              onExpansionChanged: (expanded) {
+                                setState(() {
+                                  isExpanded = expanded;
+                                });
+                              },
+                              children: options.map((option) {
+                                return CheckboxListTile(
+                                  dense: true,
+                                  checkColor: ColorManager.kBlackColor,
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                                  title: Text(
+                                    option,
+                                    style: getmediumStyle(color: Colors.white60,fontSize: 12),
+                                  ),
+                                  value: selectedOptions.contains(option),
+                                  onChanged: (bool? value) {
+                                    setState(() {
+                                      if (value == true) {
+                                        selectedOptions.add(option);
+                                      } else {
+                                        selectedOptions.remove(option);
+                                      }
+                                    });
+                                  },
+                                  activeColor: ColorManager.primary,
+                                );
+                              }).toList(),
+                            ),
+                          ),
                         ),
                         SizedBox(height: 25),
                         CustomeTextFormField(
