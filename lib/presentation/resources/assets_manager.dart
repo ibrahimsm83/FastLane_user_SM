@@ -83,6 +83,7 @@ class ImageAssets {
 
   ///Club
   static const String kClub= "$ICON_PATH/club.svg";
+  static const String kUploadImageIcon= "$ICON_PATH/uploadImageIcon.svg";
 
 
 

@@ -1,6 +1,8 @@
+import 'package:fastline_user/presentation/Auth/signup_screen/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../export_fastilne_user.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -11,6 +13,7 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
+  final controller = Get.put(ImagePickerController());
 
   bool isExpanded = false;
 
@@ -45,6 +48,36 @@ class _SignupScreenState extends State<SignupScreen> {
     _phoneNumberController.clear();
     _addressController.clear();
   }
+
+  void showPickerDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      builder: (_) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: Icon(Icons.camera_alt),
+              title: Text("Camera"),
+              onTap: () {
+                controller.pickImage(ImageSource.camera);
+                Get.back();
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.photo),
+              title: Text("Gallery"),
+              onTap: () {
+                controller.pickImage(ImageSource.gallery);
+                Get.back();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -155,16 +188,33 @@ class _SignupScreenState extends State<SignupScreen> {
                           },
                         ),
                         SizedBox(height: 25),
+
+                        CustomeTextFormField(
+                          hintText: AppStrings.kAddress,
+                          prefixIcon: CustomPrefixIcon(
+                              iconPath: ImageAssets.kLocation
+                          ),
+                          focusNode: node3,
+                          controller: _addressController,
+                          validator: (String? val) {
+                            if (val == null || val.isEmpty) {
+                              return AppStrings.enterYourAddress;
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 25),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 21),
                           child: Container(
                             decoration: BoxDecoration(
-                              color:ColorManager.kAppBlackColor,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: ColorManager.kHintTextColor)
+                                color:ColorManager.kAppBlackColor,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: ColorManager.kHintTextColor)
                               // boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
                             ),
                             child: ExpansionTile(
+
                               title: Text(
                                 'Club Type',
                                 style: getmediumStyle(
@@ -181,6 +231,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                   color: ColorManager.primary,
                                 ),
                               ),
+
                               onExpansionChanged: (expanded) {
                                 setState(() {
                                   isExpanded = expanded;
@@ -212,21 +263,75 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                         ),
                         SizedBox(height: 25),
-                        CustomeTextFormField(
-                          hintText: AppStrings.kAddress,
-                          prefixIcon: CustomPrefixIcon(
-                              iconPath: ImageAssets.kLocation
-                          ),
-                          focusNode: node3,
-                          controller: _addressController,
-                          validator: (String? val) {
-                            if (val == null || val.isEmpty) {
-                              return AppStrings.enterYourAddress;
-                            }
-                            return null;
-                          },
-                        ),
-                        SizedBox(height: 40),
+
+                        Obx(() {
+                          final images = controller.selectedImages;
+                          final itemCount = images.length < 6 ? images.length + 1 : 6;
+                          return Container(
+                            height: 260,
+                            child: GridView.builder(
+                              padding: EdgeInsets.all(12),
+                              itemCount: itemCount,
+                              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                mainAxisSpacing: 12,
+                                crossAxisSpacing: 12,
+                              ),
+                              itemBuilder: (context, index) {
+                                if (index < images.length) {
+                                  return Stack(
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          image: DecorationImage(
+                                            image: FileImage(images[index]),
+                                            fit: BoxFit.cover,
+                                          ),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                      ),
+                                      Positioned(
+                                        top: 4,
+                                        right: 4,
+                                        child: GestureDetector(
+                                          onTap: () => controller.removeImage(index),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.black54,
+                                              shape: BoxShape.circle,
+                                            ),
+                                            child: Icon(Icons.close,
+                                                color: Colors.white, size: 20),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                } else {
+                                  return GestureDetector(
+                                    onTap: () => showPickerDialog(context),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color:ColorManager.kAppBlackColor,
+                                        border: Border.all(color: ColorManager.primaryDark),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          SvgPicture.asset(ImageAssets.kUploadImageIcon),
+                                          SizedBox(height: 10.0),
+                                          Text("Upload Image",style: getmediumStyle(color: ColorManager.kHintTextColor,fontSize: 12),),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                            ),
+                          );
+                        }),
+                        SizedBox(height: 25),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 21),
                           child: CustomButton(
@@ -250,7 +355,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             },
                           ),
                         ),
-
+                        SizedBox(height: 40),
                         Spacer(),
                         // 👈 This now works due to IntrinsicHeight
                         BottomTextSpan(
