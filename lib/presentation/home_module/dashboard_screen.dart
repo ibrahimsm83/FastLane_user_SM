@@ -142,7 +142,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           centerTitle: true,
-          actions:  _currentIndex == 2?[
+          actions:  _currentIndex == 1?[
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: ColorManager.kHintTextColor,
+                  shape: BoxShape.circle,
+                ),
+                child: IconButton(
+                  iconSize: 24,
+                  icon: Icon(
+                    Icons.add,
+                    color: Colors.white,
+                  ),
+                  onPressed: () {
+                    Get.toNamed(AppRoutes.kClubEditProfileScreen);
+                  },
+                ),
+              ),
+            ),
+          ]:_currentIndex == 2?[
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Container(
