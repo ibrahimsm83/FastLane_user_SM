@@ -97,7 +97,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         SizedBox(height: 40),
                         GestureDetector(
                           onTap: () {
-                            _clubNameController.text="jhon";
+                            _clubNameController.text="Hanton";
                             _phoneNumberController.text="025896125585";
                             _emailController.text = "abc@gmail.com";
                             _passwordController.text = "Abcd@1234";

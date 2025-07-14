@@ -56,6 +56,9 @@ class ImageAssets {
   static const String kNewlyListed= "$ICON_PATH/newly_listed.svg";
   static const String kStudentFriendly= "$ICON_PATH/student_friendly.svg";
 
+  ///Club Home
+
+  static const String kmyEventsBlack= "$ICON_PATH/myEventsBlack.svg";
   ///Events
   static const String kClub1= "$IMAGE_PATH/club1.jpg";
   static const String kClub2= "$IMAGE_PATH/club2.png";

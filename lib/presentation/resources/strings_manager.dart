@@ -74,6 +74,7 @@ class AppStrings {
   ///Home
   static const String kHome= "Home";
   static const String kMyTickets= "My Tickets";
+  static const String kMyEvents= "My Events";
   static const String kFavorites= "Favorites";
   static const String kNotifications= "Notifications";
   static const String kSearchClubs= "Search clubs";
@@ -83,6 +84,9 @@ class AppStrings {
   static const String kContactUs= "Contact Us";
   static const String kPrivacyPolicy= "Privacy Policy";
   static const String kTermsAndConditions= "Terms & Conditions";
+
+  //Club Home
+  static const String kCreateEvent= "Create Event";
 
   static const String kFreeEntry= "Free Entry";
   static const String kTrending= "Trending";

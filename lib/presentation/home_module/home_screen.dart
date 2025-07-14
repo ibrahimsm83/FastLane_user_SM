@@ -16,45 +16,64 @@ class HomeScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 16),
       children: [
-        _buildSearchBar(),
-        const SizedBox(height: 16),
-        _buildFilterGrid(controller),
-        const SizedBox(height: 15),
-        _buildSectionHeader("Browse Latest Clubs", controller),
+        editRow("My Club"),
+        _buildClubBox(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 20.0),
+          child: CustomButton(
+            text: AppStrings.kCreateEvent,
+            onTap: () {
+              // if (_formKey.currentState!.validate()) {
+              //   Get.toNamed(AppRoutes.kOtpVerifyScreen);
+              // }
+            },
+          ),
+        ),
+        _buildSectionHeader("My Events", controller),
         _buildHorizontalCardList(latestClubs),
         const SizedBox(height: 10),
-        _buildSectionHeader("Events Near You", controller),
-        _buildHorizontalCardList(nearbyEvents),
       ],
     );
   }
 
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Container(
-        height: 48,
-        decoration: BoxDecoration(
-          color: Color(0xFF1E1E1E),
-          borderRadius: BorderRadius.circular(12),
+  Widget _buildClubBox() {
+    return Container(
+      //ß width: 160,
+      height: 200,
+      margin: const EdgeInsets.symmetric(horizontal: 16.0),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        image: DecorationImage(
+          image: AssetImage(ImageAssets.kClub1),
+          fit: BoxFit.cover,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(left: 10.0, bottom: 10.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            const Icon(Icons.search, color: Colors.grey),
-            const SizedBox(width: 8),
-            Expanded(
-              child: TextField(
-                style: const TextStyle(color: Colors.white),
-                readOnly: true,
-                onTap: ()=>Get.toNamed(AppRoutes.kAllClubsAndEventsScreen),
-                decoration: const InputDecoration(
-
-                  border: InputBorder.none,
-                  hintText: "Search clubs",
-                  hintStyle: TextStyle(color: Colors.grey),
-                ),
+            Text(
+              "Red Rocks Amphitheatre",
+              style: getboldStyle(
+                color: ColorManager.kWhiteColor,
+                fontSize: 14,
               ),
+            ),
+            SizedBox(height: 4),
+            Row(
+              children: [
+                SvgPicture.asset(ImageAssets.kLocation),
+                SizedBox(width: 5.0),
+                Text(
+                  "18300 W Alameda Pkwy, Morrison",
+                  style: getmediumStyle(
+                    color: ColorManager.kWhiteColor,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -62,61 +81,34 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFilterGrid(HomeController controller) {
-    final filterOptions = [
-      {"label": AppStrings.kFreeEntry, "icon": ImageAssets.kFreeEntry},
-      {"label": AppStrings.kTrending, "icon": ImageAssets.kTrending},
-      {"label": AppStrings.kTonight, "icon": ImageAssets.kTonight},
-      {"label": AppStrings.kVIPAccess, "icon": ImageAssets.kVipAccess},
-      {"label": AppStrings.kOpenNow, "icon": ImageAssets.kOpenNow},
-      {"label": AppStrings.kLadiesFree, "icon": ImageAssets.kLadiesFree},
-      {"label": AppStrings.kNewlyListed, "icon": ImageAssets.kNewlyListed},
-      {
-        "label": AppStrings.kStudentFriendly,
-        "icon": ImageAssets.kStudentFriendly,
-      },
-    ];
-
+  Widget editRow(String title) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: filterOptions.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 4,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 12,
-          childAspectRatio: 0.9,
-        ),
-        itemBuilder: (_, index) {
-          final item = filterOptions[index];
-          return GestureDetector(
-            onTap: () => controller.navigateToFilter(item['label'] ?? ''),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            title,
+            style: getextraboldStyle(
+              color: ColorManager.kWhiteColor,
+              fontSize: 20,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: ColorManager.primary, width: 1),
-                color: Colors.transparent,
+                color: ColorManager.kHintTextColor,
+                shape: BoxShape.circle,
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(item['icon'] ?? '', height: 30),
-                  const SizedBox(height: 6),
-                  Text(
-                    item['label'] ?? '',
-                    textAlign: TextAlign.center,
-                    style: getboldStyle(
-                      color: ColorManager.kWhiteColor,
-                      fontSize: 9,
-                    ),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(6.0),
+                child: Icon(Icons.edit, color: Colors.white),
               ),
             ),
-          );
-        },
+          ),
+        ],
       ),
     );
   }
@@ -162,10 +154,9 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: event.length,
         itemBuilder: (_, index) {
-          return
-            GestureDetector(
-              onTap: ()=>Get.toNamed(AppRoutes.kEventDetailScreen),
-              child: Container(
+          return GestureDetector(
+            onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen),
+            child: Container(
               width: 160,
               margin: const EdgeInsets.only(right: 8),
               decoration: BoxDecoration(
@@ -215,7 +206,10 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5.0, vertical: 8.0),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.0,
+                      vertical: 8.0,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -263,8 +257,8 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
-                        ),
-            );
+            ),
+          );
         },
       ),
     );

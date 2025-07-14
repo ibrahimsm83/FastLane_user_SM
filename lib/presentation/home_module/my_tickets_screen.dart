@@ -10,9 +10,10 @@ class TicketScreen extends StatefulWidget {
 class _TicketScreenState extends State<TicketScreen> {
   bool isCurrentSelected = true;
 
-  final List<Map<String, dynamic>> currentTickets = [
+  final List<Map<String, dynamic>> myEventsList = [
     {
-      'isQR': true,
+      'isQR': false,
+      'image': ImageAssets.kClub4,
       'title': 'Oliver Tree Concert',
       'date': '29 December, 2025',
       'time': '10:00 PM',
@@ -20,7 +21,7 @@ class _TicketScreenState extends State<TicketScreen> {
       'ticket': '01',
     },
     {
-      'isQR': true,
+      'isQR': false,
       'image': ImageAssets.kClub1,
       //'https://your-image-url.com/image1.jpg',
       'title': 'Cocktail Night',
@@ -30,7 +31,7 @@ class _TicketScreenState extends State<TicketScreen> {
       'ticket': '01',
     },
     {
-      'isQR': true,
+      'isQR': false,
       'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
       'title': 'International Band Music',
       'date': '29 December, 2025',
@@ -39,9 +40,27 @@ class _TicketScreenState extends State<TicketScreen> {
       'ticket': '01',
     },
     {
-      'isQR': true,
+      'isQR': false,
       'image': ImageAssets.kClub3, //'https://your-image-url.com/image3.jpg',
       'title': 'Gala Night',
+      'date': '29 December, 2025',
+      'time': '10:00 PM',
+      'venue': 'Budapest, Hungary',
+      'ticket': '01',
+    },
+    {
+      'isQR': false,
+      'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
+      'title': 'International Band Music',
+      'date': '29 December, 2025',
+      'time': '10:00 PM',
+      'venue': 'Budapest, Hungary',
+      'ticket': '01',
+    },
+    {
+      'isQR': false,
+      'image': ImageAssets.kClub4, //'https://your-image-url.com/image2.jpg',
+      'title': 'International Band Music',
       'date': '29 December, 2025',
       'time': '10:00 PM',
       'venue': 'Budapest, Hungary',
@@ -51,7 +70,7 @@ class _TicketScreenState extends State<TicketScreen> {
 
   final List<Map<String, dynamic>> pastTickets = [
     {
-      'isQR': true,
+      'isQR': false,
       'image': ImageAssets.kClub4,
       'title': 'Past Event A',
       'date': '01 November, 2024',
@@ -60,7 +79,7 @@ class _TicketScreenState extends State<TicketScreen> {
       'ticket': '01',
     },
     {
-      'isQR': true,
+      'isQR': false,
       'title': 'Oliver Tree Concert',
       'date': '29 December, 2025',
       'time': '10:00 PM',
@@ -68,7 +87,7 @@ class _TicketScreenState extends State<TicketScreen> {
       'ticket': '01',
     },
     {
-      'isQR': true,
+      'isQR': false,
       'image': ImageAssets.kClub1,
       //'https://your-image-url.com/image1.jpg',
       'title': 'Cocktail Night',
@@ -78,7 +97,7 @@ class _TicketScreenState extends State<TicketScreen> {
       'ticket': '01',
     },
     {
-      'isQR': true,
+      'isQR': false,
       'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
       'title': 'International Band Music',
       'date': '29 December, 2025',
@@ -90,40 +109,30 @@ class _TicketScreenState extends State<TicketScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final tickets = isCurrentSelected ? currentTickets : pastTickets;
     return Column(
       children: [
-        const SizedBox(height: 16),
-        ToggleTabs(
-          isCurrent: isCurrentSelected,
-          onTabChanged: (bool isCurrent) {
-            setState(() {
-              isCurrentSelected = isCurrent;
-            });
-          },
-        ),
         const SizedBox(height: 16),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: tickets.length,
+            itemCount: myEventsList.length,
             separatorBuilder: (_, __) => const SizedBox(height: 15),
             itemBuilder: (context, index) {
               return Padding(
                 padding: EdgeInsets.only(
                   top: index == 0 ? 20 : 0.0,
-                  bottom: index == tickets.length - 1 ? 20 : 0.0,
+                  bottom: index == myEventsList.length - 1 ? 20 : 0.0,
                 ),
                 child: TicketCard(
-                  ticket: tickets[index],
+                  ticket: myEventsList[index],
                   onTap: () {
                     print(index);
                     // Navigate or show details
                     // Get.toNamed(AppRoutes.kTicketDetailsScreen);
-                    Get.toNamed(
-                      AppRoutes.kTicketDetailsScreen,
-                      arguments: tickets[index],
-                    );
+                    // Get.toNamed(
+                    //   AppRoutes.kTicketDetailsScreen,
+                    //   arguments: myEventsList[index],
+                    // );
                     //Get.toNamed('/ticketDetails', arguments: tickets[index]);
                   },
                 ),
@@ -132,87 +141,6 @@ class _TicketScreenState extends State<TicketScreen> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class ToggleTabs extends StatelessWidget {
-  final bool isCurrent;
-  final ValueChanged<bool> onTabChanged;
-
-  const ToggleTabs({required this.isCurrent, required this.onTabChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: AppSize.sizeWidth(context) * 0.8,
-      height: 40,
-      decoration: BoxDecoration(
-        color: Colors.grey[900],
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onTabChanged(true),
-              child: Container(
-                height: 40,
-                decoration:
-                    isCurrent
-                        ? BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              ColorManager.secondary,
-                              ColorManager.primary,
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(30),
-                        )
-                        : null,
-                child: Center(
-                  child: Text(
-                    "Current",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: isCurrent ? Colors.black : Colors.white70,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onTabChanged(false),
-              child: Container(
-                height: 40,
-                decoration:
-                    !isCurrent
-                        ? BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              ColorManager.secondary,
-                              ColorManager.primary,
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(30),
-                        )
-                        : null,
-                child: Center(
-                  child: Text(
-                    "Past",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: !isCurrent ? Colors.black : Colors.white70,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -227,125 +155,107 @@ class TicketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: ClipPath(
-        clipper: TicketClipper(),
-        child: Container(
+      child: Container(
+
+        decoration: BoxDecoration(
           color: Colors.white,
-          child: Row(
-            children: [
-              Container(
-                width: 100,
-                height: 120,
-                padding: const EdgeInsets.all(8),
-                child:
-                    ticket['isQR']
-                        ? const Icon(Icons.qr_code_2, size: 60)
-                        : Image.asset(ticket['image'], fit: BoxFit.cover),
-              ),
-              // const VerticalDivider(thickness: 1),
-              DashLineVertical(
-                height: 100,
-                dashHeight: 6.0,
-                dashSpacing: 4.0,
-                color: Colors.grey,
-                thickness: 1.0,
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 10,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        ticket['title'],
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            children: [
-                              //date
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Date: ",
-                                    style: getRegularStyle(color: Colors.grey),
-                                  ),
-                                  Text(
-                                    ticket['date'],
-                                    style: getRegularStyle(
-                                      color: ColorManager.kBlackColor,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              //Location
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Venue",
-                                    style: getRegularStyle(color: Colors.grey),
-                                  ),
-                                  Text(ticket['venue']),
-                                ],
-                              ),
-                            ],
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Time",
-                                    style: getRegularStyle(color: Colors.grey),
-                                  ),
-                                  Text(
-                                    ticket['time'],
-                                    style: getRegularStyle(
-                                      color: ColorManager.kBlackColor,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Ticket",
-                                    style: getRegularStyle(color: Colors.grey),
-                                  ),
-                                  Text(
-                                    ticket['ticket'],
-                                    style: getRegularStyle(
-                                      color: ColorManager.kBlackColor,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+        borderRadius: BorderRadius.circular(10),
+      ),
+        child: Row(
+          children: [
+            Container(
+              width: 120,
+              height: 120,
+              padding: const EdgeInsets.all(6),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12), // <-- Set your desired radius here
+                child: Image.asset(
+                  ticket['image'],
+                  fit: BoxFit.cover,
                 ),
               ),
-            ],
-          ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 10,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      ticket['title'],
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          children: [
+                            //date
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Date: ",
+                                  style: getRegularStyle(color: Colors.grey),
+                                ),
+                                Text(
+                                  ticket['date'],
+                                  style: getRegularStyle(
+                                    color: ColorManager.kBlackColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            //Location
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Venue",
+                                  style: getRegularStyle(color: Colors.grey),
+                                ),
+                                Text(ticket['venue']),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Time",
+                                  style: getRegularStyle(color: Colors.grey),
+                                ),
+                                Text(
+                                  ticket['time'],
+                                  style: getRegularStyle(
+                                    color: ColorManager.kBlackColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            SizedBox.shrink(),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

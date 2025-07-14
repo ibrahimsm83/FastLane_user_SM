@@ -126,37 +126,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
           ),
-          title:
-              _currentIndex == 0
-                  ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    // crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Icon(Icons.location_on, color: Colors.grey),
-                      SizedBox(width: 4),
-                      Text(
-                        "New York",
-                        style: getmediumStyle(
-                          color: ColorManager.kWhiteColor,
-                          fontSize: 20,
-                          lineHeight: 14,
-                        ),
-                      ),
-                      SizedBox(width: 50),
-                    ],
-                  )
-                  : Text(
-                    _currentIndex == 1
-                        ? "My Tickets"
-                        : _currentIndex == 2
-                        ? "Favourites"
-                        : "Notifications",
-                    style: getmediumStyle(
-                      color: ColorManager.kWhiteColor,
-                      fontSize: 20,
-                      lineHeight: 14,
-                    ),
-                  ),
+          title: Text(
+            _currentIndex == 0
+                ? "Home"
+                : _currentIndex == 1
+                ? "My Events"
+                : _currentIndex == 2
+                ? "Favourites"
+                : "Notifications",
+            style: getmediumStyle(
+              color: ColorManager.kWhiteColor,
+              fontSize: 20,
+              lineHeight: 14,
+            ),
+          ),
           centerTitle: true,
         ),
 
@@ -180,9 +163,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     FavoritesScreen(),
                     NotificationScreen(),
                     // Container(child: Text("Home")),
-                   // Container(child: Text("My Tickets")),
-                   //  Container(child: Text("Favourites")),
-                   // Container(child: Text("Notifications")),
+                    // Container(child: Text("My Tickets")),
+                    //  Container(child: Text("Favourites")),
+                    // Container(child: Text("Notifications")),
                   ],
                 ),
               ),
@@ -235,11 +218,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 unselectedColor: Colors.black45,
               ),
               bottomNavbaritem(
-                title: AppStrings.kMyTickets,
+                title: AppStrings.kMyEvents,
                 IconName:
                     _currentIndex == 1
-                        ? ImageAssets.kMyTicketsBlack
-                        : ImageAssets.kMyTickets,
+                        ? ImageAssets.kmyEventsBlack
+                        : ImageAssets.kmyEventsBlack,
                 currentindex: 1,
                 selectedColor: Colors.black,
                 unselectedColor: Colors.black45,
