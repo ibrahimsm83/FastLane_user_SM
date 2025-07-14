@@ -9,71 +9,40 @@ class AllClubsAndEventsScreen extends StatelessWidget {
   final EventController controller = Get.put(EventController());
 
   AllClubsAndEventsScreen({super.key});
-
-  List _categories = ["Date", "Free Entry", "Paid Entry"];
+  //
+  // List _categories = ["Date", "Free Entry", "Paid Entry"];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: ColorManager.kAppBlackColor,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: BoxDecoration(
+              color: ColorManager.kHintTextColor,
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              onPressed: () => Get.back(),
+              icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
+            ),
+          ),
+        ),
+        title: Text(
+          "My Events",
+          style: getboldStyle(color: ColorManager.kWhiteColor, fontSize: 18),
+        ),
+        centerTitle: true,
+      ),
 
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 16),
-            // Search Bar
-            Row(
-              children: [
-                InkWell(
-                  onTap: () => Get.back(),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
-                    child: Container(
-                      height: 30,
-                      width: 30,
-                      decoration: BoxDecoration(
-                        color: ColorManager.kHintTextColor,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.arrow_back_ios_sharp,
-                        color: Colors.white,
-                      ),
-                      // IconButton(
-                      //   onPressed: () => Get.back(),
-                      //   icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
-                      // ),
-                    ),
-                  ),
-                ),
-                Flexible(child: _buildSearchBar()),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                InkWell(
-                  onTap: ()=>Get.toNamed(AppRoutes.kFilterScreen),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 16),
-                    child: Row(
-                      children: [
-                        Icon(Icons.filter_list, color: Colors.white),
-                        SizedBox(width: 10.0),
-                        Text(
-                          "Filters ",
-                          style: getRegularStyle(color: ColorManager.kWhiteColor),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                //  SizedBox(width: 20.0),
-                Expanded(child: Categories(context)),
-              ],
-            ),
-            SizedBox(height: 12),
             // Event List
             Expanded(
               child: Obx(
@@ -96,51 +65,51 @@ class AllClubsAndEventsScreen extends StatelessWidget {
     );
   }
 
-  Widget Categories(BuildContext context) {
-    return Obx(
-      () => ToggleButtonList(
-        selected: controller.selectedCategoryIndex.value,
-        callback: (int index) {
-          controller.setSelectedCategory(index);
-          if (controller.selectedCategoryIndex.value == 0) {
-            showCalendarBottomSheet(context);
-          }
-          // Optional: add your pageController.jumpToPage(index);
-        },
-        categories: _categories,
-      ),
-    );
-  }
+  // Widget Categories(BuildContext context) {
+  //   return Obx(
+  //     () => ToggleButtonList(
+  //       selected: controller.selectedCategoryIndex.value,
+  //       callback: (int index) {
+  //         controller.setSelectedCategory(index);
+  //         if (controller.selectedCategoryIndex.value == 0) {
+  //           showCalendarBottomSheet(context);
+  //         }
+  //         // Optional: add your pageController.jumpToPage(index);
+  //       },
+  //       categories: _categories,
+  //     ),
+  //   );
+  // }
 
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.only(right: 16, left: 8.0),
-      child: Container(
-        height: 48,
-        decoration: BoxDecoration(
-          color: Color(0xFF1E1E1E),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(
-          children: [
-            const Icon(Icons.search, color: Colors.grey),
-            const SizedBox(width: 8),
-            Expanded(
-              child: TextField(
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(
-                  border: InputBorder.none,
-                  hintText: "Search clubs",
-                  hintStyle: TextStyle(color: Colors.grey),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // Widget _buildSearchBar() {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(right: 16, left: 8.0),
+  //     child: Container(
+  //       height: 48,
+  //       decoration: BoxDecoration(
+  //         color: Color(0xFF1E1E1E),
+  //         borderRadius: BorderRadius.circular(12),
+  //       ),
+  //       padding: const EdgeInsets.symmetric(horizontal: 12),
+  //       child: Row(
+  //         children: [
+  //           const Icon(Icons.search, color: Colors.grey),
+  //           const SizedBox(width: 8),
+  //           Expanded(
+  //             child: TextField(
+  //               style: const TextStyle(color: Colors.white),
+  //               decoration: const InputDecoration(
+  //                 border: InputBorder.none,
+  //                 hintText: "Search clubs",
+  //                 hintStyle: TextStyle(color: Colors.grey),
+  //               ),
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildEventCard(EventModel event) {
     return Card(
@@ -191,23 +160,7 @@ class AllClubsAndEventsScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Obx(
-                        () => IconButton(
-                          icon: Icon(
-                            event.isFavorite.value
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color:
-                                event.isFavorite.value
-                                    ? ColorManager.primaryDark
-                                    : ColorManager.primary,
-                          ),
-                          onPressed: () {
-                            event.isFavorite
-                                .toggle(); // ✅ This updates RxBool directly
-                          },
-                        ),
-                      ),
+
                     ],
                   ),
 

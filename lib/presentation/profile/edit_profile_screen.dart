@@ -305,6 +305,65 @@ class EditClubProfileScreen extends StatelessWidget {
 
                 ),
               ),
+              const SizedBox(height: 15),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 21,
+                  vertical: 10.0,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: ElevatedButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder:
+                          (_) => CustomConfirmationDialog(
+                        icon: ImageAssets.kDeleteIcon,
+                        title: 'Delete Account!',
+                        message:
+                        'Are you sure you want to delete your account?',
+                        primaryButtonText: 'Yes',
+                        secondaryButtonText: 'No',
+                        onSecondaryPressed: () => Navigator.pop(context),
+                        onPrimaryPressed: () {
+                          Navigator.pop(context);
+                          showDialog(
+                            context: context,
+                            builder:
+                                (_) => CustomConfirmationDialog(
+                              icon: ImageAssets.kDeleteIcon,
+                              title: 'Account Deleted!',
+                              message: 'Account deleted successfully.',
+                              primaryButtonText: 'Ok',
+                              onPrimaryPressed: () {
+                                Navigator.pop(context);
+                                Get.offAllNamed(AppRoutes.kLogin);
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFFEF5356),
+                    // shadowColor: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 15.0),
+                    child: const Text(
+                      'Delete Account',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
               SizedBox(height: 50,),
             ],
           ),

@@ -89,8 +89,7 @@ class EventDetailScreen extends StatelessWidget {
                 Positioned(
                   top: 50,
                   right: 20,
-                  child: Obx(
-                    () => Padding(
+                  child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Container(
                         decoration: BoxDecoration(
@@ -99,18 +98,12 @@ class EventDetailScreen extends StatelessWidget {
                         ),
                         child: IconButton(
                           icon: Icon(
-                            event.isFavorite.value
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color:
-                                event.isFavorite.value
-                                    ? ColorManager.kWhiteColor
-                                    : ColorManager.kWhiteColor,
+                            color: Colors.white,
+                           Icons.delete,
                           ),
                           onPressed: controller.toggleFavorite,
                         ),
                       ),
-                    ),
                   ),
                 ),
                 // Title & Price
@@ -144,12 +137,18 @@ class EventDetailScreen extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: ColorManager.primary,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      '\$${event.price.toStringAsFixed(2)}',
-                      style: getboldStyle(color: Colors.black),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(ImageAssets.kGraphIcon),
+                        SizedBox(width: 5.0),
+                        Text(
+                          'View Statistics',
+                          style: getboldStyle(color: Colors.black),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -217,12 +216,12 @@ class EventDetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Tickets Available",
+                          "Tickets Sold",
                           style: getsemiboldStyle(
                             color: ColorManager.kWhiteColor,
                           ),
                         ),
-                        Text("10", style: getRegularStyle(color: Colors.grey)),
+                        Text("100/125", style: getRegularStyle(color: Colors.grey)),
                       ],
                     ),
                     SizedBox(height: 20),
@@ -286,12 +285,15 @@ class EventDetailScreen extends StatelessWidget {
             // Buy Tickets Button
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 21,vertical: 10.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 21,
+                  vertical: 10.0,
+                ),
                 child: CustomButton(
-                  text: 'Buy Tickets',
+                  text: 'Edit Tickets',
                   onTap: () {
                     // if (_formKey.currentState!.validate()) {
-                       Get.toNamed(AppRoutes.kBuyTicketScreen);
+                    //Get.toNamed(AppRoutes.kBuyTicketScreen);
                     // }
                   },
                 ),
