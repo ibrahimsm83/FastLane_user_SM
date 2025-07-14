@@ -49,10 +49,10 @@ class AppPages {
       name: AppRoutes.kContactUsScreen,
       page: () => ContactUsScreen(),
     ),
-    GetPage(
-      name: AppRoutes.kProfileSettingScreen,
-      page: () => EditProfileScreen(),
-    ),
+    // GetPage(
+    //   name: AppRoutes.kProfileSettingScreen,
+    //   page: () => EditProfileScreen(),
+    // ),
     GetPage(
       name: AppRoutes.kTicketDetailsScreen,
       page: () => TicketDetailsScreen(),
@@ -75,10 +75,10 @@ class AppPages {
       name: AppRoutes.kFilterScreen,
       page: () => FilterScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kNotificationScreen,
- //      page: () => NotificationScreen(),
- //    ),
+    GetPage(
+      name: AppRoutes.kClubEditProfileScreen,
+      page: () => EditClubProfileScreen(),
+    ),
  //    GetPage(
  //      name: AppRoutes.kNotificationSetting,
  //      page: () => NotificationSetting(),

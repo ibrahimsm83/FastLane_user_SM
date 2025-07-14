@@ -72,11 +72,11 @@ class CustomDrawer extends StatelessWidget {
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   children: [
-                    _buildMenuItem(
-                      icon: ImageAssets.kProfileSettings,
-                      label: AppStrings.kProfileSettings,
-                      onTap: () => onMenuSelected("profile"),
-                    ),
+                    // _buildMenuItem(
+                    //   icon: ImageAssets.kProfileSettings,
+                    //   label: AppStrings.kProfileSettings,
+                    //   onTap: () => onMenuSelected("profile"),
+                    // ),
                     _buildMenuItem(
                       icon: ImageAssets.kAboutUs,
                       label: AppStrings.kAboutUs,

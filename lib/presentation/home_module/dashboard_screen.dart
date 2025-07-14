@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../export_fastilne_user.dart';
+import 'my_profile_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -132,7 +133,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 : _currentIndex == 1
                 ? "My Events"
                 : _currentIndex == 2
-                ? "Favourites"
+                ? "My Profile"
                 : "Notifications",
             style: getmediumStyle(
               color: ColorManager.kWhiteColor,
@@ -141,6 +142,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           centerTitle: true,
+          actions:  _currentIndex == 2?[
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: ColorManager.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: IconButton(
+                  iconSize: 20,
+                  icon: Icon(
+                   Icons.edit,
+                    color: Colors.white,
+                  ),
+                  onPressed: () {
+                    Get.toNamed(AppRoutes.kClubEditProfileScreen);
+                    // setState(() {
+                    //   isEditing = !isEditing;
+                    // });
+                  },
+                ),
+              ),
+            ),
+          ]:[],
         ),
 
         extendBody: true,
@@ -160,12 +185,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: <Widget>[
                     HomeScreen(),
                     TicketScreen(),
-                    FavoritesScreen(),
+                    MyProfileScreen(),// FavoritesScreen(),MyProfileScreen
                     NotificationScreen(),
-                    // Container(child: Text("Home")),
-                    // Container(child: Text("My Tickets")),
-                    //  Container(child: Text("Favourites")),
-                    // Container(child: Text("Notifications")),
                   ],
                 ),
               ),
@@ -228,11 +249,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 unselectedColor: Colors.black45,
               ),
               bottomNavbaritem(
-                title: AppStrings.kFavorites,
+                title: AppStrings.kMyProfile,
                 IconName:
                     _currentIndex == 2
-                        ? ImageAssets.kFavouriteBlack
-                        : ImageAssets.kFavourite,
+                        ? ImageAssets.kUser
+                        : ImageAssets.kUser,
                 currentindex: 2,
                 selectedColor: Colors.black,
                 unselectedColor: Colors.black45,

@@ -76,6 +76,7 @@ class AppStrings {
   static const String kMyTickets= "My Tickets";
   static const String kMyEvents= "My Events";
   static const String kFavorites= "Favorites";
+  static const String kMyProfile= "My Profile";
   static const String kNotifications= "Notifications";
   static const String kSearchClubs= "Search clubs";
   static const String kProfileSettings= "Profile Settings";
