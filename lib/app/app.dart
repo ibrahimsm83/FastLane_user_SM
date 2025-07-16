@@ -34,7 +34,7 @@ class _MyAppState extends State<MyApp> {
         builder: (context, child) {
           return GetMaterialApp(
             debugShowCheckedModeBanner: false,
-            title: 'Fast Lane Club',
+            title: 'Fast Lane-Admin',
             theme: ThemeData(
               primarySwatch: Colors.deepPurple,
               scaffoldBackgroundColor: Colors.grey.shade100,
