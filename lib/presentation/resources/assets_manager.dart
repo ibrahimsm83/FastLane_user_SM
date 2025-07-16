@@ -86,9 +86,13 @@ class ImageAssets {
   static const String kClubType= "$ICON_PATH/club_Type.svg";
   static const String kEntryType= "$ICON_PATH/EntryType.svg";
 
-
   ///Club
   static const String kClub= "$ICON_PATH/club.svg";
+  static const String kPerks= "$ICON_PATH/perks.svg";
+  static const String kClock= "$ICON_PATH/clock.svg";
+  static const String kPricing= "$ICON_PATH/pricing.svg";
+  static const String kSelectDate= "$ICON_PATH/selectDate.svg";
+  static const String kTicketsLimit= "$ICON_PATH/ticketsLimit.svg";
   static const String kUploadImageIcon= "$ICON_PATH/uploadImageIcon.svg";
 
 

@@ -7,6 +7,7 @@ class CustomeTextFormField extends StatefulWidget {
   bool obscureText;
   double horizontalMergin;
   bool readOnly ;
+  Function()? onTap;
   int maxLines;
   Color? fillColor;
   TextInputType? keyboardType;
@@ -21,6 +22,7 @@ class CustomeTextFormField extends StatefulWidget {
     this.validator,
     this.readOnly=false,
     this.fillColor ,
+    this.onTap,
     this.keyboardType,
     this.focusNode,
     this.maxLines = 1,
@@ -49,6 +51,7 @@ class _CustomeTextFormFieldState extends State<CustomeTextFormField> {
       margin: EdgeInsets.symmetric(
           horizontal: AppSize.sizeWidth(context) * widget.horizontalMergin),
       child: TextFormField(
+        onTap: widget.onTap,
         readOnly: widget.readOnly,
         keyboardType: widget.keyboardType,
         validator: widget.validator,

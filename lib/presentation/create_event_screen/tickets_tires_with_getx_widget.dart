@@ -1,7 +1,6 @@
 import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../resources/color_manager.dart';
 import 'controller.dart';
 
 class TicketTiersGetXWidget extends StatelessWidget {
@@ -20,11 +19,11 @@ class TicketTiersGetXWidget extends StatelessWidget {
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             dense: true,
-            activeColor: Colors.yellow,
+            activeColor: ColorManager.primary,
             checkColor: Colors.black,
             title: Text(
               title,
-              style: getsemiboldStyle(color: Colors.white,fontSize: 12.0),
+              style: getsemiboldStyle(color: Colors.white, fontSize: 12.0),
             ),
             value: selected,
             onChanged: (val) => controller.toggleTier(title, val ?? false),
@@ -40,12 +39,13 @@ class TicketTiersGetXWidget extends StatelessWidget {
                       Expanded(
                         child: TextFormField(
                           style: TextStyle(color: Colors.white),
+                          keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Set Pricing',
-                            hintStyle: TextStyle(color: Colors.grey),
+                            hintStyle:getRegularStyle(color: ColorManager.kWhiteColor),
                             filled: true,
                             fillColor: Color(0xFF1E1E1E),
-                            prefixIcon: Icon(Icons.attach_money, color:ColorManager.primary),
+                            prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPricing),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(6),
                               borderSide: BorderSide.none,
@@ -56,14 +56,17 @@ class TicketTiersGetXWidget extends StatelessWidget {
                       ),
                       SizedBox(width: 12),
                       Expanded(
-                        child: TextFormField(
+                        child:
+
+                        TextFormField(
                           style: TextStyle(color: Colors.white),
+                          keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Ticket Limits',
-                            hintStyle: TextStyle(color: Colors.grey),
+                            hintStyle:getRegularStyle(color: ColorManager.kWhiteColor),
                             filled: true,
                             fillColor: Color(0xFF1E1E1E),
-                            prefixIcon: Icon(Icons.confirmation_num, color: ColorManager.primary),
+                            prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kTicketsLimit),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(6),
                               borderSide: BorderSide.none,
@@ -73,6 +76,18 @@ class TicketTiersGetXWidget extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+                  SizedBox(height: 10.0),
+                  CustomeTextFormField(
+                    hintText: "Perks",
+                    prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPerks),
+                    // controller: eventNameController,
+                    //  validator: (String? val) {
+                    //    if (val == null || val.isEmpty) {
+                    //      return "Enter Event Name";
+                    //    }
+                    //    return null;
+                    //  },
                   ),
                 ],
               ),
@@ -98,25 +113,6 @@ class TicketTiersGetXWidget extends StatelessWidget {
           ),
           SizedBox(height: 12),
           ...tiers.map(buildTier).toList(),
-          Container(
-            margin: EdgeInsets.only(top: 8),
-            padding: EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
-               color: Color(0xFF1E1E1E),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.star, color: Colors.amber),
-                SizedBox(width: 6),
-                Text(
-                  'Perks',
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ],
-            ),
-          )
         ],
       ),
     );
