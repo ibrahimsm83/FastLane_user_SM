@@ -88,10 +88,10 @@ class AppPages {
       page: () => CreateEventScreen(),
     ),
 
- // GetPage(
- //      name: AppRoutes.kProfileVisibilityScreen,
- //      page: () => ProfileVisibilityScreen(),
- //    ),
+ GetPage(
+      name: AppRoutes.kSubscriptionPlanScreen,
+      page: () => SubscriptionPlanScreen(),
+    ),
  //
  // GetPage(
  //      name: AppRoutes.kBlockedProfileScreen,

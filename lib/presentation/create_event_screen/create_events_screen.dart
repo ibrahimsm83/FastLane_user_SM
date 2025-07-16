@@ -9,7 +9,8 @@ import 'package:intl/intl.dart';
 import '../../export_fastilne_user.dart';
 
 class CreateEventScreen extends StatefulWidget {
-  const CreateEventScreen({super.key});
+  bool isEditEvent;
+   CreateEventScreen({super.key})  : isEditEvent = Get.arguments?['isEditEvent'] ?? false;
 
   @override
   State<CreateEventScreen> createState() => _CreateEventScreenState();
@@ -116,7 +117,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
           ),
         ),
         title:  Text(
-          'Create Event',
+         widget.isEditEvent?'Edit Event': 'Create Event',
           style: getboldStyle(color: ColorManager.kWhiteColor, fontSize: 18),
         ),
         centerTitle: true,
@@ -312,21 +313,38 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 21),
               child: CustomButton(
-                text: "Save & Publish",
+                text: widget.isEditEvent?'Update' :"Save & Publish",
                 onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (_) => CustomConfirmationDialog(
-                      icon: ImageAssets.kCheckIcon,
-                      title: 'Successfully!',
-                      message: 'Event has been created successfully.',
-                      primaryButtonText: 'Ok',
-                      onPrimaryPressed: () {
-                        Navigator.pop(context);
-                        Get.back();
-                      },
-                    ),
-                  );
+                  if(widget.isEditEvent){
+                    showDialog(
+                      context: context,
+                      builder: (_) => CustomConfirmationDialog(
+                        icon: ImageAssets.kCheckIcon,
+                        title: 'Successfully!',
+                        message: 'Event has been updated successfully.',
+                        primaryButtonText: 'Ok',
+                        onPrimaryPressed: () {
+                          Navigator.pop(context);
+                          Get.back();
+                        },
+                      ),
+                    );
+                  }else{
+                    showDialog(
+                      context: context,
+                      builder: (_) => CustomConfirmationDialog(
+                        icon: ImageAssets.kCheckIcon,
+                        title: 'Successfully!',
+                        message: 'Event has been created successfully.',
+                        primaryButtonText: 'Ok',
+                        onPrimaryPressed: () {
+                          Navigator.pop(context);
+                          Get.back();
+                        },
+                      ),
+                    );
+                  }
+
                 },
               ),
             ),

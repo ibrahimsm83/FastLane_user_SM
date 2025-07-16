@@ -23,9 +23,10 @@ class HomeScreen extends StatelessWidget {
           child: CustomButton(
             text: AppStrings.kCreateEvent,
             onTap: () {
-              // if (_formKey.currentState!.validate()) {
-                Get.toNamed(AppRoutes.kCreateEventScreen);
-              // }
+              Get.toNamed(
+                AppRoutes.kCreateEventScreen,
+                arguments: {'isEditEvent': false},
+              );
             },
           ),
         ),
@@ -95,16 +96,23 @@ class HomeScreen extends StatelessWidget {
               fontSize: 20,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: ColorManager.kHintTextColor,
-                shape: BoxShape.circle,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(6.0),
-                child: Icon(Icons.edit, color: Colors.white),
+          GestureDetector(
+            onTap:
+                () => Get.toNamed(
+                  AppRoutes.kCreateEventScreen,
+                  arguments: {'isEditEvent': true},
+                ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: ColorManager.kHintTextColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(6.0),
+                  child: Icon(Icons.edit, color: Colors.white),
+                ),
               ),
             ),
           ),

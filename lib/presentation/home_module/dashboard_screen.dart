@@ -157,7 +157,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     color: Colors.white,
                   ),
                   onPressed: () {
-                    Get.toNamed(AppRoutes.kClubEditProfileScreen);
+                    Get.toNamed(AppRoutes.kSubscriptionPlanScreen);
                   },
                 ),
               ),
