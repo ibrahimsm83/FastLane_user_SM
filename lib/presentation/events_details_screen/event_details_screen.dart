@@ -134,21 +134,24 @@ class EventDetailScreen extends StatelessWidget {
                 Positioned(
                   bottom: 20,
                   right: 20,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: ColorManager.primary,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(ImageAssets.kGraphIcon),
-                        SizedBox(width: 5.0),
-                        Text(
-                          'View Statistics',
-                          style: getboldStyle(color: Colors.black),
-                        ),
-                      ],
+                  child: GestureDetector(
+                    onTap: ()=>Get.toNamed(AppRoutes.kStatisticsScreen),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: ColorManager.primary,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(ImageAssets.kGraphIcon),
+                          SizedBox(width: 5.0),
+                          Text(
+                            'View Statistics',
+                            style: getboldStyle(color: Colors.black),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -290,7 +293,7 @@ class EventDetailScreen extends StatelessWidget {
                   vertical: 10.0,
                 ),
                 child: CustomButton(
-                  text: 'Edit Tickets',
+                  text: 'Edit Events',
                   onTap: () {
                     // if (_formKey.currentState!.validate()) {
                     //Get.toNamed(AppRoutes.kBuyTicketScreen);

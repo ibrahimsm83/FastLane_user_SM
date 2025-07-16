@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
             text: AppStrings.kCreateEvent,
             onTap: () {
               // if (_formKey.currentState!.validate()) {
-              //   Get.toNamed(AppRoutes.kOtpVerifyScreen);
+                Get.toNamed(AppRoutes.kCreateEventScreen);
               // }
             },
           ),

@@ -79,15 +79,15 @@ class AppPages {
       name: AppRoutes.kClubEditProfileScreen,
       page: () => EditClubProfileScreen(),
     ),
- //    GetPage(
- //      name: AppRoutes.kNotificationSetting,
- //      page: () => NotificationSetting(),
- //    ),
- //  GetPage(
- //      name: AppRoutes.kLocationPrivacyScreen,
- //      page: () => LocationPrivacyScreen(),
- //    ),
- //
+    GetPage(
+      name: AppRoutes.kStatisticsScreen,
+      page: () => StatisticsScreen(),
+    ),
+  GetPage(
+      name: AppRoutes.kCreateEventScreen,
+      page: () => CreateEventScreen(),
+    ),
+
  // GetPage(
  //      name: AppRoutes.kProfileVisibilityScreen,
  //      page: () => ProfileVisibilityScreen(),

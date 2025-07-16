@@ -19,8 +19,9 @@ class AppRoutes {
   static const String kBuyTicketScreen= '/BuyTicketScreen';
   static const String kFilterScreen= '/FilterScreen';
   static const String kClubEditProfileScreen= '/ClubEditProfileScreen';
+  static const String kStatisticsScreen= '/StatisticsScreen';
+  static const String kCreateEventScreen= '/CreateEventScreen';
 
-  // static const String kEditProfileScreen= '/EditProfileScreen';
   // static const String kDatingFilterScreen= '/DatingFilterScreen';
   // static const String kProfileDetailsScreen= '/ProfileDetailsScreen';
   // static const String kFullImageViewScreen = '/full-image-view';
