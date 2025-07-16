@@ -90,20 +90,50 @@ class EventDetailScreen extends StatelessWidget {
                   top: 50,
                   right: 20,
                   child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: ColorManager.kWhiteColor.withOpacity(0.2),
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                          icon: Icon(
-                            color: Colors.white,
-                           Icons.delete,
-                          ),
-                          onPressed: controller.toggleFavorite,
-                        ),
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: ColorManager.kWhiteColor.withOpacity(0.2),
+                        shape: BoxShape.circle,
                       ),
+                      child: IconButton(
+                        icon: Icon(color: Colors.white, Icons.delete),
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder:
+                                (_) => CustomConfirmationDialog(
+                                  icon: ImageAssets.kDeleteIcon,
+                                  title: 'Delete Event!',
+                                  message:
+                                      'Are you sure you want to delete this event?.',
+                                  primaryButtonText: 'Yes',
+                                  secondaryButtonText: 'No',
+                                  onSecondaryPressed:
+                                      () => Navigator.pop(context),
+                                  onPrimaryPressed: () {
+                                    Navigator.pop(context);
+                                    showDialog(
+                                      context: context,
+                                      builder:
+                                          (_) => CustomConfirmationDialog(
+                                            icon: ImageAssets.kDeleteIcon,
+                                            title: 'Event Deleted!',
+                                            message:
+                                                'Event deleted successfully.',
+                                            primaryButtonText: 'Ok',
+                                            onPrimaryPressed: () {
+                                              Navigator.pop(context);
+                                              Get.back();
+                                            },
+                                          ),
+                                    );
+                                  },
+                                ),
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
                 // Title & Price
@@ -135,9 +165,12 @@ class EventDetailScreen extends StatelessWidget {
                   bottom: 20,
                   right: 20,
                   child: GestureDetector(
-                    onTap: ()=>Get.toNamed(AppRoutes.kStatisticsScreen),
+                    onTap: () => Get.toNamed(AppRoutes.kStatisticsScreen),
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: ColorManager.primary,
                         borderRadius: BorderRadius.circular(20),
@@ -224,7 +257,10 @@ class EventDetailScreen extends StatelessWidget {
                             color: ColorManager.kWhiteColor,
                           ),
                         ),
-                        Text("100/125", style: getRegularStyle(color: Colors.grey)),
+                        Text(
+                          "100/125",
+                          style: getRegularStyle(color: Colors.grey),
+                        ),
                       ],
                     ),
                     SizedBox(height: 20),
@@ -247,39 +283,39 @@ class EventDetailScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+                      '''Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                      ''',
                       style: getRegularStyle(color: Colors.white70),
                     ),
                     SizedBox(height: 20),
-
-                    Container(
-                      height: 200,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: Colors.grey[300],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: GoogleMap(
-                          onMapCreated: (controller) {
-                            mapController = controller;
-                          },
-                          initialCameraPosition: CameraPosition(
-                            target: _initialPosition,
-                            zoom: 14.0,
-                          ),
-                          myLocationEnabled: true,
-                          myLocationButtonEnabled: true,
-                          markers: {
-                            Marker(
-                              markerId: MarkerId("initial"),
-                              position: _initialPosition,
-                              infoWindow: InfoWindow(title: "My Location"),
-                            ),
-                          },
-                        ),
-                      ),
-                    ),
+                    // Container(
+                    //   height: 200,
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(20),
+                    //     color: Colors.grey[300],
+                    //   ),
+                    //   child: ClipRRect(
+                    //     borderRadius: BorderRadius.circular(12),
+                    //     child: GoogleMap(
+                    //       onMapCreated: (controller) {
+                    //         mapController = controller;
+                    //       },
+                    //       initialCameraPosition: CameraPosition(
+                    //         target: _initialPosition,
+                    //         zoom: 14.0,
+                    //       ),
+                    //       myLocationEnabled: true,
+                    //       myLocationButtonEnabled: true,
+                    //       markers: {
+                    //         Marker(
+                    //           markerId: MarkerId("initial"),
+                    //           position: _initialPosition,
+                    //           infoWindow: InfoWindow(title: "My Location"),
+                    //         ),
+                    //       },
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

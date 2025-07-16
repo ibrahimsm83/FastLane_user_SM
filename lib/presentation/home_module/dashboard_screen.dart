@@ -45,8 +45,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
           // Then navigate
           switch (menuKey) {
-            case 'profile':
-              Get.toNamed(AppRoutes.kProfileSettingScreen);
+            case 'attendees':
+              Get.toNamed(AppRoutes.kAllAttendeesScreen);
               break;
             case 'about':
               Get.toNamed(
