@@ -126,14 +126,9 @@ class _TicketScreenState extends State<TicketScreen> {
                 child: TicketCard(
                   ticket: myEventsList[index],
                   onTap: () {
-                    print(index);
                     // Navigate or show details
-                    // Get.toNamed(AppRoutes.kTicketDetailsScreen);
-                    // Get.toNamed(
-                    //   AppRoutes.kTicketDetailsScreen,
-                    //   arguments: myEventsList[index],
-                    // );
-                    //Get.toNamed('/ticketDetails', arguments: tickets[index]);
+                     Get.toNamed(AppRoutes.kEventDetailScreen);
+
                   },
                 ),
               );

@@ -331,6 +331,10 @@ class EventDetailScreen extends StatelessWidget {
                 child: CustomButton(
                   text: 'Edit Events',
                   onTap: () {
+                    Get.toNamed(
+                      AppRoutes.kCreateEventScreen,
+                      arguments: {'isEditEvent': true},
+                    );
                     // if (_formKey.currentState!.validate()) {
                     //Get.toNamed(AppRoutes.kBuyTicketScreen);
                     // }

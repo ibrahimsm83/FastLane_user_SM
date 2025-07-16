@@ -99,8 +99,7 @@ class HomeScreen extends StatelessWidget {
           GestureDetector(
             onTap:
                 () => Get.toNamed(
-                  AppRoutes.kCreateEventScreen,
-                  arguments: {'isEditEvent': true},
+                  AppRoutes.kClubEditProfileScreen,
                 ),
             child: Padding(
               padding: const EdgeInsets.all(8.0),
