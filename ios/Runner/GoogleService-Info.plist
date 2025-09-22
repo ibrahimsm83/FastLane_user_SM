@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.pixelgenesys.fastlineuser</string>
+	<string>com.pixelgenesys.fastlineclub</string>
 	<key>PROJECT_ID</key>
 	<string>fastlineuser</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:844612042896:ios:23282c9daabb606de05815</string>
+	<string>1:844612042896:ios:a0f281a0c5d093a9e05815</string>
 </dict>
 </plist>

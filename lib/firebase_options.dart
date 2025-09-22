@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDH9lqCp1q8W7jocNQ1sZ5R798AXm_B-QE',
-    appId: '1:844612042896:android:58353f7fc1afd26de05815',
+    appId: '1:844612042896:android:99662c38c3f73346e05815',
     messagingSenderId: '844612042896',
     projectId: 'fastlineuser',
     storageBucket: 'fastlineuser.firebasestorage.app',
@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDad_yAwyj1IP9w1T_jifeGVpfpONB63yE',
-    appId: '1:844612042896:ios:23282c9daabb606de05815',
+    appId: '1:844612042896:ios:a0f281a0c5d093a9e05815',
     messagingSenderId: '844612042896',
     projectId: 'fastlineuser',
     storageBucket: 'fastlineuser.firebasestorage.app',
-    iosBundleId: 'com.pixelgenesys.fastlineuser',
+    iosBundleId: 'com.pixelgenesys.fastlineclub',
   );
+
 }

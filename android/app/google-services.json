@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:844612042896:android:99662c38c3f73346e05815",
+        "android_client_info": {
+          "package_name": "com.pixelgenesys.fastlineclub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH9lqCp1q8W7jocNQ1sZ5R798AXm_B-QE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:844612042896:android:58353f7fc1afd26de05815",
         "android_client_info": {
           "package_name": "com.pixelgenesys.fastlineuser"

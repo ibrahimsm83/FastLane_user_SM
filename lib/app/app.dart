@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../core/export_core.dart';
 import '../presentation/resources/color_manager.dart';
 import '../presentation/resources/router_go_manager.dart';
 import '../presentation/resources/routes/app_pages.dart';
@@ -23,7 +24,14 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+
   @override
+  void initState() {
+   // Get.put(NetworkManagers());
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     //Set the fit size (Find your UI design, look at the dimensions of the device screen and fill it in,unit in dp)
@@ -41,6 +49,9 @@ class _MyAppState extends State<MyApp> {
               scaffoldBackgroundColor: Colors.grey.shade100,
             ),
             //initialRoute: AppRoutes.dashboard,
+            initialBinding: BindingsBuilder(() {
+              Get.put(NetworkManagers());
+            }),
             initialRoute: AppRoutes.splash,
             getPages: AppPages.routes,
             unknownRoute: GetPage(name: '/page-not-found', page: ()=> const Scaffold(body: Center(child: Text("Page Not Found"),),)),
