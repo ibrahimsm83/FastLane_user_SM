@@ -1,5 +1,7 @@
 // ignore: camel_case_extensions
 
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+
 extension extString on String {
   
   bool get isValidEmail {
@@ -39,6 +41,14 @@ extension StringCasingExtension on String {
       length > 0 ? '${this[0].toUpperCase()}${substring(1).toLowerCase()}' : '';
 }
 
+
+extension MaskFormatterExtensions on MaskTextInputFormatter {
+  static MaskTextInputFormatter get phoneUS => MaskTextInputFormatter(
+    mask: '(###) ###-####',
+    filter: {"#": RegExp(r'[0-9]')},
+    type: MaskAutoCompletionType.lazy,
+  );
+}
 // extension DateFormate on String {
 //   String toDateFormate() {
 //     var selectdateFormate = this.split(' ')[0];

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../core/export_core.dart';
@@ -36,7 +37,6 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     //Set the fit size (Find your UI design, look at the dimensions of the device screen and fill it in,unit in dp)
     return ScreenUtilInit(
-
         designSize: const Size(360, 690),
         minTextAdapt: true,
         splitScreenMode: true,
@@ -44,8 +44,9 @@ class _MyAppState extends State<MyApp> {
           return GetMaterialApp(
             debugShowCheckedModeBanner: false,
             title: 'Fast Lane-Admin',
+            builder: EasyLoading.init(),
             theme: ThemeData(
-              primarySwatch: Colors.deepPurple,
+              primarySwatch: Colors.orange,
               scaffoldBackgroundColor: Colors.grey.shade100,
             ),
             //initialRoute: AppRoutes.dashboard,

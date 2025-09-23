@@ -34,10 +34,10 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: ColorManager.kAppBlackColor,
-        body: LayoutBuilder(
+    return Scaffold(
+      backgroundColor: ColorManager.kAppBlackColor,
+      body: SafeArea(
+        child: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
               child: ConstrainedBox(

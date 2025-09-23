@@ -1,5 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+import '../export_fastilne_user.dart';
+
 class NotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
@@ -14,6 +16,7 @@ class NotificationService {
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       // FCM token lo
       String? token = await _firebaseMessaging.getToken();
+      await SharedPreferencesHelper.saveDeviceToken(token??'');
       print("FCM Device Token: $token");
 
       // is token ko apne backend pe bhej do

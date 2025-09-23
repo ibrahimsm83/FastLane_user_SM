@@ -2,26 +2,26 @@ import 'package:dio/dio.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:get/get.dart';
-import 'package:alice/alice.dart';
+// import 'package:alice/alice.dart';
 import 'package:flutter/material.dart';
 import '../../export_fastilne_user.dart';
 
 
 class NetworkManagers extends GetxService {
   late Dio _dio;
-  late Alice alice;
+  // late Alice alice;
   static const String baseUrl =
       'http://168.231.74.154/backend/laravel_project/fast-line-backend/public/api/';
   static const int _timeout = 100000; // 1 min
 
   void _initializeDio() {
     // Initialize Alice for HTTP inspection
-    alice = Alice(
-      showNotification: true,
-      showInspectorOnShake: true,
-      showShareButton: true,
-      navigatorKey: GlobalKey<NavigatorState>(),
-    );
+    // alice = Alice(
+    //   showNotification: true,
+    //   showInspectorOnShake: true,
+    //   showShareButton: true,
+    //   navigatorKey: GlobalKey<NavigatorState>(),
+    // );
 
     _dio = Dio(BaseOptions(
       baseUrl: baseUrl,
@@ -36,7 +36,7 @@ class NetworkManagers extends GetxService {
     ));
 
     // Add Alice interceptor first (for HTTP inspection)
-    _dio.interceptors.add(alice.getDioInterceptor());
+    // _dio.interceptors.add(alice.getDioInterceptor());
 
     // Add logging interceptor
     _dio.interceptors.add(
@@ -218,12 +218,12 @@ class NetworkManagers extends GetxService {
   // Add other methods as needed (DELETE, PATCH, etc.)
 
   /// Get Alice instance for manual inspection
-  Alice getAlice() => alice;
+  // Alice getAlice() => alice;
 
   /// Show Alice inspector manually
-  void showAliceInspector() {
-    alice.showInspector();
-  }
+  // void showAliceInspector() {
+  //   alice.showInspector();
+  // }
 
   @override
   void onInit() {

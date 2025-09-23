@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../presentation/resources/index_manager.dart';
 
 // ignore: must_be_immutable
@@ -16,6 +17,8 @@ class CustomeTextFormField extends StatefulWidget {
   FocusNode? focusNode;
   Widget? prefixIcon;
   String? Function(String?)? validator;
+  List<TextInputFormatter>? inputFormatters;
+
   CustomeTextFormField({
     Key? key,
     this.hintText,
@@ -31,6 +34,7 @@ class CustomeTextFormField extends StatefulWidget {
     this.horizontalMergin = 0.06,
     this.controller,
     this.obscureText = false,
+    this.inputFormatters,
   }) : super(key: key);
 
   @override
@@ -51,6 +55,7 @@ class _CustomeTextFormFieldState extends State<CustomeTextFormField> {
       margin: EdgeInsets.symmetric(
           horizontal: AppSize.sizeWidth(context) * widget.horizontalMergin),
       child: TextFormField(
+        inputFormatters:widget.inputFormatters,
         onTap: widget.onTap,
         readOnly: widget.readOnly,
         keyboardType: widget.keyboardType,
