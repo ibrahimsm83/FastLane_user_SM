@@ -1,8 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-
 import '../export_fastilne_user.dart';
 
 class SignupController extends GetxController {
@@ -14,6 +12,26 @@ class SignupController extends GetxController {
   final phoneNumberController = TextEditingController();
   final addressController = TextEditingController();
   final userNameController = TextEditingController();
+
+  /// Selected address ko observable rakho
+  var selectedAddress = ''.obs;
+
+  /// LatLng
+  var latitude = 0.0.obs;
+  var longitude = 0.0.obs;
+
+  /// Update when suggestion clicked
+  void setAddress(String address, {double? lat, double? lng}) {
+    addressController.text = address;
+    addressController.selection = TextSelection.fromPosition(
+      TextPosition(offset: addressController.text.length),
+    );
+    selectedAddress.value = address;
+    if (lat != null && lng != null) {
+      latitude.value = lat;
+      longitude.value = lng;
+    }
+  }
 
   // FocusNodes
   final node = FocusNode();
@@ -45,6 +63,12 @@ class SignupController extends GetxController {
   var isLoading = false.obs;
 
   // ========= VALIDATION =========
+
+  @override
+  void onClose() {
+    addressController.dispose();
+    super.onClose();
+  }
 
   bool validateForm() => formKey.currentState!.validate();
 
@@ -80,15 +104,21 @@ class SignupController extends GetxController {
   // ========= API CALL =========
   Future<void> signupUser() async {
     if (!validateAll()) return;
-
+    //user_name,user_phone,user_email,user_password,user_address,user_latitude,user_longitude,user_profile_type,user_device_token,user_device_type,user_image[],user_club_type[]
     final data = {
       'user_name': userNameController.text.trim(),
-      'email': emailController.text.trim(),
-      'password': passwordController.text.trim(),
+      'user_email': emailController.text.trim(),
+      'user_password': passwordController.text.trim(),
       'club_name': clubNameController.text.trim(),
-      'phone_number': phoneNumberController.text.trim(),
-      'address': addressController.text.trim(),
-      'club_types': selectedOptions.toList(),
+      'user_phone': phoneNumberController.text.trim(),
+      'user_address': addressController.text.trim(),
+      'user_latitude': addressController.text.trim(),
+      'user_longitude': addressController.text.trim(),
+      'user_club_type[]': selectedOptions.toList(),
+      'user_device_type': selectedOptions.toList(),//android and ios
+      'user_device_token': selectedOptions.toList(),
+      'user_profile_type': 'club',
+      'user_image[]': selectedOptions.toList(),
       // If backend accepts images, you might need multipart/form-data
     };
 
