@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../export_fastilne_user.dart';
+
 
 
 
@@ -50,10 +52,10 @@ class SharedPreferencesHelper {
   ///--------End Remember Me
 
   // Save UserInfo
-  // static Future<void> saveUserInfo(UserInfo user) async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString(_userKey, json.encode(user.toJson()));
-  // }
+  static Future<void> saveUserInfo(UserData user) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_userKey, json.encode(user.toJson()));
+  }
   // Save AppInfo
   // static Future<void> saveAppInfo(AppInfoModel appInfo) async {
   //   final prefs = await SharedPreferences.getInstance();
@@ -61,21 +63,21 @@ class SharedPreferencesHelper {
   // }
 
 // Get UserInfo
-//   static Future<UserInfo?> getUserInfo() async {
-//     try {
-//       final prefs = await SharedPreferences.getInstance();
-//       final userString = prefs.getString(_userKey);
-//       if (userString == null) return null;
-//
-//       final userMap = json.decode(userString) as Map<String, dynamic>;
-//       return UserInfo.fromJson(userMap);
-//     } catch (e) {
-//       if (kDebugMode) {
-//         print('Error retrieving user info: $e');
-//       }
-//       return null;
-//     }
-//   }
+  static Future<UserData?> getUserInfo() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final userString = prefs.getString(_userKey);
+      if (userString == null) return null;
+
+      final userMap = json.decode(userString) as Map<String, dynamic>;
+      return UserData.fromJson(userMap);
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error retrieving user info: $e');
+      }
+      return null;
+    }
+  }
 
   // Get UserInfo
   // static Future<AppInfoModel?> getAppInfo() async {

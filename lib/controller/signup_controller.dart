@@ -6,6 +6,7 @@ import '../export_fastilne_user.dart';
 
 class SignupController extends GetxController {
   final NetworkManagers networkManager = Get.find();
+  final splashController = Get.find<SplashController>();
 
   // Controllers
   final emailController = TextEditingController();
@@ -112,7 +113,7 @@ class SignupController extends GetxController {
   }
 
   // ========= API CALL =========
-  Future<void> signupUser() async {
+  Future<void> signupUser(BuildContext context,) async {
     if (!validateAll()) return;
     //user_name,user_phone,user_email,user_password,user_address,user_latitude,user_longitude,user_profile_type,user_device_token,user_device_type,user_image[],user_club_type[]
 
@@ -130,21 +131,20 @@ class SignupController extends GetxController {
     }
     // user_name,user_phone,user_email,user_password,user_address,user_latitude,user_longitude,user_profile_type,user_device_token,user_device_type,user_image[],user_club_type[]
     // print(userNameController.text.trim(),);
-    print(emailController.text.trim(),);
-    print(passwordController.text.trim(),);
-    print(clubNameController.text.trim(),);
-    print(phoneNumberController.text.trim(),);
-    print(selectedAddress.trim(),);
-    print(latitude.value);
-    print(longitude.value);
-    print(selectedOptions);
-    print(multipartImages);
+    // print(emailController.text.trim(),);
+    // print(passwordController.text.trim(),);
+    // print(clubNameController.text.trim(),);
+    // print(phoneNumberController.text.trim(),);
+    // print(selectedAddress.trim(),);
+    // print(latitude.value);
+    // print(longitude.value);
+    // print(selectedOptions);
+    // print(multipartImages);
     // Create FormData
     final formData = dio.FormData.fromMap({
        'user_name': clubNameController.text.trim(),
       'user_email': emailController.text.trim(),
       'user_password': passwordController.text.trim(),
-      // 'club_name': clubNameController.text.trim(),
       'user_phone': phoneNumberController.text.trim(),
       'user_address': selectedAddress.value,
       'user_latitude': latitude.value,
@@ -155,27 +155,7 @@ class SignupController extends GetxController {
       'user_profile_type': 'club',
       'user_image[]': multipartImages, // ✅ Multipart images
     });
-
-    // final data = {
-    //   'user_name': userNameController.text.trim(),
-    //   'user_email': emailController.text.trim(),
-    //   'user_password': passwordController.text.trim(),
-    //   'club_name': clubNameController.text.trim(),
-    //   'user_phone': phoneNumberController.text.trim(),
-    //   'user_address': selectedAddress,
-    //   'user_latitude': latitude.value,
-    //   'user_longitude': longitude.value,
-    //   'user_club_type[]': selectedOptions.toList(),
-    //   'user_device_type': Platform.isIOS ?"ios":"android",//android and ios
-    //   'user_device_token':  await SharedPreferencesHelper.getDeviceToken(),
-    //   'user_profile_type': 'club',
-    //   'user_image[]': imagesList
-    //   // If backend accepts images, you might need multipart/form-data
-    // };
-
-
       isLoading.value = true;
-      print(formData.toString());
       final response = await networkManager.postRequest(
         'user/user_signup',
         formData,
@@ -183,15 +163,26 @@ class SignupController extends GetxController {
       );
 
       if (response.data['status'] == 1 && response.data['data'] != null) {
-
-        print(response);
-        // Save auth token & user id
+        final userInfo = UserData.fromJson(response.data['data']);
         SharedPreferencesHelper.saveAuthToken(response.data['data']['authorization'],);
-
-        // SharedPreferencesHelper.saveUserId(response.data['data']['id']);
-
-        // Navigate to next screen
-        // Get.toNamed(AppRoutes.kDoYouHaveAnyDisabilityScreen);
+        await SharedPreferencesHelper.saveUserInfo(userInfo);
+        splashController.userInfo.value = userInfo;
+        showDialog(
+          context: context,
+          builder:
+              (_) => CustomConfirmationDialog(
+            icon: ImageAssets.kCheckIcon,
+            title: 'Successfully!',
+            message: 'Account created successfully.',
+            primaryButtonText: 'Ok',
+            onPrimaryPressed: () {
+              Get.back();
+              Future.delayed(Duration(milliseconds: 300), () {
+                Get.offAllNamed(AppRoutes.kDashboardScreen);// Then go back to previous screen
+              });
+            },
+          ),
+        );
       } else {
         GetToast.show("Error", responce: response);
       }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import '../../controller/splash_controller.dart';
 import '../../export_fastilne_user.dart';
 
 
@@ -13,15 +14,24 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final splashController = Get.find<SplashController>();
   Timer? _timer;
 
   _startDelay() {
     _timer = Timer(Duration(seconds: 2), _goNext);
   }
 
-  _goNext() {
-     Get.offNamed(AppRoutes.kOnboardingScreen);
+  void _goNext() async {
+    bool isLoggedIn = await splashController.isUserLoggedIn();
+    if (isLoggedIn && splashController.userInfo.value != null) {
+      Get.offAllNamed(AppRoutes.kDashboardScreen);
+    } else {
+      Get.offNamed(AppRoutes.kOnboardingScreen); // login/signup screen
+    }
   }
+  // _goNext() {
+  //    Get.offNamed(AppRoutes.kOnboardingScreen);
+  // }
 
   @override
   void initState() {

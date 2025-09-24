@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../controller/splash_controller.dart';
 import '../core/export_core.dart';
-import '../presentation/resources/color_manager.dart';
-import '../presentation/resources/router_go_manager.dart';
-import '../presentation/resources/routes/app_pages.dart';
-import '../presentation/resources/routes/app_routes.dart';
+import '../export_fastilne_user.dart';
+
 
 class MyApp extends StatefulWidget {
   //const MyApp({Key? key}) : super(key: key); //default constractor
@@ -52,6 +51,7 @@ class _MyAppState extends State<MyApp> {
             //initialRoute: AppRoutes.dashboard,
             initialBinding: BindingsBuilder(() {
               Get.put(NetworkManagers());
+              Get.put(SplashController());
             }),
             initialRoute: AppRoutes.splash,
             getPages: AppPages.routes,

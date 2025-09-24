@@ -425,7 +425,7 @@ class SignupScreen extends StatelessWidget {
                                 child: CustomButton(
                                   text: AppStrings.kSignup,
                                   onTap: () {
-                                    controller.signupUser(); // <-- direct call
+                                    controller.signupUser(context); // <-- direct call
                                     // if (controller.validateAll()) {
                                     //   // Get.back();
                                     //   // CustomSnacksBar.showSnackBar(
