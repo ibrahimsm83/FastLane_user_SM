@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:fastline_user/presentation/home_module/controller/dashboard_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -20,6 +21,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final GlobalKey<AnimatedDrawerContainerState> _drawerKey;
+  final HomeController homeController = Get.put(HomeController());
 
   @override
   void initState() {
@@ -92,11 +94,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       primaryButtonText: 'Yes',
                       secondaryButtonText: 'No',
                       onPrimaryPressed: () {
-                        Navigator.pop(context);
-                        Get.offAllNamed(AppRoutes.kLogin);
+                        Get.back();
+                        homeController.logout();
+                        // Get.offAllNamed(AppRoutes.kLogin);
                       },
                       onSecondaryPressed: () {
-                        Navigator.pop(context);
+                        Get.back();
                       },
                     ),
               );

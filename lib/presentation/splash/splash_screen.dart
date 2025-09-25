@@ -29,9 +29,6 @@ class _SplashScreenState extends State<SplashScreen> {
       Get.offNamed(AppRoutes.kOnboardingScreen); // login/signup screen
     }
   }
-  // _goNext() {
-  //    Get.offNamed(AppRoutes.kOnboardingScreen);
-  // }
 
   @override
   void initState() {
@@ -46,18 +43,18 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>  SafeArea(
-          child: Scaffold(
+  Widget build(BuildContext context) =>   Scaffold(
             backgroundColor: ColorManager.kAppBlackColor,
-            body: Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: AppSize.sizeWidth(context) * 0.2),
-                child: SvgPicture.asset(
-                  ImageAssets.kAppSplashIcon,
+            body: SafeArea(
+              child: Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: AppSize.sizeWidth(context) * 0.2),
+                  child: SvgPicture.asset(
+                    ImageAssets.kAppSplashIcon,
+                  ),
                 ),
               ),
             ),
-          ),
       );
 }

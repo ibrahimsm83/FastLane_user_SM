@@ -57,10 +57,10 @@ class SharedPreferencesHelper {
     await prefs.setString(_userKey, json.encode(user.toJson()));
   }
   // Save AppInfo
-  // static Future<void> saveAppInfo(AppInfoModel appInfo) async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString(_appInfoKey, json.encode(appInfo.toJson()));
-  // }
+  static Future<void> saveAppInfo(AppInfoModel appInfo) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_appInfoKey, json.encode(appInfo.toJson()));
+  }
 
 // Get UserInfo
   static Future<UserData?> getUserInfo() async {
@@ -80,21 +80,21 @@ class SharedPreferencesHelper {
   }
 
   // Get UserInfo
-  // static Future<AppInfoModel?> getAppInfo() async {
-  //   try {
-  //     final prefs = await SharedPreferences.getInstance();
-  //     final appInfoString = prefs.getString(_appInfoKey);
-  //     if (appInfoString == null) return null;
-  //
-  //     final appInfoMap = json.decode(appInfoString) as Map<String, dynamic>;
-  //     return AppInfoModel.fromJson(appInfoMap);
-  //   } catch (e) {
-  //     if (kDebugMode) {
-  //       print('Error retrieving App info: $e');
-  //     }
-  //     return null;
-  //   }
-  // }
+  static Future<AppInfoModel?> getAppInfo() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final appInfoString = prefs.getString(_appInfoKey);
+      if (appInfoString == null) return null;
+
+      final appInfoMap = json.decode(appInfoString) as Map<String, dynamic>;
+      return AppInfoModel.fromJson(appInfoMap);
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error retrieving App info: $e');
+      }
+      return null;
+    }
+  }
 
   // Save user to SharedPreferences
   // static Future<void> saveUser(UserModel user) async {

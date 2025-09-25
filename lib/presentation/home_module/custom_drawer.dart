@@ -13,7 +13,7 @@ class CustomDrawer extends StatelessWidget {
   final String profileImageUrl;
   final void Function(String) onMenuSelected;
 
-  const CustomDrawer({
+   CustomDrawer({
     super.key,
     required this.onClose,
     required this.userName,

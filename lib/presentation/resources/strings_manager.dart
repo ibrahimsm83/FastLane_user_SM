@@ -131,5 +131,5 @@ It was popularised in the 1960s with the release of Letraset sheets containing L
   static const String pleaseSelectTermCondition =
       "Please Select Terms and Condition, Privacy Policy";
   static const passwordvalidator =
-      "Password must contain an uppercase, lowercase, numeric digit and special character";
+      "Password must contain an uppercase, lowercase, numeric digit and special character ";
 }
