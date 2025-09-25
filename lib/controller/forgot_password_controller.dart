@@ -11,7 +11,7 @@ class ForgotPasswordController extends GetxController {
 
   void sentOTP() async {
     if (formKey.currentState!.validate()) {
-      // Get.toNamed(AppRoutes.kOtpVerifyScreen);
+
       final data = {
         'user_email': emailController.text.trim(),
       };
@@ -67,19 +67,16 @@ class ForgotPasswordController extends GetxController {
         final userInfo = UserData.fromJson(response.data['data']);
         // Save userInfo in SharedPreferences
         await SharedPreferencesHelper.saveUserInfo(userInfo);
-
         // Save auth token separately (optional but useful for API headers)
         if (userInfo.authorization != null) {
           await SharedPreferencesHelper.saveAuthToken(userInfo.authorization!);
         }
-
         Get.toNamed(
           AppRoutes.kChangeOrResetPasswordScreen,
           arguments: {'isChangePassword': false},
         );
-
         // Show success message
-        GetToast.show('Success', responce: response);
+        //GetToast.show('Success', responce: response);
       } else {
         // Handle API error response
         GetToast.show("Error", responce: response);
@@ -151,7 +148,7 @@ class ForgotPasswordController extends GetxController {
         final user = await SharedPreferencesHelper.getUserInfo();
 
          if (user != null) {
-           Get.offAllNamed(AppRoutes.kDashboardScreen);
+           Get.offAllNamed(AppRoutes.kLogin);
          }
         //   if (user.userIsProfileComplete ?? false) {
         //     Get.offAllNamed(AppRoutes.kDashboardScreen);

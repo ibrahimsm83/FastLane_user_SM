@@ -166,6 +166,7 @@ class SignupController extends GetxController {
         final userInfo = UserData.fromJson(response.data['data']);
         SharedPreferencesHelper.saveAuthToken(response.data['data']['authorization'],);
         await SharedPreferencesHelper.saveUserInfo(userInfo);
+        await SharedPreferencesHelper.saveUserId(userInfo.id);
         splashController.userInfo.value = userInfo;
         showDialog(
           context: context,

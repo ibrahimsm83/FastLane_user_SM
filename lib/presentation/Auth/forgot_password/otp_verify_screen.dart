@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import '../../../controller/forgot_password_controller.dart';
 import '../../../export_fastilne_user.dart';
 
 class OtpVerifyScreen extends StatefulWidget {
@@ -14,11 +16,15 @@ class OtpVerifyScreen extends StatefulWidget {
 
 class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   TextEditingController textEditingController = TextEditingController();
+  final ForgotPasswordController _forgotPasswordController =
+  Get.put(ForgotPasswordController());
 
-  // ..text = "123456";
-
-  // ignore: close_sinks
   StreamController<ErrorAnimationType>? errorController;
+
+  // 👇 Timer controller
+  final CountDownController _timerController = CountDownController();
+  bool isResendAvailable = true;
+  bool isTimerRunning = true; // initState me hi timer start hoga
 
   bool hasError = false;
   String currentText = "";
@@ -28,6 +34,10 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   void initState() {
     errorController = StreamController<ErrorAnimationType>();
     super.initState();
+    // InitState par hi timer start
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _timerController.start();
+    });
   }
 
   @override
@@ -91,6 +101,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 child: PinCodeTextField(
                   appContext: context,
                   length: 6,
+                  enabled: isTimerRunning, // ✅ enable only when timer running
                   obscureText: false,
                   animationType: AnimationType.fade,
                   keyboardType: TextInputType.number,
@@ -142,32 +153,87 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
               ),
             ),
 
+
+
+
             SizedBox(height: 40),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 21),
               child: CustomButton(
                 text: AppStrings.kContinue,
-                onTap: () {
+                onTap:isTimerRunning
+                    ? () {
                   formKey.currentState!.validate();
-                  // conditions for validating
-                  if (currentText.length != 6 || currentText != "000000") {
-                    snackBar("OTP is 000000");
-                    errorController!.add(
-                      ErrorAnimationType.shake,
-                    ); // Triggering error shake animation
+                  if (currentText.length != 6) {
+                    // snackBar("OTP is 1234");
+                    errorController!.add(ErrorAnimationType
+                        .shake); // Triggering error shake animation
                     setState(() => hasError = true);
                   } else {
-                    setState(() {
-                      hasError = false;
-                      snackBar("OTP Verified!!");
-                    });
-                    Get.toNamed(
-                      AppRoutes.kChangeOrResetPasswordScreen,
-                      arguments: {'isChangePassword': false},
+                    setState(
+                          () {
+                        hasError = false;
+                      },
                     );
+                    _forgotPasswordController.verifyOTP(
+                        otpCode: int.parse(textEditingController.text.trim()));
+
+                    // Get.toNamed(AppRoutes.kResetPasswordScreen,
+                    //   arguments: {'isChangePassword': false},
+                    // );
                   }
-                },
+                  // if (currentText.length != 6 || currentText != "000000") {
+                  //   snackBar("OTP is 000000");
+                  //   errorController!.add(ErrorAnimationType.shake);
+                  //   setState(() => hasError = true);
+                  // } else {
+                  //   setState(() => hasError = false);
+                  //   snackBar("OTP Verified!!");
+                  //
+                  //   // Get.toNamed(
+                  //   //   AppRoutes.kChangeOrResetPasswordScreen,
+                  //   //   arguments: {'isChangePassword': false},
+                  //   // );
+                  // }
+                }
+                : null, // ✅ disable when timer complete
               ),
+            ),
+            const SizedBox(height: 50),
+            // 👇 Timer + Resend
+            CircularCountDownTimer(
+              duration: 60, // 60 sec timer
+              initialDuration: 0,
+              controller: _timerController,
+              width: 80,
+              height: 80,
+              ringColor: Colors.grey[300]!,
+              fillColor: ColorManager.primary,
+              strokeWidth: 6.0,
+              strokeCap: StrokeCap.round,
+              textStyle: const TextStyle(
+                fontSize: 18.0,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+              textFormat: CountdownTextFormat.S,
+              isReverse: true,
+              autoStart: false,
+              onStart: () {
+                setState(() {
+                  isTimerRunning = true;
+                  isResendAvailable = false;
+
+                });
+              },
+              onComplete: () {
+                setState(() {
+                  isTimerRunning = false;
+                  isResendAvailable = true;
+                  hasError = false;
+                  textEditingController.clear();
+                });
+              },
             ),
             const SizedBox(height: 50),
             Row(
@@ -185,10 +251,22 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () => snackBar("OTP resend!!"),
+                  onPressed:  isResendAvailable
+                      ? () {
+                    _forgotPasswordController.resendOTP();
+                    snackBar("OTP resend!!");
+                    _timerController.restart();
+                    setState(() {
+                      isTimerRunning = true;
+                      isResendAvailable = false;
+                    });
+                  }
+                      : null, // ✅ disable when timer running disable while timer running
                   child: Text(
                     "RESEND",
-                    style: getmediumStyle(color: ColorManager.primary),
+                    style: getmediumStyle(color: isResendAvailable
+                        ? ColorManager.primary
+                        : Colors.grey,),
                   ),
                 ),
               ],

@@ -66,7 +66,7 @@ class LoginController extends GetxController {
           // Save userInfo in SharedPreferences
           splashController.userInfo.value=userInfo;
           await SharedPreferencesHelper.saveUserInfo(userInfo);
-          //await SharedPreferencesHelper.saveUserId(userInfo.id!);
+          await SharedPreferencesHelper.saveUserId(userInfo.id);
           if (userInfo.authorization != null) {
             await SharedPreferencesHelper.saveAuthToken(
                 userInfo.authorization!);
