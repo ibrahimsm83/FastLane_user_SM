@@ -7,11 +7,17 @@ import 'controller/dashboard_controller.dart';
 import 'model/event_model.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  String imageBaseUrl;
+
+   HomeScreen({super.key, required this.imageBaseUrl});
+  final splashController = Get.find<SplashController>();
 
   @override
   Widget build(BuildContext context) {
+    print(imageBaseUrl);
     final HomeController controller = Get.put(HomeController());
+
+
 
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 16),
@@ -45,7 +51,8 @@ class HomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         image: DecorationImage(
-          image: AssetImage(ImageAssets.kClub1),
+          image: NetworkImage("${imageBaseUrl}/${splashController.userInfo.value?.userImages?.first}"),
+          //AssetImage(ImageAssets.kClub1),
           fit: BoxFit.cover,
         ),
       ),
@@ -56,7 +63,9 @@ class HomeScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(
-              "Red Rocks Amphitheatre",
+        splashController.userInfo.value?.userName??'',
+              // "Red Rocks Amphitheatre",
+
               style: getboldStyle(
                 color: ColorManager.kWhiteColor,
                 fontSize: 14,
@@ -68,7 +77,8 @@ class HomeScreen extends StatelessWidget {
                 SvgPicture.asset(ImageAssets.kLocation),
                 SizedBox(width: 5.0),
                 Text(
-                  "18300 W Alameda Pkwy, Morrison",
+                  splashController.userInfo.value?.userAddress??'',
+                  //"18300 W Alameda Pkwy, Morrison",
                   style: getmediumStyle(
                     color: ColorManager.kWhiteColor,
                     fontSize: 10,

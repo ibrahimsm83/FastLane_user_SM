@@ -18,6 +18,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   late PageController _pagecontroller;
   var _currentIndex = 0;
+  AppInfoModel? _appInfo;
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final GlobalKey<AnimatedDrawerContainerState> _drawerKey;
@@ -27,7 +28,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void initState() {
     _pagecontroller = PageController(initialPage: _currentIndex);
     _drawerKey = GlobalKey<AnimatedDrawerContainerState>();
+    _loadUserInfo();
     super.initState();
+  }
+
+  void _loadUserInfo() async {
+    // final user = await SharedPreferencesHelper.getUserInfo();
+    final appInfoModel = await SharedPreferencesHelper.getAppInfo();
+    print("-------app info model ");
+    print(appInfoModel);
+    if (appInfoModel !=null) {
+      setState(() {
+        _appInfo=appInfoModel;
+      });
+    }
   }
 
   @override
@@ -206,7 +220,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     });
                   },
                   children: <Widget>[
-                    HomeScreen(),
+                    HomeScreen(imageBaseUrl: _appInfo?.appImageUrl??''),
                     TicketScreen(),
                     MyProfileScreen(),// FavoritesScreen(),MyProfileScreen
                     NotificationScreen(),
