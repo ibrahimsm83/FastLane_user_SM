@@ -1,5 +1,6 @@
 
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../core/export_core.dart';
@@ -19,6 +20,23 @@ class SplashController extends GetxController {
       userInfo.value = user;
     }
     return token != null && token.isNotEmpty;
+  }
+
+
+  Future<void> fetchAppInfo(BuildContext context) async {
+    try {
+      final response = await _networkManager
+          .getRequest('user/project_env/Abcd@1234', withAuth: false);
+      if (response.data['status'] == 1 && response.data['data'] != null) {
+        final appInfo = AppInfoModel.fromJson(response.data['data']);
+        imageBaseUrl.value = appInfo.appImageUrl ?? '';
+        await SharedPreferencesHelper.saveAppInfo(appInfo);
+
+      }
+      // You can optionally cache it here using SharedPreferences
+    } catch (e) {
+      debugPrint("App Info Load Error: $e");
+    }
   }
 
 }

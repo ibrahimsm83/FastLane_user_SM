@@ -30,10 +30,16 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 
+  void _loadAndNavigate() async {
+    await splashController.fetchAppInfo(context); // ⬅️ API Call
+    _startDelay(); // Wait for 2 sec and navigate
+  }
+
+
   @override
   void initState() {
     super.initState();
-    _startDelay();
+    _loadAndNavigate();
   }
 
   @override

@@ -5,6 +5,7 @@ import '../presentation/resources/index_manager.dart';
 // ignore: must_be_immutable
 class CustomeTextFormField extends StatefulWidget {
   String? hintText;
+  String? labelText;
   bool obscureText;
   double horizontalMergin;
   bool readOnly ;
@@ -15,6 +16,8 @@ class CustomeTextFormField extends StatefulWidget {
   TextEditingController? controller;
   Widget? suffixIcon;
   FocusNode? focusNode;
+  TextStyle? hintStyle;
+  TextStyle? labelStyle;
   Widget? prefixIcon;
   String? Function(String?)? validator;
   List<TextInputFormatter>? inputFormatters;
@@ -22,6 +25,8 @@ class CustomeTextFormField extends StatefulWidget {
   CustomeTextFormField({
     Key? key,
     this.hintText,
+    this.labelStyle,
+    this.labelText,
     this.validator,
     this.readOnly=false,
     this.fillColor ,
@@ -31,10 +36,12 @@ class CustomeTextFormField extends StatefulWidget {
     this.maxLines = 1,
     this.suffixIcon,
     this.prefixIcon,
+     this.hintStyle,
     this.horizontalMergin = 0.06,
     this.controller,
     this.obscureText = false,
     this.inputFormatters,
+
   }) : super(key: key);
 
   @override
@@ -71,11 +78,11 @@ class _CustomeTextFormFieldState extends State<CustomeTextFormField> {
           alignLabelWithHint: true,  // important for multiline alignment
           //isCollapsed: true,
           fillColor: widget.fillColor??ColorManager.kTextFieldFillColor,
-          labelText: widget.hintText,
-          //hintText: widget.hintText,
+          labelText: widget.labelText,
+          hintText: widget.hintText,
           prefixIcon: widget.prefixIcon ?? null,
-          labelStyle: getlightStyle(color: ColorManager.kHintTextColor,),
-          //hintStyle: getlightStyle(color: ColorManager.kHintTextColor,),
+          labelStyle: widget.labelStyle??getlightStyle(color: ColorManager.kHintTextColor,),
+         hintStyle: widget.hintStyle??getlightStyle(color: ColorManager.kHintTextColor,),
           contentPadding: const EdgeInsets.fromLTRB(14, 14.0, 14.0, 14.0),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.0),

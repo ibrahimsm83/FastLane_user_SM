@@ -1,25 +1,28 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 import '../../export_fastilne_user.dart';
 
 class MyProfileScreen extends StatelessWidget {
-   MyProfileScreen({super.key});
+  AppInfoModel appInfo;
 
+  MyProfileScreen({super.key, required this.appInfo});
 
-  final _clubNameController = TextEditingController(text:"Hanton" );
-  final _phoneNumberController = TextEditingController(text: "025896125585");
-  final _addressController = TextEditingController(text: "Los Angeles ");
-  final _emailController = TextEditingController(text: "abc@gmail.com");
+  final phoneMaskFormatter = MaskFormatterExtensions.phoneUS;
 
+  final splashController = Get.find<SplashController>();
 
   @override
   Widget build(BuildContext context) {
+    final profileImage =
+        (appInfo.appImageUrl != null &&
+                splashController.userInfo.value?.userImages?.isNotEmpty == true)
+            ? '${appInfo.appImageUrl!.trim().endsWith('/') ? appInfo.appImageUrl!.trim() : '${appInfo.appImageUrl!.trim()}/'}${splashController.userInfo.value?.userImages?.first}'
+            : 'https://via.placeholder.com/150';
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body:Container(
+      body: Container(
         width: AppSize.sizeWidth(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -29,26 +32,27 @@ class MyProfileScreen extends StatelessWidget {
               alignment: Alignment.bottomRight,
               children: [
                 CircleAvatar(
-                  radius: 50,
-                  backgroundImage: NetworkImage('https://i.pravatar.cc/300') as ImageProvider,
+                  radius: 60,
+                  backgroundImage: NetworkImage(profileImage),
                 ),
-                  GestureDetector(
-                    // onTap: _showImagePickerBottomSheet,
-                    child: CircleAvatar(
-                      radius: 16,
-                      backgroundColor: ColorManager.primary,
-                      child: const Icon(
-                        Icons.camera_alt,
-                        size: 16,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
+
+                // GestureDetector(
+                //   // onTap: _showImagePickerBottomSheet,
+                //   child: CircleAvatar(
+                //     radius: 16,
+                //     backgroundColor: ColorManager.primary,
+                //     child: const Icon(
+                //       Icons.camera_alt,
+                //       size: 16,
+                //       color: Colors.black,
+                //     ),
+                //   ),
+                // ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
-              "Harrisonjack 235",
+              splashController.userInfo.value!.userName ?? '',
               style: getsemiboldStyle(
                 color: ColorManager.kWhiteColor,
                 fontSize: 18,
@@ -61,64 +65,75 @@ class MyProfileScreen extends StatelessWidget {
               children: [
                 SizedBox(height: 15),
                 Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 21.0),
-                      child: Text("Personal Info",style: getmediumStyle(color: ColorManager.kWhiteColor,fontSize: 16),),
-                    )),
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 21.0),
+                    child: Text(
+                      "Personal Info",
+                      style: getmediumStyle(
+                        color: ColorManager.kWhiteColor,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
                 SizedBox(height: 10),
                 CustomeTextFormField(
-                  hintText: AppStrings.kEmailHintText,
+                  hintText: splashController.userInfo.value!.userEmail,
+                  hintStyle: TextStyle(color: Colors.white),
+                  onTap: () {},
                   readOnly: true,
                   prefixIcon: CustomPrefixIcon(
                     iconPath: ImageAssets.kEmailIcon,
                   ),
-                  controller: _emailController,
 
+                  //controller: _emailController,
                 ),
                 SizedBox(height: 25),
                 CustomeTextFormField(
-                  hintText: AppStrings.kPhoneNumber,
+                  hintText: splashController.userInfo.value!.userPhone,
                   keyboardType: TextInputType.phone,
+                  hintStyle: TextStyle(color: Colors.white),
                   readOnly: true,
-                  prefixIcon:  CustomPrefixIcon(
-                      iconPath: ImageAssets.kPhone
-                  ),
-                  controller: _phoneNumberController,
-
+                  prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPhone),
+                  // controller: _phoneNumberController,
+                  inputFormatters: [phoneMaskFormatter],
                 ),
                 SizedBox(height: 20),
                 Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 21.0),
-                      child: Text("Club Info",style: getmediumStyle(color: ColorManager.kWhiteColor,fontSize: 16),),
-                    )),
+                  alignment: Alignment.topLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 21.0),
+                    child: Text(
+                      "Club Info",
+                      style: getmediumStyle(
+                        color: ColorManager.kWhiteColor,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
                 SizedBox(height: 10),
                 CustomeTextFormField(
-                  hintText: AppStrings.kClubName,
+                  hintText: splashController.userInfo.value!.userName,
+                  hintStyle: TextStyle(color: Colors.white),
                   readOnly: true,
-                  prefixIcon: CustomPrefixIcon(
-                      iconPath: ImageAssets.kClub
-                  ),
-                  controller: _clubNameController,
+                  prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kClub),
+                  // controller: _clubNameController,
                 ),
                 SizedBox(height: 25),
-
                 CustomeTextFormField(
-                  hintText: AppStrings.kAddress,
+                  hintText: splashController.userInfo.value!.userAddress,
                   readOnly: true,
-                  prefixIcon: CustomPrefixIcon(
-                      iconPath: ImageAssets.kLocation
-                  ),
-                  controller: _addressController,
+                  hintStyle: TextStyle(color: Colors.white),
+                  prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kLocation),
                 ),
                 SizedBox(height: 25),
               ],
             ),
           ],
         ),
-      ) ,
+      ),
     );
   }
 }

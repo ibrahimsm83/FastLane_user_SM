@@ -370,7 +370,9 @@ class SignupScreen extends StatelessWidget {
                                           ],
                                         );
                                       } else {
-                                        return GestureDetector(
+                                        return
+
+                                          GestureDetector(
                                           onTap: () {
                                             Utils.showImageSourceSheet(
                                               context: context,

@@ -222,7 +222,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: <Widget>[
                     HomeScreen(imageBaseUrl: _appInfo?.appImageUrl??''),
                     TicketScreen(),
-                    MyProfileScreen(),// FavoritesScreen(),MyProfileScreen
+                    MyProfileScreen(appInfo: _appInfo??AppInfoModel.empty()),// FavoritesScreen(),MyProfileScreen
                     NotificationScreen(),
                   ],
                 ),
