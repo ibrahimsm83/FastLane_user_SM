@@ -129,17 +129,6 @@ class SignupController extends GetxController {
         ),
       );
     }
-    // user_name,user_phone,user_email,user_password,user_address,user_latitude,user_longitude,user_profile_type,user_device_token,user_device_type,user_image[],user_club_type[]
-    // print(userNameController.text.trim(),);
-    // print(emailController.text.trim(),);
-    // print(passwordController.text.trim(),);
-    // print(clubNameController.text.trim(),);
-    // print(phoneNumberController.text.trim(),);
-    // print(selectedAddress.trim(),);
-    // print(latitude.value);
-    // print(longitude.value);
-    // print(selectedOptions);
-    // print(multipartImages);
     // Create FormData
     final formData = dio.FormData.fromMap({
        'user_name': clubNameController.text.trim(),

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_places_autocomplete_text_field/google_places_autocomplete_text_field.dart';
 import '../../export_fastilne_user.dart';
 import 'edit_club_profile_controller.dart';
 
@@ -15,16 +16,17 @@ class EditClubProfileScreen extends StatefulWidget {
 class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
   final controller = Get.put(EditClubProfileController());
 
-  late TextEditingController _clubNameController;
-  late TextEditingController _phoneNumberController;
-  late TextEditingController _emailController;
-  late TextEditingController _addressController;
-
-  final splashController = Get.find<SplashController>();
-
-  FocusNode node0 = FocusNode();
-  FocusNode node1 = FocusNode();
-  FocusNode node2 = FocusNode();
+  // late TextEditingController _clubNameController;
+  // late TextEditingController _phoneNumberController;
+  // late TextEditingController _emailController;
+  // late TextEditingController _addressController;
+  //
+   final splashController = Get.find<SplashController>();
+  //
+  // FocusNode node0 = FocusNode();
+  // FocusNode node1 = FocusNode();
+  // FocusNode node2 = FocusNode();
+  // FocusNode node3 = FocusNode();
   final _formKey = GlobalKey<FormState>();
 
   // UserInfo? _userInfo;
@@ -32,23 +34,23 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
 
   @override
   void initState() {
-    _clubNameController = TextEditingController(
-      text: splashController.userInfo.value!.userName,
-    );
-    _phoneNumberController = TextEditingController(
-      text: splashController.userInfo.value!.userPhone,
-    );
-    _emailController = TextEditingController(
-      text: splashController.userInfo.value!.userEmail,
-    );
-    _addressController = TextEditingController(
-      text: splashController.userInfo.value!.userAddress,
-    );
-
-    ///Club type Setter
-    controller.setInitialClubTypes(
-      splashController.userInfo.value!.userClubType,
-    );
+    // _clubNameController = TextEditingController(
+    //   text: splashController.userInfo.value!.userName,
+    // );
+    // _phoneNumberController = TextEditingController(
+    //   text: splashController.userInfo.value!.userPhone,
+    // );
+    // _emailController = TextEditingController(
+    //   text: splashController.userInfo.value!.userEmail,
+    // );
+    // _addressController = TextEditingController(
+    //   text: splashController.userInfo.value!.userAddress,
+    // );
+    //
+    // ///Club type Setter
+    // controller.setInitialClubTypes(
+    //   splashController.userInfo.value!.userClubType,
+    // );
     // _loadUserInfo(); // Call
     super.initState();
   }
@@ -97,48 +99,95 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                     () => Stack(
                       alignment: Alignment.bottomRight,
                       children: [
-                        CircleAvatar(
-                          radius: 60,
-                          child: ClipOval(
-                            child: CachedNetworkImage(
-                              imageUrl:
-                                  splashController
-                                              .userInfo
-                                              .value
-                                              ?.userImages
-                                              ?.isNotEmpty ==
-                                          true
-                                      ? splashController.imageBaseUrl +
-                                          splashController
-                                              .userInfo
-                                              .value!
-                                              .userImages!
-                                              .first
-                                      : "https://i.pravatar.cc/150?img=2",
-                              fit: BoxFit.cover,
-                              width: 120,
-                              height: 120,
-                              placeholder:
-                                  (context, url) => const Center(
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  ),
-                              errorWidget:
-                                  (context, url, error) => const Icon(
-                                    Icons.error,
-                                    size: 40,
-                                    color: Colors.red,
-                                  ),
-                            ),
-                          ),
-                        ),
+              CircleAvatar(
+              radius: 60,
+              backgroundColor: Colors.black, // fallback bg color
+              child: ClipOval(
+                child: (splashController.userInfo.value?.userImages?.isNotEmpty ?? false)
+                    ? CachedNetworkImage(
+                  imageUrl: splashController.imageBaseUrl +
+                      splashController.userInfo.value!.userImages!.first,
+                  fit: BoxFit.cover,
+                  width: 120,
+                  height: 120,
+                  placeholder: (context, url) => const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    width: 120,
+                    height: 120,
+                    color: Colors.black,
+                    alignment: Alignment.center,
+                    child: const Text(
+                      "No Image",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                )
+                    : Container(
+                  width: 120,
+                  height: 120,
+                  color: Colors.black,
+                  alignment: Alignment.center,
+                  child: const Text(
+                    "No Image",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // CircleAvatar(
+
+                        //   radius: 60,
+                        //   child: ClipOval(
+                        //     child: CachedNetworkImage(
+                        //       imageUrl:
+                        //           splashController
+                        //                       .userInfo
+                        //                       .value
+                        //                       ?.userImages
+                        //                       ?.isNotEmpty ==
+                        //                   true
+                        //               ? splashController.imageBaseUrl +
+                        //                   splashController
+                        //                       .userInfo
+                        //                       .value!
+                        //                       .userImages!
+                        //                       .first
+                        //               : "https://i.pravatar.cc/150?img=2",
+                        //       fit: BoxFit.cover,
+                        //       width: 120,
+                        //       height: 120,
+                        //       placeholder:
+                        //           (context, url) => const Center(
+                        //             child: CircularProgressIndicator(
+                        //               strokeWidth: 2,
+                        //             ),
+                        //           ),
+                        //       errorWidget:
+                        //           (context, url, error) => const Icon(
+                        //             Icons.error,
+                        //             size: 40,
+                        //             color: Colors.red,
+                        //           ),
+                        //     ),
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    _clubNameController.text,
+                    controller.clubNameController.text,
                     style: getsemiboldStyle(
                       color: ColorManager.kWhiteColor,
                       fontSize: 18,
@@ -169,7 +218,8 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                         prefixIcon: CustomPrefixIcon(
                           iconPath: ImageAssets.kEmailIcon,
                         ),
-                        controller: _emailController,
+                        controller:   controller.emailController,
+                        readOnly: true,
                         validator: (String? val) {
                           if (val == null || val.isEmpty) {
                             return AppStrings.enterEmailAddress;
@@ -186,7 +236,8 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                         prefixIcon: CustomPrefixIcon(
                           iconPath: ImageAssets.kPhone,
                         ),
-                        controller: _phoneNumberController,
+                        focusNode: controller.node0,
+                        controller:   controller.phoneNumberController,
                         inputFormatters: [phoneMaskFormatter],
                         validator: (String? val) {
                           if (val == null || val.isEmpty) {
@@ -212,10 +263,11 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                       SizedBox(height: 10),
                       CustomeTextFormField(
                         hintText: AppStrings.kClubName,
+                        focusNode: controller.node1,
                         prefixIcon: CustomPrefixIcon(
                           iconPath: ImageAssets.kClub,
                         ),
-                        controller: _clubNameController,
+                        controller:   controller.clubNameController,
                         validator: (String? val) {
                           if (val == null || val.isEmpty) {
                             return AppStrings.enterFullName;
@@ -225,19 +277,103 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                       ),
                       SizedBox(height: 25),
 
-                      CustomeTextFormField(
-                        hintText: AppStrings.kAddress,
-                        prefixIcon: CustomPrefixIcon(
-                          iconPath: ImageAssets.kLocation,
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSize.sizeWidth(context) * 0.06,
                         ),
-                        controller: _addressController,
-                        validator: (String? val) {
-                          if (val == null || val.isEmpty) {
-                            return AppStrings.enterYourAddress;
-                          }
-                          return null;
-                        },
+                        child: GooglePlacesAutoCompleteTextFormField(
+                          style: TextStyle(color: Colors.white),
+                          predictionsStyle: const TextStyle(
+                            color: Colors.black,
+                          ),
+                          textEditingController:controller.addressController,
+                          // _addressController,
+                          googleAPIKey:
+                          "AIzaSyB8lNsYi8H2935_nJ4pH5P6j9jzfm-NfQ4",
+                          debounceTime: 400,
+                          //countries: ["pk"],
+                          // restrict to Pakistan
+                          fetchCoordinates: true,
+                          focusNode: controller.node2,
+                          validator:
+                              (val) =>
+                          val == null || val.isEmpty
+                              ? AppStrings.enterYourAddress
+                              : null,
+                          decoration: InputDecoration(
+                            labelText: AppStrings.kAddress,
+                            prefixIcon: CustomPrefixIcon(
+                              iconPath: ImageAssets.kLocation,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                              borderSide: BorderSide(
+                                color: ColorManager.kHintTextColor,
+                                width: 1.5,
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                              borderSide: BorderSide(
+                                color: ColorManager.kHintTextColor,
+                                width: 1.5,
+                              ),
+                            ),
+                            focusedErrorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                              borderSide: BorderSide(
+                                color: ColorManager.primary,
+                                width: 1.5,
+                              ),
+                            ),
+                            errorBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                              borderSide: BorderSide(
+                                color: ColorManager.kRedColor,
+                                width: 1.5,
+                              ),
+                            ),
+                          ),
+                          onPlaceDetailsWithCoordinatesReceived: (
+                              prediction,
+                              ) {
+                            final lat =
+                                double.tryParse(
+                                  prediction.lat ?? '0',
+                                ) ??
+                                    0.0;
+                            final lng =
+                                double.tryParse(
+                                  prediction.lng ?? '0',
+                                ) ??
+                                    0.0;
+                            controller.setAddress(
+                              prediction.description ?? '',
+                              lat: lat,
+                              lng: lng,
+                            );
+                          },
+                          onSuggestionClicked: (prediction) {
+                            controller.setAddress(
+                              prediction.description ?? '',
+                            );
+                            FocusScope.of(context).unfocus();
+                          },
+                        ),
                       ),
+                      // CustomeTextFormField(
+                      //   hintText: AppStrings.kAddress,
+                      //   prefixIcon: CustomPrefixIcon(
+                      //     iconPath: ImageAssets.kLocation,
+                      //   ),
+                      //   controller: _addressController,
+                      //   validator: (String? val) {
+                      //     if (val == null || val.isEmpty) {
+                      //       return AppStrings.enterYourAddress;
+                      //     }
+                      //     return null;
+                      //   },
+                      // ),
                       SizedBox(height: 25),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 21),
@@ -503,32 +639,8 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                       text: AppStrings.kUpdate,
                       onTap: () {
                         if (_formKey.currentState!.validate()) {
-                          print(_emailController.text.trim());
-                          print(_phoneNumberController.text.trim());
-                          print(_clubNameController.text.trim());
-                          print(controller.selectedOptions);
-                          print(controller.selectedImages);
-                          print(_addressController.text.trim());
-                          // updateUserInfoController.updateUserProfileInfo(
-                          //     _userNameController.text.trim(),
-                          //     _emailController.text.trim(),
-                          //     _phoneNumberController.text.trim(),
-                          //     context);
+                          controller.updateUserProfileInfo(context: context);
                         }
-                        // showDialog(
-                        //   context: context,
-                        //   builder:
-                        //       (_) => CustomConfirmationDialog(
-                        //     icon: ImageAssets.kCheckIcon,
-                        //     title: 'Profile Updated!',
-                        //     message: 'Profile Updated successfully.',
-                        //     primaryButtonText: 'Ok',
-                        //     onPrimaryPressed: () {
-                        //       Navigator.pop(context);
-                        //       Get.offAllNamed(AppRoutes.kDashboardScreen);
-                        //     },
-                        //   ),
-                        // );
                       },
                     ),
                   ),

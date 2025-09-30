@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -15,11 +16,10 @@ class MyProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profileImage =
-        (appInfo.appImageUrl != null &&
-                splashController.userInfo.value?.userImages?.isNotEmpty == true)
-            ? '${appInfo.appImageUrl!.trim().endsWith('/') ? appInfo.appImageUrl!.trim() : '${appInfo.appImageUrl!.trim()}/'}${splashController.userInfo.value?.userImages?.first}'
-            : 'https://via.placeholder.com/150';
+    final profileImage = (appInfo.appImageUrl != null &&
+        splashController.userInfo.value?.userImages?.isNotEmpty == true)
+        ? '${appInfo.appImageUrl!.trim().endsWith('/') ? appInfo.appImageUrl!.trim() : '${appInfo.appImageUrl!.trim()}/'}${splashController.userInfo.value?.userImages?.first}'
+        : null; // null if no image
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
@@ -28,26 +28,53 @@ class MyProfileScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             /// Profile Image with overlay
-            Stack(
-              alignment: Alignment.bottomRight,
-              children: [
-                CircleAvatar(
-                  radius: 60,
-                  backgroundImage: NetworkImage(profileImage),
+          Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            CircleAvatar(
+              radius: 60,
+              backgroundColor: Colors.black,
+              child: ClipOval(
+                child: (profileImage != null)
+                    ? CachedNetworkImage(
+                  imageUrl: profileImage,
+                  fit: BoxFit.cover,
+                  width: 120,
+                  height: 120,
+                  placeholder: (context, url) => const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    width: 120,
+                    height: 120,
+                    color: Colors.black,
+                    alignment: Alignment.center,
+                    child: const Text(
+                      "No Image",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                )
+                    : Container(
+                  width: 120,
+                  height: 120,
+                  color: Colors.black,
+                  alignment: Alignment.center,
+                  child: const Text(
+                    "No Image",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
-
-                // GestureDetector(
-                //   // onTap: _showImagePickerBottomSheet,
-                //   child: CircleAvatar(
-                //     radius: 16,
-                //     backgroundColor: ColorManager.primary,
-                //     child: const Icon(
-                //       Icons.camera_alt,
-                //       size: 16,
-                //       color: Colors.black,
-                //     ),
-                //   ),
-                // ),
+              ),
+            ),
               ],
             ),
             const SizedBox(height: 12),

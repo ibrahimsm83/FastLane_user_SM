@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -45,51 +46,141 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildClubBox() {
     return Container(
-      //ß width: 160,
       height: 200,
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        image: DecorationImage(
-          image: NetworkImage("${imageBaseUrl}/${splashController.userInfo.value?.userImages?.first}"),
-          //AssetImage(ImageAssets.kClub1),
-          fit: BoxFit.cover,
-        ),
       ),
-      child: Padding(
-        padding: EdgeInsets.only(left: 10.0, bottom: 10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.end,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Stack(
           children: [
-            Text(
-        splashController.userInfo.value?.userName??'',
-              // "Red Rocks Amphitheatre",
-
-              style: getboldStyle(
-                color: ColorManager.kWhiteColor,
-                fontSize: 14,
+            /// Check image available or not
+            (splashController.userInfo.value?.userImages?.isNotEmpty ?? false)
+                ? CachedNetworkImage(
+              imageUrl:
+              "$imageBaseUrl/${splashController.userInfo.value!.userImages!.first}",
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+              placeholder: (context, url) => const Center(
+                child: CircularProgressIndicator(),
               ),
-            ),
-            SizedBox(height: 4),
-            Row(
-              children: [
-                SvgPicture.asset(ImageAssets.kLocation),
-                SizedBox(width: 5.0),
-                Text(
-                  splashController.userInfo.value?.userAddress??'',
-                  //"18300 W Alameda Pkwy, Morrison",
-                  style: getmediumStyle(
-                    color: ColorManager.kWhiteColor,
-                    fontSize: 10,
+              errorWidget: (context, url, error) => Container(
+                color: Colors.black,
+                child: const Center(
+                  child: Text(
+                    "No Image",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ],
+              ),
+            )
+                : Container(
+              width: double.infinity,
+              height: double.infinity,
+              color: Colors.black,
+              child: const Center(
+                child: Text(
+                  "No Image",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            /// Overlay content (Name + Address)
+            Padding(
+              padding: const EdgeInsets.only(left: 10.0, bottom: 10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    splashController.userInfo.value?.userName ?? '',
+                    style: getboldStyle(
+                      color: ColorManager.kWhiteColor,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      SvgPicture.asset(ImageAssets.kLocation),
+                      const SizedBox(width: 5.0),
+                      Expanded(
+                        child: Text(
+                          splashController.userInfo.value?.userAddress ?? '',
+                          style: getmediumStyle(
+                            color: ColorManager.kWhiteColor,
+                            fontSize: 10,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
+
+    //   Container(
+    //   //ß width: 160,
+    //   height: 200,
+    //   margin: const EdgeInsets.symmetric(horizontal: 16.0),
+    //   decoration: BoxDecoration(
+    //     borderRadius: BorderRadius.circular(10),
+    //     image: DecorationImage(
+    //       image: NetworkImage("${imageBaseUrl}/${splashController.userInfo.value?.userImages?.first}"),
+    //       //AssetImage(ImageAssets.kClub1),
+    //       fit: BoxFit.cover,
+    //     ),
+    //   ),
+    //   child: Padding(
+    //     padding: EdgeInsets.only(left: 10.0, bottom: 10.0),
+    //     child: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.stretch,
+    //       mainAxisAlignment: MainAxisAlignment.end,
+    //       children: [
+    //         Text(
+    //     splashController.userInfo.value?.userName??'',
+    //           // "Red Rocks Amphitheatre",
+    //
+    //           style: getboldStyle(
+    //             color: ColorManager.kWhiteColor,
+    //             fontSize: 14,
+    //           ),
+    //         ),
+    //         SizedBox(height: 4),
+    //         Row(
+    //           children: [
+    //             SvgPicture.asset(ImageAssets.kLocation),
+    //             SizedBox(width: 5.0),
+    //             Text(
+    //               splashController.userInfo.value?.userAddress??'',
+    //               //"18300 W Alameda Pkwy, Morrison",
+    //               style: getmediumStyle(
+    //                 color: ColorManager.kWhiteColor,
+    //                 fontSize: 10,
+    //               ),
+    //             ),
+    //           ],
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
 
   Widget editRow(String title) {
