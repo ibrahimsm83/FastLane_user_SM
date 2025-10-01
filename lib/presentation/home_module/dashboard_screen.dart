@@ -18,11 +18,12 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   late PageController _pagecontroller;
   var _currentIndex = 0;
-  AppInfoModel? _appInfo;
+  late AppInfoModel _appInfo;
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final GlobalKey<AnimatedDrawerContainerState> _drawerKey;
   final HomeController homeController = Get.put(HomeController());
+  final splashController = Get.find<SplashController>();
 
   @override
   void initState() {
@@ -46,16 +47,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    final profileImage = (_appInfo.appImageUrl != null &&
+        splashController.userInfo.value?.userImages?.isNotEmpty == true)
+        ? '${_appInfo.appImageUrl!.trim().endsWith('/') ? _appInfo.appImageUrl!.trim() : '${_appInfo.appImageUrl!.trim()}/'}${splashController.userInfo.value?.userImages?.first}'
+        : null; // null if no image
     return AnimatedDrawerContainer(
       key: _drawerKey,
       drawerContent: CustomDrawer(
         onClose: () {
           _drawerKey.currentState?.closeDrawer();
         },
-        userName: "harrisonjack 235",
-        userEmail: "harrisonjack@email.com",
-        profileImageUrl:
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnVnTc-yabKHd9ZBsEXbqnumpa-FYUlS2RWLb2w9kocKd3LNb14pVr0UTs_XR3S0ENGiM&usqp=CAU",
+        userName: splashController.userInfo.value?.userName??'',
+        userEmail:splashController.userInfo.value?.userEmail??'',
+        profileImageUrl:profileImage??'',
         onMenuSelected: (menuKey) {
           _drawerKey.currentState?.closeDrawer(); // Close drawer first
 

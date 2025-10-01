@@ -16,42 +16,11 @@ class EditClubProfileScreen extends StatefulWidget {
 class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
   final controller = Get.put(EditClubProfileController());
 
-  // late TextEditingController _clubNameController;
-  // late TextEditingController _phoneNumberController;
-  // late TextEditingController _emailController;
-  // late TextEditingController _addressController;
-  //
    final splashController = Get.find<SplashController>();
-  //
-  // FocusNode node0 = FocusNode();
-  // FocusNode node1 = FocusNode();
-  // FocusNode node2 = FocusNode();
-  // FocusNode node3 = FocusNode();
   final _formKey = GlobalKey<FormState>();
-
-  // UserInfo? _userInfo;
-  // bool _isInitialized = false;
 
   @override
   void initState() {
-    // _clubNameController = TextEditingController(
-    //   text: splashController.userInfo.value!.userName,
-    // );
-    // _phoneNumberController = TextEditingController(
-    //   text: splashController.userInfo.value!.userPhone,
-    // );
-    // _emailController = TextEditingController(
-    //   text: splashController.userInfo.value!.userEmail,
-    // );
-    // _addressController = TextEditingController(
-    //   text: splashController.userInfo.value!.userAddress,
-    // );
-    //
-    // ///Club type Setter
-    // controller.setInitialClubTypes(
-    //   splashController.userInfo.value!.userClubType,
-    // );
-    // _loadUserInfo(); // Call
     super.initState();
   }
 
@@ -144,44 +113,6 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                 ),
               ),
             ),
-
-            // CircleAvatar(
-
-                        //   radius: 60,
-                        //   child: ClipOval(
-                        //     child: CachedNetworkImage(
-                        //       imageUrl:
-                        //           splashController
-                        //                       .userInfo
-                        //                       .value
-                        //                       ?.userImages
-                        //                       ?.isNotEmpty ==
-                        //                   true
-                        //               ? splashController.imageBaseUrl +
-                        //                   splashController
-                        //                       .userInfo
-                        //                       .value!
-                        //                       .userImages!
-                        //                       .first
-                        //               : "https://i.pravatar.cc/150?img=2",
-                        //       fit: BoxFit.cover,
-                        //       width: 120,
-                        //       height: 120,
-                        //       placeholder:
-                        //           (context, url) => const Center(
-                        //             child: CircularProgressIndicator(
-                        //               strokeWidth: 2,
-                        //             ),
-                        //           ),
-                        //       errorWidget:
-                        //           (context, url, error) => const Icon(
-                        //             Icons.error,
-                        //             size: 40,
-                        //             color: Colors.red,
-                        //           ),
-                        //     ),
-                        //   ),
-                        // ),
                       ],
                     ),
                   ),
@@ -289,6 +220,7 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                           textEditingController:controller.addressController,
                           // _addressController,
                           googleAPIKey:
+                          //AppStrings.kGoogleMapApiKey,
                           "AIzaSyB8lNsYi8H2935_nJ4pH5P6j9jzfm-NfQ4",
                           debounceTime: 400,
                           //countries: ["pk"],
@@ -669,22 +601,8 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                                 onSecondaryPressed:
                                     () => Navigator.pop(context),
                                 onPrimaryPressed: () {
-                                  Navigator.pop(context);
-                                  showDialog(
-                                    context: context,
-                                    builder:
-                                        (_) => CustomConfirmationDialog(
-                                          icon: ImageAssets.kDeleteIcon,
-                                          title: 'Account Deleted!',
-                                          message:
-                                              'Account deleted successfully.',
-                                          primaryButtonText: 'Ok',
-                                          onPrimaryPressed: () {
-                                            Navigator.pop(context);
-                                            Get.offAllNamed(AppRoutes.kLogin);
-                                          },
-                                        ),
-                                  );
+                                  Get.back();
+                                  controller.deleteAccount(context);
                                 },
                               ),
                         );

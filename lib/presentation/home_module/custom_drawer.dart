@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -22,8 +23,12 @@ class CustomDrawer extends StatelessWidget {
     required this.onMenuSelected,
   });
 
+  // final splashController = Get.find<SplashController>();
+
   @override
   Widget build(BuildContext context) {
+
+
     return Drawer(
       width: AppSize.sizeWidth(context),
       backgroundColor: Colors.black,
@@ -42,10 +47,56 @@ class CustomDrawer extends StatelessWidget {
               ),
 
               /// Profile
+
+              // CircleAvatar(
+              //   radius: 40,
+              //   backgroundImage: NetworkImage(profileImageUrl),
+              // ),
               CircleAvatar(
                 radius: 40,
-                backgroundImage: NetworkImage(profileImageUrl),
+                backgroundColor: Colors.black,
+                child: ClipOval(
+                  child: (profileImageUrl != null)
+                      ? CachedNetworkImage(
+                    imageUrl: profileImageUrl,
+                    fit: BoxFit.cover,
+                    width: 120,
+                    height: 120,
+                    placeholder: (context, url) => const Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    errorWidget: (context, url, error) => Container(
+                      width: 120,
+                      height: 120,
+                      color: Colors.black,
+                      alignment: Alignment.center,
+                      child: const Text(
+                        "No Image",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  )
+                      : Container(
+                    width: 120,
+                    height: 120,
+                    color: Colors.black,
+                    alignment: Alignment.center,
+                    child: const Text(
+                      "No Image",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
               ),
+
               const SizedBox(height: 12),
               Text(
                 userName,

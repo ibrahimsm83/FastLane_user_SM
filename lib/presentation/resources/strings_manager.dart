@@ -4,6 +4,10 @@ class AppStrings {
       "https://www.figma.com/design/r5By5EtxtOVM6GFNlDylxR/fastline?node-id=1-1162&t=ZPy6fUZRZF0Tb2mr-0";
 
 
+  static String kGoogleMapApiKey =
+  "AIzaSyCCrd6oR6711S7mXSQHjqBx6v4RRu58nS0";
+
+
   ///Get Started
   static const String kGetStarted = "Get started";
   static const String kWelcome = "Welcome";

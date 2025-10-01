@@ -342,4 +342,41 @@ class EditClubProfileController extends GetxController {
     }
   }
 
+  ///Delete Account
+  Future<void> deleteAccount(BuildContext context) async {
+    try {
+      // API call
+      final response = await networkManager.deleteRequest(
+        'user/delete_account', // <-- API endpoint
+        withAuth: true, // Auth required if token check hoti hai
+      );
+
+      if (response.data['status'] == 1) {
+        showDialog(
+          context: context,
+          builder:
+              (_) => CustomConfirmationDialog(
+            icon: ImageAssets.kDeleteIcon,
+            title: "Account Deleted!",
+            message: 'Account deleted successfully.',
+            primaryButtonText: 'Ok',
+            onPrimaryPressed: () async{
+              await SharedPreferencesHelper.clearAll();
+                    Get.back();
+              Future.delayed(Duration(milliseconds: 300), () {
+                Get.offAllNamed(AppRoutes.kLogin);// Then go back to previous screen
+              });
+            },
+          ),
+        );
+        // Success toast
+        //GetToast.show('Account deleted successfully');
+      } else {
+        GetToast.show("Error", responce: response);
+      }
+    } catch (e) {
+      GetToast.show("Error", e: e);
+    }
+  }
+
 }
