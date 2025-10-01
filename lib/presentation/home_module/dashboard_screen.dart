@@ -18,7 +18,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   late PageController _pagecontroller;
   var _currentIndex = 0;
-  late AppInfoModel _appInfo;
+  AppInfoModel? _appInfo;
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final GlobalKey<AnimatedDrawerContainerState> _drawerKey;
@@ -48,9 +48,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final profileImage = (_appInfo.appImageUrl != null &&
+    final profileImage = (_appInfo?.appImageUrl != null &&
         splashController.userInfo.value?.userImages?.isNotEmpty == true)
-        ? '${_appInfo.appImageUrl!.trim().endsWith('/') ? _appInfo.appImageUrl!.trim() : '${_appInfo.appImageUrl!.trim()}/'}${splashController.userInfo.value?.userImages?.first}'
+        ? '${_appInfo!.appImageUrl!.trim().endsWith('/') ? _appInfo?.appImageUrl!.trim() : '${_appInfo?.appImageUrl!.trim()}/'}${splashController.userInfo.value?.userImages?.first}'
         : null; // null if no image
     return AnimatedDrawerContainer(
       key: _drawerKey,
@@ -63,7 +63,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         profileImageUrl:profileImage??'',
         onMenuSelected: (menuKey) {
           _drawerKey.currentState?.closeDrawer(); // Close drawer first
-
           // Then navigate
           switch (menuKey) {
             case 'attendees':

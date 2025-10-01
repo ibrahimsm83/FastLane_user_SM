@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_places_autocomplete_text_field/google_places_autocomplete_text_field.dart';
 import '../../export_fastilne_user.dart';
-import 'edit_club_profile_controller.dart';
+import '../../controller/edit_club_profile_controller.dart';
 
 class EditClubProfileScreen extends StatefulWidget {
  const  EditClubProfileScreen({super.key});
@@ -600,9 +600,9 @@ class _EditClubProfileScreenState extends State<EditClubProfileScreen> {
                                 secondaryButtonText: 'No',
                                 onSecondaryPressed:
                                     () => Navigator.pop(context),
-                                onPrimaryPressed: () {
+                                onPrimaryPressed: () async {
                                   Get.back();
-                                  controller.deleteAccount(context);
+                                 await controller.deleteAccount(context);
                                 },
                               ),
                         );

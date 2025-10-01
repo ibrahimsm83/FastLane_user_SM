@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:dio/dio.dart' as dio;
-import '../../controller/splash_controller.dart';
-import '../../core/export_core.dart';
-import '../../export_fastilne_user.dart';
+import 'splash_controller.dart';
+import '../core/export_core.dart';
+import '../export_fastilne_user.dart';
 
 class EditClubProfileController extends GetxController {
   final NetworkManagers networkManager = Get.find();
@@ -350,7 +350,6 @@ class EditClubProfileController extends GetxController {
         'user/delete_account', // <-- API endpoint
         withAuth: true, // Auth required if token check hoti hai
       );
-
       if (response.data['status'] == 1) {
         showDialog(
           context: context,
@@ -358,7 +357,7 @@ class EditClubProfileController extends GetxController {
               (_) => CustomConfirmationDialog(
             icon: ImageAssets.kDeleteIcon,
             title: "Account Deleted!",
-            message: 'Account deleted successfully.',
+            message: response.data['message'],//'Account deleted successfully.',
             primaryButtonText: 'Ok',
             onPrimaryPressed: () async{
               await SharedPreferencesHelper.clearAll();

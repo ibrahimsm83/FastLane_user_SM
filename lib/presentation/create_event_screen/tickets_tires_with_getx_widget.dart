@@ -1,7 +1,7 @@
 import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'controller.dart';
+import '../../controller/create_event_controller.dart';
 
 class TicketTiersGetXWidget extends StatelessWidget {
   TicketTiersGetXWidget({Key? key}) : super(key: key);
