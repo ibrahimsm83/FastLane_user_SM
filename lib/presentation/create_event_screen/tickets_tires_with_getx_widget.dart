@@ -79,8 +79,9 @@ class TicketTiersGetXWidget extends StatelessWidget {
                   ),
                   SizedBox(height: 10.0),
                   CustomeTextFormField(
-                    hintText: "Perks",
+                    hintText: "Perks (comma separated)",
                     prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPerks),
+                    onChanged: (val) => controller.setPerks(title, val),
                     // controller: eventNameController,
                     //  validator: (String? val) {
                     //    if (val == null || val.isEmpty) {

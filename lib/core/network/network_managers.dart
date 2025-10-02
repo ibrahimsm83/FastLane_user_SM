@@ -53,10 +53,15 @@ class NetworkManagers extends GetxService {
     // Add interceptors
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
-        EasyLoading.show(status: 'Loading...');
+       // EasyLoading.show(status: 'Loading...');
 
         // Only add token if custom option is set
         final withAuth = options.extra['withAuth'] ?? true;
+        final withLoader = options.extra['withLoader'] ?? true; // 👈 new flag
+
+        if (withLoader) {
+          EasyLoading.show(status: 'Loading...');
+        }
 
         if (withAuth) {
           final token = await SharedPreferencesHelper.getAuthToken();
@@ -79,11 +84,19 @@ class NetworkManagers extends GetxService {
         return handler.next(options);
       },
       onResponse: (response, handler) {
-        EasyLoading.dismiss();
+        final withLoader = response.requestOptions.extra['withLoader'] ?? true;
+        if (withLoader) {
+          EasyLoading.dismiss();
+        }
+       // EasyLoading.dismiss();
         return handler.next(response);
       },
       onError: (DioException error, handler) {
-        EasyLoading.dismiss();
+        final withLoader = error.requestOptions.extra['withLoader'] ?? true;
+        if (withLoader) {
+          EasyLoading.dismiss();
+        }
+        // EasyLoading.dismiss();
         return handler.next(error);
       },
     ));
@@ -93,13 +106,16 @@ class NetworkManagers extends GetxService {
     String path, {
     Map<String, dynamic>? query,
     bool withAuth = true,
+        bool withLoader = true, // 👈 new flag
   }) async {
     try {
       return await _dio.get(
         path,
         queryParameters: query,
         options: Options(
-          extra: {'withAuth': withAuth},
+          extra: {'withAuth': withAuth,
+            'withLoader': withLoader,
+          },
         ),
       );
     } on DioException catch (e) {

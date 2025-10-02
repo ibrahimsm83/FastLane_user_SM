@@ -26,7 +26,9 @@ class SplashController extends GetxController {
   Future<void> fetchAppInfo(BuildContext context) async {
     try {
       final response = await _networkManager
-          .getRequest('user/project_env/Abcd@1234', withAuth: false);
+          .getRequest('user/project_env/Abcd@1234', withAuth: false,
+        withLoader: false,
+      );
       if (response.data['status'] == 1 && response.data['data'] != null) {
         final appInfo = AppInfoModel.fromJson(response.data['data']);
         imageBaseUrl.value = appInfo.appImageUrl ?? '';

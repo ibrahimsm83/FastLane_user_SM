@@ -21,6 +21,7 @@ class CustomeTextFormField extends StatefulWidget {
   Widget? prefixIcon;
   String? Function(String?)? validator;
   List<TextInputFormatter>? inputFormatters;
+  Function(String)? onChanged;
 
   CustomeTextFormField({
     Key? key,
@@ -41,6 +42,7 @@ class CustomeTextFormField extends StatefulWidget {
     this.controller,
     this.obscureText = false,
     this.inputFormatters,
+    this.onChanged,
 
   }) : super(key: key);
 
@@ -62,6 +64,7 @@ class _CustomeTextFormFieldState extends State<CustomeTextFormField> {
       margin: EdgeInsets.symmetric(
           horizontal: AppSize.sizeWidth(context) * widget.horizontalMergin),
       child: TextFormField(
+        onChanged:widget.onChanged ,
         inputFormatters:widget.inputFormatters,
         onTap: widget.onTap,
         readOnly: widget.readOnly,
