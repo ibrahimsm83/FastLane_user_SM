@@ -1,144 +1,201 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
-class TicketScreen extends StatefulWidget {
-  @override
-  State<TicketScreen> createState() => _TicketScreenState();
-}
+import '../../controller/my_events_controller.dart';
 
-class _TicketScreenState extends State<TicketScreen> {
-  bool isCurrentSelected = true;
+// class MyEventsScreen extends StatefulWidget {
+//   @override
+//   State<MyEventsScreen> createState() => _MyEventsScreenState();
+// }
+//
+// class _MyEventsScreenState extends State<MyEventsScreen> {
+//   bool isCurrentSelected = true;
+//
+//   final List<Map<String, dynamic>> myEventsList = [
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub4,
+//       'title': 'Oliver Tree Concert',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub1,
+//       //'https://your-image-url.com/image1.jpg',
+//       'title': 'Cocktail Night',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
+//       'title': 'International Band Music',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub3, //'https://your-image-url.com/image3.jpg',
+//       'title': 'Gala Night',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
+//       'title': 'International Band Music',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub4, //'https://your-image-url.com/image2.jpg',
+//       'title': 'International Band Music',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//   ];
+//
+//   final List<Map<String, dynamic>> pastTickets = [
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub4,
+//       'title': 'Past Event A',
+//       'date': '01 November, 2024',
+//       'time': '9:00 PM',
+//       'venue': 'Paris, France',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'title': 'Oliver Tree Concert',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub1,
+//       //'https://your-image-url.com/image1.jpg',
+//       'title': 'Cocktail Night',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//     {
+//       'isQR': false,
+//       'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
+//       'title': 'International Band Music',
+//       'date': '29 December, 2025',
+//       'time': '10:00 PM',
+//       'venue': 'Budapest, Hungary',
+//       'ticket': '01',
+//     },
+//   ];
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       children: [
+//         const SizedBox(height: 16),
+//         Expanded(
+//           child: ListView.separated(
+//             padding: const EdgeInsets.symmetric(horizontal: 16),
+//             itemCount: myEventsList.length,
+//             separatorBuilder: (_, __) => const SizedBox(height: 15),
+//             itemBuilder: (context, index) {
+//               return Padding(
+//                 padding: EdgeInsets.only(
+//                   top: index == 0 ? 20 : 0.0,
+//                   bottom: index == myEventsList.length - 1 ? 20 : 0.0,
+//                 ),
+//                 child: TicketCard(
+//                   ticket: myEventsList[index],
+//                   onTap: () {
+//                     // Navigate or show details
+//                      Get.toNamed(AppRoutes.kEventDetailScreen);
+//
+//                   },
+//                 ),
+//               );
+//             },
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }
+//
 
-  final List<Map<String, dynamic>> myEventsList = [
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub4,
-      'title': 'Oliver Tree Concert',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub1,
-      //'https://your-image-url.com/image1.jpg',
-      'title': 'Cocktail Night',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
-      'title': 'International Band Music',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub3, //'https://your-image-url.com/image3.jpg',
-      'title': 'Gala Night',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
-      'title': 'International Band Music',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub4, //'https://your-image-url.com/image2.jpg',
-      'title': 'International Band Music',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-  ];
 
-  final List<Map<String, dynamic>> pastTickets = [
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub4,
-      'title': 'Past Event A',
-      'date': '01 November, 2024',
-      'time': '9:00 PM',
-      'venue': 'Paris, France',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'title': 'Oliver Tree Concert',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub1,
-      //'https://your-image-url.com/image1.jpg',
-      'title': 'Cocktail Night',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-    {
-      'isQR': false,
-      'image': ImageAssets.kClub2, //'https://your-image-url.com/image2.jpg',
-      'title': 'International Band Music',
-      'date': '29 December, 2025',
-      'time': '10:00 PM',
-      'venue': 'Budapest, Hungary',
-      'ticket': '01',
-    },
-  ];
+class MyEventsScreen extends StatelessWidget {
+
+  String imageBaseUrl;
+
+  MyEventsScreen({super.key, required this.imageBaseUrl});
+  final MyEventsController controller = Get.find<MyEventsController>();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 16),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: myEventsList.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 15),
-            itemBuilder: (context, index) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  top: index == 0 ? 20 : 0.0,
-                  bottom: index == myEventsList.length - 1 ? 20 : 0.0,
-                ),
-                child: TicketCard(
-                  ticket: myEventsList[index],
-                  onTap: () {
-                    // Navigate or show details
-                     Get.toNamed(AppRoutes.kEventDetailScreen);
-
-                  },
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return Center(child: CircularProgressIndicator());
+      }
+      if (controller.myEventsList.isEmpty) {
+        return Center(child: Text("No Events Found"));
+      }
+      return ListView.separated(
+        separatorBuilder: (context,i)=>SizedBox(height: 15.0),
+        itemCount: controller.myEventsList.length,
+        itemBuilder: (context, index) {
+          final event = controller.myEventsList[index];
+          return
+            Padding(
+              padding: const EdgeInsets.
+                symmetric(horizontal: 16.0),
+              child: TicketCard(
+              ticket: {
+                'title': event.name ?? '',
+                'date':
+                (event.startDatetime != null && event.startDatetime!.isNotEmpty)
+                    ? DateFormat('dd MMM, yyyy').format(DateTime.parse(event.startDatetime!))
+                    : '',
+                'time':
+                (event.startDatetime != null && event.startDatetime!.isNotEmpty)
+                    ? DateFormat('hh:mm a').format(DateTime.parse(event.startDatetime!))
+                    : '',
+                'venue': event.userAddress ?? '',
+                'image': "$imageBaseUrl/${event.images}",
+                //event.images ?? '',
+                // 'ticket': event.?.length.toString() ?? '0',
+              },
+              onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen, arguments: event),
+                        ),
+            );
+        },
+      );
+    });
   }
 }
+
 
 class TicketCard extends StatelessWidget {
   final Map<String, dynamic> ticket;
@@ -151,7 +208,6 @@ class TicketCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-
         decoration: BoxDecoration(
           color: Colors.white,
         borderRadius: BorderRadius.circular(10),
@@ -164,9 +220,13 @@ class TicketCard extends StatelessWidget {
               padding: const EdgeInsets.all(6),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12), // <-- Set your desired radius here
-                child: Image.asset(
-                  ticket['image'],
+                child: CachedNetworkImage(
+                  imageUrl: ticket['image'] ?? '', // your image url here
                   fit: BoxFit.cover,
+                  placeholder: (context, url) => Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  errorWidget: (context, url, error) => Icon(Icons.broken_image, size: 40),
                 ),
               ),
             ),

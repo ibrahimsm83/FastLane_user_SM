@@ -191,11 +191,44 @@ class CreateEventController extends GetxController {
       dateController.text.trim(),
       endTimeController.text.trim(),
     );
+
+    // // ✅ Start < End validation
+    // if (endDateTime.isBefore(startDateTime)) {
+    //   Get.snackbar(
+    //     "Validation Error",
+    //     "End time must be after Start time.",
+    //     backgroundColor: Colors.red,
+    //     colorText: Colors.white,
+    //   );
+    //   return;
+    // }
+    // ✅ Null check
+    if (startDateTime == null || endDateTime == null) {
+      Get.snackbar(
+        "Validation Error",
+        "Invalid date or time format.",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
+// ✅ Validation check
+    if (endDateTime.isBefore(startDateTime)) {
+      Get.snackbar(
+        "Validation Error",
+        "End time must be after Start time.",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     // ✅ Fields
     final Map<String, dynamic> fields = {
       'name': eventNameController.text.trim(),
-      'start_datetime': startDateTime,
-      'end_datetime': endDateTime,
+      'start_datetime':DateFormat("yyyy-MM-dd HH:mm").format(startDateTime),
+      'end_datetime':DateFormat("yyyy-MM-dd HH:mm").format(endDateTime),
       'description': descriptionController.text.trim(),
       'ladies_free': ladiesFree.value ? "1" : "0",
       'student_friendly': studentFriendly.value ? "1" : "0",
@@ -255,22 +288,28 @@ class CreateEventController extends GetxController {
 
   }
 
-  String combineDateAndTime(String date, String time) {
+
+  // ✅ Combine Date + Time into DateTime
+  DateTime? combineDateAndTime(String date, String time) {
     try {
-      // Parse the time
+      // Date format from your dateController (assume yyyy-MM-dd)
+      final parsedDate = DateFormat("yyyy-MM-dd").parse(date);
+
+      // Parse time (e.g. "6:45 PM")
       final parsedTime = DateFormat("h:mm a").parse(time);
 
-      // Format back in 24-hour
-      final formattedTime = DateFormat("HH:mm").format(parsedTime);
-
-      // Combine with date
-      return "$date $formattedTime"; // e.g. 2025-10-10 18:45
+      return DateTime(
+        parsedDate.year,
+        parsedDate.month,
+        parsedDate.day,
+        parsedTime.hour,
+        parsedTime.minute,
+      );
     } catch (e) {
-      print("Error parsing time: $e");
-      return "$date $time";
+      print("Error parsing date/time: $e");
+      return null;
     }
   }
-
 
 
   void resetForm() {

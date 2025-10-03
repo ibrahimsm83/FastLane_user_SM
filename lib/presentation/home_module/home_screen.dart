@@ -18,7 +18,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(imageBaseUrl);
     final HomeController controller = Get.put(HomeController());
 
 
@@ -244,7 +243,8 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           TextButton(
-            onPressed: () => controller.viewAll(title),
+            onPressed:
+                () => controller.viewAll(),
             child: Text(
               "View all",
               style: TextStyle(
@@ -395,11 +395,13 @@ class HomeScreen extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  event[index].name ?? "",
-                                  style: getboldStyle(
-                                    color: ColorManager.kWhiteColor,
-                                    fontSize: 14,
+                                Flexible(
+                                  child: Text(
+                                    event[index].name ?? "",
+                                    style: getboldStyle(
+                                      color: ColorManager.kWhiteColor,
+                                      fontSize: 14,
+                                    ),
                                   ),
                                 ),
                                 Container(
