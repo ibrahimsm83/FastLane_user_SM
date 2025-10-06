@@ -37,7 +37,7 @@ class AppPages {
     //
     GetPage(
       name: AppRoutes.kEventDetailScreen,
-      page: () => EventDetailScreen(eventId: "1"),
+      page: () => EventDetailScreen(),
     ),
     GetPage(name: AppRoutes.kBuyTicketScreen, page: () => BuyTicketScreen()),
     GetPage(name: AppRoutes.kFilterScreen, page: () => FilterScreen()),

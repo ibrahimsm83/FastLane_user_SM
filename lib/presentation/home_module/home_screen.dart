@@ -142,53 +142,6 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
     );
-
-    //   Container(
-    //   //ß width: 160,
-    //   height: 200,
-    //   margin: const EdgeInsets.symmetric(horizontal: 16.0),
-    //   decoration: BoxDecoration(
-    //     borderRadius: BorderRadius.circular(10),
-    //     image: DecorationImage(
-    //       image: NetworkImage("${imageBaseUrl}/${splashController.userInfo.value?.userImages?.first}"),
-    //       //AssetImage(ImageAssets.kClub1),
-    //       fit: BoxFit.cover,
-    //     ),
-    //   ),
-    //   child: Padding(
-    //     padding: EdgeInsets.only(left: 10.0, bottom: 10.0),
-    //     child: Column(
-    //       crossAxisAlignment: CrossAxisAlignment.stretch,
-    //       mainAxisAlignment: MainAxisAlignment.end,
-    //       children: [
-    //         Text(
-    //     splashController.userInfo.value?.userName??'',
-    //           // "Red Rocks Amphitheatre",
-    //
-    //           style: getboldStyle(
-    //             color: ColorManager.kWhiteColor,
-    //             fontSize: 14,
-    //           ),
-    //         ),
-    //         SizedBox(height: 4),
-    //         Row(
-    //           children: [
-    //             SvgPicture.asset(ImageAssets.kLocation),
-    //             SizedBox(width: 5.0),
-    //             Text(
-    //               splashController.userInfo.value?.userAddress??'',
-    //               //"18300 W Alameda Pkwy, Morrison",
-    //               style: getmediumStyle(
-    //                 color: ColorManager.kWhiteColor,
-    //                 fontSize: 10,
-    //               ),
-    //             ),
-    //           ],
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
   }
 
   Widget editRow(String title) {
@@ -315,7 +268,9 @@ class HomeScreen extends StatelessWidget {
         itemCount: event.length,
         itemBuilder: (_, index) {
           return GestureDetector(
-            onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen),
+            onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen,
+              arguments: {'eventId': event[index].id},
+            ),
             child:Container(
             width: 160,
             margin: const EdgeInsets.only(right: 8),
@@ -448,126 +403,6 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          // Container(
-            //   width: 160,
-            //   margin: const EdgeInsets.only(right: 8),
-            //   decoration: BoxDecoration(
-            //     borderRadius: BorderRadius.circular(10),
-            //     image: DecorationImage(
-            //       image:NetworkImage("${imageBaseUrl}/${event[index].images ?? ''}"),
-            //       //AssetImage(event[index].imageUrl),
-            //       fit: BoxFit.cover,
-            //     ),
-            //   ),
-            //   child: Column(
-            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //     children: [
-            //       Align(
-            //         alignment: Alignment.topRight,
-            //         child: Padding(
-            //           padding: const EdgeInsets.all(10.0),
-            //           child: Container(
-            //             height: 30,
-            //             width: 30,
-            //             decoration: BoxDecoration(
-            //               color: Colors.white.withOpacity(0.6),
-            //               shape: BoxShape.circle,
-            //             ),
-            //             child: Center(
-            //               child: Column(
-            //                 mainAxisSize: MainAxisSize.min,
-            //                 children: [
-            //                   Text(
-            //                     event[index].startDatetime != null
-            //                         ? DateFormat('dd').format(DateTime.parse(event[index].startDatetime!))
-            //                         : '',
-            //                     style: getmediumStyle(
-            //                       color: ColorManager.kWhiteColor,
-            //                       fontSize: 8,
-            //                     ),
-            //                   ),
-            //                   Text(
-            //
-            //                     event[index].startDatetime != null
-            //                         ? DateFormat('MMM').format(DateTime.parse(event[index].startDatetime!))
-            //                         : '',
-            //                     // event[index].startDateTime.split(' ')[1],
-            //                     // 'Jan',
-            //                     style: getmediumStyle(
-            //                       color: ColorManager.kWhiteColor,
-            //                       fontSize: 8,
-            //                     ),
-            //                   ),
-            //                 ],
-            //               ),
-            //             ),
-            //           ),
-            //         ),
-            //       ),
-            //       Padding(
-            //         padding: EdgeInsets.symmetric(
-            //           horizontal: 5.0,
-            //           vertical: 8.0,
-            //         ),
-            //         child: Column(
-            //           crossAxisAlignment: CrossAxisAlignment.start,
-            //           children: [
-            //             Row(
-            //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //               children: [
-            //                 Text(
-            //                   event[index].name??"",
-            //                   style: getboldStyle(
-            //                     color: ColorManager.kWhiteColor,
-            //                     fontSize: 14,
-            //                   ),
-            //                 ),
-            //                 Container(
-            //                   decoration: BoxDecoration(
-            //                     color: ColorManager.primary,
-            //                     borderRadius: BorderRadius.circular(15),
-            //                   ),
-            //                   child: Padding(
-            //                     padding: const EdgeInsets.symmetric(
-            //                       horizontal: 8.0,
-            //                       vertical: 5.0,
-            //                     ),
-            //                     child: Text(
-            //                       event[index].entryType??'',
-            //                       style: getboldStyle(
-            //                         color: ColorManager.kWhiteColor,
-            //                         fontSize: 8,
-            //                       ),
-            //                     ),
-            //                   ),
-            //                 ),
-            //               ],
-            //             ),
-            //             SizedBox(height: 4),
-            //             Text(
-            //               event[index].userAddress??'',
-            //               style: getmediumStyle(
-            //                 color: ColorManager.kWhiteColor,
-            //                 fontSize: 10,
-            //               ),
-            //             ),
-            //
-            //             Text(
-            //               event[index].startDatetime != null
-            //                   ?DateFormat('hh:mm a').format(DateTime.parse(event[index].startDatetime!))
-            //                   : '',
-            //               style: getmediumStyle(
-            //                 color: ColorManager.kWhiteColor,
-            //                 fontSize: 8,
-            //               ),
-            //             ),
-            //           ],
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
           );
         },
       ),

@@ -1,373 +1,71 @@
+import '../../controller/event_details_controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fastline_user/export_fastilne_user.dart';
-import 'package:fastline_user/presentation/events_details_screen/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:intl/intl.dart';
 
 class EventDetailScreen extends StatelessWidget {
-  final String eventId;
-
-  EventDetailScreen({super.key, required this.eventId});
-
-  late GoogleMapController mapController;
-
-  final LatLng _initialPosition = LatLng(
-    37.7749,
-    -122.4194,
-  ); // Example: San Francisco
+  final int eventId;
+  EventDetailScreen({super.key}) : eventId = Get.arguments?['eventId'] ?? 0;
 
   @override
   Widget build(BuildContext context) {
-    final EventDetailsController controller = Get.put(EventDetailsController());
+    final controller = Get.put(EventDetailsController());
+    final splashController = Get.find<SplashController>();
 
-    // Fetch event when screen loads
-    controller.fetchEventById(eventId);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.fetchEventDetails(eventId);
+    });
 
     return Scaffold(
       backgroundColor: ColorManager.kAppBlackColor,
       body: Obx(() {
         if (controller.isLoading.value) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
-
-        final event = controller.event.value;
-        if (event == null) {
-          return Center(
-            child: Text(
-              'Event not found',
-              style: TextStyle(color: Colors.white),
-            ),
-          );
-        }
+         final event = controller.eventDetails.value;
+        // if (event == null) {
+        //   return const Center(
+        //     child: Text('Event not found', style: TextStyle(color: Colors.white)),
+        //   );
+        // }
 
         return Column(
           children: [
-            Stack(
-              children: [
-                SizedBox(
-                  height: 300,
-                  width: double.infinity,
-                  child: Image.asset(event.imageUrl, fit: BoxFit.cover),
-                ),
-                // Overlay gradient
-                Container(
-                  height: 300,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.black.withOpacity(0.7),
-                        Colors.transparent,
-                      ],
-                      begin: Alignment.bottomCenter,
-                      end: Alignment.topCenter,
-                    ),
-                  ),
-                ),
-                // Back button
-                Positioned(
-                  top: 50,
-                  left: 20,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: ColorManager.kWhiteColor.withOpacity(0.2),
-                        shape: BoxShape.circle,
-                      ),
-                      child: IconButton(
-                        onPressed: () => Get.back(),
-                        icon: Icon(
-                          Icons.arrow_back_ios_sharp,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // Favorite button
-                Positioned(
-                  top: 50,
-                  right: 20,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: ColorManager.kWhiteColor.withOpacity(0.2),
-                        shape: BoxShape.circle,
-                      ),
-                      child: IconButton(
-                        icon: Icon(color: Colors.white, Icons.delete),
-                        onPressed: () {
-                          showDialog(
-                            context: context,
-                            builder:
-                                (_) => CustomConfirmationDialog(
-                                  icon: ImageAssets.kDeleteIcon,
-                                  title: 'Delete Event!',
-                                  message:
-                                      'Are you sure you want to delete this event?.',
-                                  primaryButtonText: 'Yes',
-                                  secondaryButtonText: 'No',
-                                  onSecondaryPressed:
-                                      () => Navigator.pop(context),
-                                  onPrimaryPressed: () {
-                                    Navigator.pop(context);
-                                    showDialog(
-                                      context: context,
-                                      builder:
-                                          (_) => CustomConfirmationDialog(
-                                            icon: ImageAssets.kDeleteIcon,
-                                            title: 'Event Deleted!',
-                                            message:
-                                                'Event deleted successfully.',
-                                            primaryButtonText: 'Ok',
-                                            onPrimaryPressed: () {
-                                              Navigator.pop(context);
-                                              Get.back();
-                                            },
-                                          ),
-                                    );
-                                  },
-                                ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-                // Title & Price
-                Positioned(
-                  bottom: 20,
-                  left: 20,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        event.name,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        'Concert: ${event.location}',
-                        style: getmediumStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  bottom: 20,
-                  right: 20,
-                  child: GestureDetector(
-                    onTap: () => Get.toNamed(AppRoutes.kStatisticsScreen),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: ColorManager.primary,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(ImageAssets.kGraphIcon),
-                          SizedBox(width: 5.0),
-                          Text(
-                            'View Statistics',
-                            style: getboldStyle(color: Colors.black),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+            EventHeader(
+              event: event,
+              splashController: splashController,
             ),
-
-            // Rest of the body like date, time, description, etc.
-            // You can keep the same layout here
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Date and Time
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "29",
-                              style: getsemiboldStyle(
-                                color: ColorManager.kWhiteColor,
-                              ),
-                            ),
-                            Text(
-                              "December",
-                              style: getRegularStyle(color: Colors.grey),
-                            ),
-                          ],
-                        ),
-
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Tuesday",
-                              style: getsemiboldStyle(
-                                color: ColorManager.kWhiteColor,
-                              ),
-                            ),
-                            Text(
-                              "10:00 PM - End",
-                              style: getRegularStyle(color: Colors.grey),
-                            ),
-                          ],
-                        ),
-                        Container(
-                          decoration: BoxDecoration(
-                            color: ColorManager.kHintTextColor,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: SvgPicture.asset(ImageAssets.kCalendar),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 20),
-                    // Tickets Available
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Tickets Sold",
-                          style: getsemiboldStyle(
-                            color: ColorManager.kWhiteColor,
-                          ),
-                        ),
-                        Text(
-                          "100/125",
-                          style: getRegularStyle(color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 20),
-                    // About This Event
-                    Text(
-                      'About this event:',
-                      style: getmediumStyle(color: Colors.white, fontSize: 18),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-                      style: getRegularStyle(color: Colors.white70),
-                    ),
-                    SizedBox(height: 20),
-
-                    // Description
-                    Text(
-                      'Description',
-                      style: getboldStyle(color: Colors.white, fontSize: 18),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      '''Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                      ''',
-                      style: getRegularStyle(color: Colors.white70),
-                    ),
-                    SizedBox(height: 20),
-                    // Container(
-                    //   height: 200,
-                    //   decoration: BoxDecoration(
-                    //     borderRadius: BorderRadius.circular(20),
-                    //     color: Colors.grey[300],
-                    //   ),
-                    //   child: ClipRRect(
-                    //     borderRadius: BorderRadius.circular(12),
-                    //     child: GoogleMap(
-                    //       onMapCreated: (controller) {
-                    //         mapController = controller;
-                    //       },
-                    //       initialCameraPosition: CameraPosition(
-                    //         target: _initialPosition,
-                    //         zoom: 14.0,
-                    //       ),
-                    //       myLocationEnabled: true,
-                    //       myLocationButtonEnabled: true,
-                    //       markers: {
-                    //         Marker(
-                    //           markerId: MarkerId("initial"),
-                    //           position: _initialPosition,
-                    //           infoWindow: InfoWindow(title: "My Location"),
-                    //         ),
-                    //       },
-                    //     ),
-                    //   ),
-                    // ),
+                    EventDateTimeSection(event: event),
+                    const SizedBox(height: 20),
+                    EventDescriptionSection(event: event),
+                    const SizedBox(height: 30),
                   ],
                 ),
               ),
             ),
-
-            // Buy Tickets Button
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 21,
-                  vertical: 10.0,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 10.0),
                 child: CustomButton(
-                  text: 'Edit Events',
+                  text: 'Edit Event',
                   onTap: () {
                     Get.toNamed(
                       AppRoutes.kCreateEventScreen,
                       arguments: {'isEditEvent': true},
                     );
-                    // if (_formKey.currentState!.validate()) {
-                    //Get.toNamed(AppRoutes.kBuyTicketScreen);
-                    // }
                   },
                 ),
               ),
             ),
-            // SafeArea(
-            //   child: Padding(
-            //     padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            //     child: ElevatedButton(
-            //       style: ElevatedButton.styleFrom(
-            //         minimumSize: Size(double.infinity, 50),
-            //         // backgroundColor:  LinearGradient(
-            //         //   colors: [Color(0xFFFEC63D), Color(0xFFFEC63D)],
-            //         // ).createShader(Rect.fromLTWH(0, 0, 200, 70)),
-            //         shape: RoundedRectangleBorder(
-            //           borderRadius: BorderRadius.circular(30),
-            //         ),
-            //       ),
-            //       onPressed: () {
-            //         // Handle buy tickets action
-            //       },
-            //       child: Text(
-            //         'Buy Tickets',
-            //         style: TextStyle(
-            //           color: Colors.black,
-            //           fontWeight: FontWeight.bold,
-            //         ),
-            //       ),
-            //     ),
-            //   ),
-            // ),
           ],
         );
       }),
@@ -375,243 +73,598 @@ class EventDetailScreen extends StatelessWidget {
   }
 }
 
+
+// 🔹 HEADER WIDGET
+class EventHeader extends StatelessWidget {
+  final EventDetails event;
+  final SplashController splashController;
+
+  const EventHeader({
+    super.key,
+    required this.event,
+    required this.splashController,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        CachedNetworkImage(
+          height: 300,
+          width: double.infinity,
+          imageUrl: "${splashController.imageBaseUrl.value}${event.images?.isNotEmpty == true ? event.images![0] : ''}",
+          fit: BoxFit.cover,
+          placeholder: (_, __) => const Center(
+            child: CircularProgressIndicator(color: Colors.white),
+          ),
+          errorWidget: (_, __, ___) => Container(
+            height: 300,
+            color: Colors.grey.shade800,
+            child: const Center(child: Icon(Icons.error, color: Colors.red)),
+          ),
+        ),
+        Container(
+          height: 300,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Colors.black.withOpacity(0.7), Colors.transparent],
+              begin: Alignment.bottomCenter,
+              end: Alignment.topCenter,
+            ),
+          ),
+        ),
+        _buildHeaderButtons(context),
+        _buildEventInfo(context),
+      ],
+    );
+  }
+
+  Positioned _buildHeaderButtons(BuildContext context) {
+    return Positioned(
+      top: 50,
+      left: 20,
+      right: 20,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _circleButton(
+            icon: Icons.arrow_back_ios_sharp,
+            onTap: () => Get.back(),
+          ),
+          _circleButton(
+            icon: Icons.delete,
+            onTap: () => _confirmDelete(context),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _circleButton({required IconData icon, required VoidCallback onTap}) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.2),
+        shape: BoxShape.circle,
+      ),
+      child: IconButton(
+        icon: Icon(icon, color: Colors.white),
+        onPressed: onTap,
+      ),
+    );
+  }
+
+  void _confirmDelete(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => CustomConfirmationDialog(
+        icon: ImageAssets.kDeleteIcon,
+        title: 'Delete Event!',
+        message: 'Are you sure you want to delete this event?',
+        primaryButtonText: 'Yes',
+        secondaryButtonText: 'No',
+        onSecondaryPressed: () => Navigator.pop(context),
+        onPrimaryPressed: () {
+          Navigator.pop(context);
+          showDialog(
+            context: context,
+            builder: (_) => CustomConfirmationDialog(
+              icon: ImageAssets.kDeleteIcon,
+              title: 'Event Deleted!',
+              message: 'Event deleted successfully.',
+              primaryButtonText: 'Ok',
+              onPrimaryPressed: () {
+                Navigator.pop(context);
+                Get.back();
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Positioned _buildEventInfo(BuildContext context) {
+    return Positioned(
+      bottom: 20,
+      left: 20,
+      right: 20,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                event.name ?? '',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 26,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                event.userAddress ?? '',
+                style: getmediumStyle(color: Colors.white, fontSize: 12),
+              ),
+            ],
+          ),
+          GestureDetector(
+            onTap: () => Get.toNamed(AppRoutes.kStatisticsScreen,
+              arguments: {'eventId': event.id},
+            ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: ColorManager.primary,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                children: [
+                  SvgPicture.asset(ImageAssets.kGraphIcon),
+                  const SizedBox(width: 5.0),
+                  Text('View Stats', style: getboldStyle(color: Colors.black)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+//
+// 🔹 DATE + TIME WIDGET
+//
+class EventDateTimeSection extends StatelessWidget {
+  final EventDetails event;
+  const EventDateTimeSection({super.key, required this.event});
+
+  String _formatDate(String? date, String format) {
+    if (date == null || date.isEmpty) return '';
+    return DateFormat(format).format(DateTime.parse(date));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _dateColumn(),
+        _dayTimeColumn(),
+        Container(
+          decoration:  BoxDecoration(
+            color: ColorManager.kHintTextColor,
+            shape: BoxShape.circle,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: SvgPicture.asset(ImageAssets.kCalendar),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Column _dateColumn() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _formatDate(event.startDatetime, 'dd'),
+          style: getsemiboldStyle(color: ColorManager.kWhiteColor),
+        ),
+        Text(
+          _formatDate(event.startDatetime, 'MMMM'),
+          style: getRegularStyle(color: Colors.grey),
+        ),
+      ],
+    );
+  }
+
+  Column _dayTimeColumn() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _formatDate(event.startDatetime, 'EEEE'),
+          style: getsemiboldStyle(color: ColorManager.kWhiteColor),
+        ),
+        Text(
+          "${_formatDate(event.startDatetime, 'hh:mm a')} - ${_formatDate(event.endDatetime, 'hh:mm a')}",
+          style: getRegularStyle(color: Colors.grey),
+        ),
+      ],
+    );
+  }
+}
+
+//
+// 🔹 DESCRIPTION WIDGET
+//
+class EventDescriptionSection extends StatelessWidget {
+  final EventDetails event;
+  const EventDescriptionSection({super.key, required this.event});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Description', style: getboldStyle(color: Colors.white, fontSize: 18)),
+        const SizedBox(height: 8),
+        Text(
+          event.description ?? 'No description available.',
+          style: getRegularStyle(color: Colors.white70),
+        ),
+      ],
+    );
+  }
+}
+
 // class EventDetailScreen extends StatelessWidget {
-//   const EventDetailScreen({super.key});
+//   final int eventId;
+//
+//   EventDetailScreen({super.key}) : eventId = Get.arguments?['eventId'] ?? false;
 //
 //   @override
 //   Widget build(BuildContext context) {
+//     final EventDetailsController controller = Get.put(EventDetailsController());
+//     final SplashController splashController = Get.find();
+//
+//     // ✅ Fetch event when screen loads (only once)
+//     WidgetsBinding.instance.addPostFrameCallback((_) {
+//       controller.fetchEventDetails(eventId);
+//     });
+//
 //     return Scaffold(
-//       backgroundColor:ColorManager.kAppBlackColor,
-//       body: Column(
-//         children: [
-//           // Header with Image and overlay
-//           Stack(
-//             children: [
-//               SizedBox(
-//                 height: 300,
-//                 width: double.infinity,
-//                 child: Image.asset(
-//                 ImageAssets.kClub1,
-//                   fit: BoxFit.cover,
-//                 ),
-//               ),
-//               Container(
-//                 height: 300,
-//                 decoration: BoxDecoration(
-//                   gradient: LinearGradient(
-//                     colors: [
-//                       Colors.black.withOpacity(0.7),
-//                       Colors.transparent
-//                     ],
-//                     begin: Alignment.bottomCenter,
-//                     end: Alignment.topCenter,
-//                   ),
-//                 ),
-//               ),
-//               Positioned(
-//                 top: 50,
-//                 left: 20,
-//                 child:  Padding(
-//                   padding: const EdgeInsets.all(8.0),
-//                   child: Container(
-//                     decoration: BoxDecoration(
-//                       color: ColorManager.kWhiteColor.withOpacity(0.2),
-//                       shape: BoxShape.circle,
-//                     ),
-//                     child: IconButton(
-//                       onPressed: () => Get.back(),
-//                       icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//               Positioned(
-//                 top: 50,
-//                 right: 20,
-//                 child:   Obx(
-//                       () => IconButton(
-//                     icon: Icon(
-//                       event.isFavorite.value
-//                           ? Icons.favorite
-//                           : Icons.favorite_border,
-//                       color:
-//                       event.isFavorite.value
-//                           ? ColorManager.primaryDark
-//                           : ColorManager.primary,
-//                     ),
-//                     onPressed: () {
-//                       event.isFavorite
-//                           .toggle(); // ✅ This updates RxBool directly
-//                     },
+//       backgroundColor: ColorManager.kAppBlackColor,
+//       body: Obx(() {
+//         if (controller.isLoading.value) {
+//           return Center(child: CircularProgressIndicator());
+//         }
+//
+//         final event = controller.eventDetails.value;
+//         if (event == null) {
+//           return Center(
+//             child: Text(
+//               'Event not found',
+//               style: TextStyle(color: Colors.white),
+//             ),
+//           );
+//         }
+//         return Column(
+//           children: [
+//             Stack(
+//               children: [
+//                 SizedBox(
+//                   height: 300,
+//                   width: double.infinity,
+//                   child: CachedNetworkImage(
+//                     imageUrl:
+//                         "${splashController.imageBaseUrl.value}${event.images?.isNotEmpty == true ? event.images![0] : ''}",
+//                     fit: BoxFit.cover,
+//                     placeholder:
+//                         (context, url) => Center(
+//                           child: CircularProgressIndicator(color: Colors.white),
+//                         ),
+//                     errorWidget:
+//                         (context, url, error) => Container(
+//                           color: Colors.grey.shade400,
+//                           child: const Center(
+//                             child: Icon(Icons.error, color: Colors.red),
+//                           ),
+//                         ),
 //                   ),
 //                 ),
 //
-//                 // IconButton(
-//                 //   icon: Icon(Icons.favorite_border, color: Colors.white),
-//                 //   onPressed: () {},
-//                 // ),
-//               ),
-//               Positioned(
-//                 bottom: 20,
-//                 left: 20,
-//                 child: Column(
-//                   crossAxisAlignment: CrossAxisAlignment.start,
-//                   children: [
-//                     Text(
-//                       'Oliver Tree',
-//                       style: TextStyle(
-//                         color: Colors.white,
-//                         fontSize: 26,
-//                         fontWeight: FontWeight.bold,
-//                       ),
-//                     ),
-//                     Text(
-//                       'Concert: Budapest, Hungary',
-//                       style: TextStyle(
-//                         color: Colors.white70,
-//                         fontSize: 16,
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//               Positioned(
-//                 bottom: 20,
-//                 right: 20,
-//                 child: Container(
-//                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+//                 // Overlay gradient
+//                 Container(
+//                   height: 300,
 //                   decoration: BoxDecoration(
-//                     color: Colors.white,
-//                     borderRadius: BorderRadius.circular(20),
-//                   ),
-//                   child: Text(
-//                     '\$45.90',
-//                     style: TextStyle(
-//                       color: Colors.black,
-//                       fontWeight: FontWeight.bold,
+//                     gradient: LinearGradient(
+//                       colors: [
+//                         Colors.black.withOpacity(0.7),
+//                         Colors.transparent,
+//                       ],
+//                       begin: Alignment.bottomCenter,
+//                       end: Alignment.topCenter,
 //                     ),
 //                   ),
 //                 ),
-//               ),
-//             ],
-//           ),
-//
-//           // Event Details Section
-//           Expanded(
-//             child: SingleChildScrollView(
-//               padding: EdgeInsets.all(20),
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   // Date and Time
-//                   Row(
-//                     children: [
-//                       Icon(Icons.calendar_today, color: Colors.white70),
-//                       SizedBox(width: 10),
-//                       Column(
-//                         crossAxisAlignment: CrossAxisAlignment.start,
-//                         children: [
-//                           Text(
-//                             '29 December',
-//                             style: TextStyle(
-//                               color: Colors.white,
-//                               fontSize: 16,
-//                             ),
-//                           ),
-//                           Text(
-//                             'Tuesday 10:00 PM - End',
-//                             style: TextStyle(
-//                               color: Colors.white54,
-//                               fontSize: 14,
-//                             ),
-//                           ),
-//                         ],
+//                 // Back button
+//                 Positioned(
+//                   top: 50,
+//                   left: 20,
+//                   child: Padding(
+//                     padding: const EdgeInsets.all(8.0),
+//                     child: Container(
+//                       decoration: BoxDecoration(
+//                         color: ColorManager.kWhiteColor.withOpacity(0.2),
+//                         shape: BoxShape.circle,
 //                       ),
-//                     ],
+//                       child: IconButton(
+//                         onPressed: () => Get.back(),
+//                         icon: Icon(
+//                           Icons.arrow_back_ios_sharp,
+//                           color: Colors.white,
+//                         ),
+//                       ),
+//                     ),
 //                   ),
-//                   SizedBox(height: 20),
-//
-//                   // Tickets Available
-//                   Row(
+//                 ),
+//                 // Favorite button
+//                 Positioned(
+//                   top: 50,
+//                   right: 20,
+//                   child: Padding(
+//                     padding: const EdgeInsets.all(8.0),
+//                     child: Container(
+//                       decoration: BoxDecoration(
+//                         color: ColorManager.kWhiteColor.withOpacity(0.2),
+//                         shape: BoxShape.circle,
+//                       ),
+//                       child: IconButton(
+//                         icon: Icon(color: Colors.white, Icons.delete),
+//                         onPressed: () {
+//                           showDialog(
+//                             context: context,
+//                             builder:
+//                                 (_) => CustomConfirmationDialog(
+//                                   icon: ImageAssets.kDeleteIcon,
+//                                   title: 'Delete Event!',
+//                                   message:
+//                                       'Are you sure you want to delete this event?.',
+//                                   primaryButtonText: 'Yes',
+//                                   secondaryButtonText: 'No',
+//                                   onSecondaryPressed:
+//                                       () => Navigator.pop(context),
+//                                   onPrimaryPressed: () {
+//                                     Navigator.pop(context);
+//                                     showDialog(
+//                                       context: context,
+//                                       builder:
+//                                           (_) => CustomConfirmationDialog(
+//                                             icon: ImageAssets.kDeleteIcon,
+//                                             title: 'Event Deleted!',
+//                                             message:
+//                                                 'Event deleted successfully.',
+//                                             primaryButtonText: 'Ok',
+//                                             onPrimaryPressed: () {
+//                                               Navigator.pop(context);
+//                                               Get.back();
+//                                             },
+//                                           ),
+//                                     );
+//                                   },
+//                                 ),
+//                           );
+//                         },
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 // Title & Price
+//                 Positioned(
+//                   bottom: 20,
+//                   left: 20,
+//                   child: Column(
+//                     crossAxisAlignment: CrossAxisAlignment.start,
 //                     children: [
-//                       Icon(Icons.confirmation_number, color: Colors.white70),
-//                       SizedBox(width: 10),
 //                       Text(
-//                         'Tickets Available: 10',
+//                         controller.eventDetails.value.name ?? '',
 //                         style: TextStyle(
 //                           color: Colors.white,
-//                           fontSize: 16,
+//                           fontSize: 26,
+//                           fontWeight: FontWeight.bold,
+//                         ),
+//                       ),
+//                       Text(
+//                         'Concert: ${controller.eventDetails.value.userAddress ?? ''}',
+//                         style: getmediumStyle(
+//                           color: Colors.white,
+//                           fontSize: 12,
 //                         ),
 //                       ),
 //                     ],
 //                   ),
-//                   SizedBox(height: 20),
-//
-//                   // About This Event
-//                   Text(
-//                     'About this event:',
-//                     style: TextStyle(
-//                       color: Colors.white,
-//                       fontSize: 18,
-//                       fontWeight: FontWeight.bold,
+//                 ),
+//                 Positioned(
+//                   bottom: 20,
+//                   right: 20,
+//                   child: GestureDetector(
+//                     onTap: () => Get.toNamed(AppRoutes.kStatisticsScreen),
+//                     child: Container(
+//                       padding: EdgeInsets.symmetric(
+//                         horizontal: 12,
+//                         vertical: 8,
+//                       ),
+//                       decoration: BoxDecoration(
+//                         color: ColorManager.primary,
+//                         borderRadius: BorderRadius.circular(20),
+//                       ),
+//                       child: Row(
+//                         children: [
+//                           SvgPicture.asset(ImageAssets.kGraphIcon),
+//                           SizedBox(width: 5.0),
+//                           Text(
+//                             'View Statistics',
+//                             style: getboldStyle(color: Colors.black),
+//                           ),
+//                         ],
+//                       ),
 //                     ),
 //                   ),
-//                   SizedBox(height: 8),
-//                   Text(
-//                     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-//                     style: TextStyle(color: Colors.white70),
-//                   ),
-//                   SizedBox(height: 20),
+//                 ),
+//               ],
+//             ),
 //
-//                   // Description
-//                   Text(
-//                     'Description',
-//                     style: TextStyle(
-//                       color: Colors.white,
-//                       fontSize: 18,
-//                       fontWeight: FontWeight.bold,
+//             // Rest of the body like date, time, description, etc.
+//             // You can keep the same layout here
+//             Expanded(
+//               child: SingleChildScrollView(
+//                 padding: EdgeInsets.all(20),
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     // Date and Time
+//                     Row(
+//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                       children: [
+//                         Column(
+//                           crossAxisAlignment: CrossAxisAlignment.start,
+//                           children: [
+//                             Text(
+//                               controller.eventDetails.value.startDatetime !=
+//                                       null
+//                                   ? DateFormat('dd').format(
+//                                     DateTime.parse(
+//                                       controller
+//                                           .eventDetails
+//                                           .value
+//                                           .startDatetime!,
+//                                     ),
+//                                   )
+//                                   : '',
+//                               // "29",
+//                               style: getsemiboldStyle(
+//                                 color: ColorManager.kWhiteColor,
+//                               ),
+//                             ),
+//                             Text(
+//                               controller.eventDetails.value.startDatetime !=
+//                                       null
+//                                   ? DateFormat('MMMM').format(
+//                                     DateTime.parse(
+//                                       controller
+//                                           .eventDetails
+//                                           .value
+//                                           .startDatetime!,
+//                                     ),
+//                                   )
+//                                   : '',
+//                               style: getRegularStyle(color: Colors.grey),
+//                             ),
+//                           ],
+//                         ),
+//
+//                         Column(
+//                           crossAxisAlignment: CrossAxisAlignment.start,
+//                           children: [
+//                             Text(
+//                               controller.eventDetails.value.startDatetime !=
+//                                       null
+//                                   ? DateFormat('EEEE').format(
+//                                     DateTime.parse(
+//                                       controller
+//                                           .eventDetails
+//                                           .value
+//                                           .startDatetime!,
+//                                     ),
+//                                   )
+//                                   : '',
+//                               style: getsemiboldStyle(
+//                                 color: ColorManager.kWhiteColor,
+//                               ),
+//                             ),
+//                             Text(
+//                               "${(controller.eventDetails.value.startDatetime != null && controller.eventDetails.value.startDatetime!.isNotEmpty) ? DateFormat('hh:mm a').format(DateTime.parse(controller.eventDetails.value.startDatetime!)) : ''} -  ${(controller.eventDetails.value.endDatetime != null && controller.eventDetails.value.endDatetime!.isNotEmpty) ? DateFormat('hh:mm a').format(DateTime.parse(controller.eventDetails.value.endDatetime!)) : ''}",
+//
+//                               // "10:00 PM - End",
+//                               style: getRegularStyle(color: Colors.grey),
+//                             ),
+//                           ],
+//                         ),
+//                         Container(
+//                           decoration: BoxDecoration(
+//                             color: ColorManager.kHintTextColor,
+//                             shape: BoxShape.circle,
+//                           ),
+//                           child: Padding(
+//                             padding: const EdgeInsets.all(16.0),
+//                             child: SvgPicture.asset(ImageAssets.kCalendar),
+//                           ),
+//                         ),
+//                       ],
 //                     ),
-//                   ),
-//                   SizedBox(height: 8),
-//                   Text(
-//                     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-//                     style: TextStyle(color: Colors.white70),
-//                   ),
-//                   SizedBox(height: 80),
-//                 ],
-//               ),
-//             ),
-//           ),
+//                     SizedBox(height: 20),
+//                     // Tickets Available
+//                     // Column(
+//                     //   crossAxisAlignment: CrossAxisAlignment.start,
+//                     //   children: [
+//                     //     Text(
+//                     //       "Tickets Sold",
+//                     //       style: getsemiboldStyle(
+//                     //         color: ColorManager.kWhiteColor,
+//                     //       ),
+//                     //     ),
+//                     //     Text(
+//                     //       "100/125",
+//                     //       style: getRegularStyle(color: Colors.grey),
+//                     //     ),
+//                     //   ],
+//                     // ),
+//                     SizedBox(height: 20),
 //
-//           // Buy Tickets Button
-//           SafeArea(
-//             child: Padding(
-//               padding:  EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-//               child: ElevatedButton(
-//                 style: ElevatedButton.styleFrom(
-//                   minimumSize: Size(double.infinity, 50),
-//                   // backgroundColor:  LinearGradient(
-//                   //   colors: [Color(0xFFFEC63D), Color(0xFFFEC63D)],
-//                   // ).createShader(Rect.fromLTWH(0, 0, 200, 70)),
-//                   shape: RoundedRectangleBorder(
-//                     borderRadius: BorderRadius.circular(30),
-//                   ),
-//                 ),
-//                 onPressed: () {
-//                   // Handle buy tickets action
-//                 },
-//                 child: Text(
-//                   'Buy Tickets',
-//                   style: TextStyle(
-//                     color: Colors.black,
-//                     fontWeight: FontWeight.bold,
-//                   ),
+//                     // Description
+//                     Text(
+//                       'Description',
+//                       style: getboldStyle(color: Colors.white, fontSize: 18),
+//                     ),
+//                     SizedBox(height: 8),
+//                     Text(
+//                       controller.eventDetails.value.description??'',
+//                       style: getRegularStyle(color: Colors.white70),
+//                     ),
+//                     SizedBox(height: 20),
+//
+//                   ],
 //                 ),
 //               ),
 //             ),
-//           ),
-//         ],
-//       ),
+//
+//             // Buy Tickets Button
+//             SafeArea(
+//               child: Padding(
+//                 padding: const EdgeInsets.symmetric(
+//                   horizontal: 21,
+//                   vertical: 10.0,
+//                 ),
+//                 child: CustomButton(
+//                   text: 'Edit Events',
+//                   onTap: () {
+//                     Get.toNamed(
+//                       AppRoutes.kCreateEventScreen,
+//                       arguments: {'isEditEvent': true},
+//                     );
+//                   },
+//                 ),
+//               ),
+//             ),
+//           ],
+//         );
+//       }),
 //     );
 //   }
 // }
+//

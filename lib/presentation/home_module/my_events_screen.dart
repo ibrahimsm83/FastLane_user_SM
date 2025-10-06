@@ -187,7 +187,11 @@ class MyEventsScreen extends StatelessWidget {
                 //event.images ?? '',
                 // 'ticket': event.?.length.toString() ?? '0',
               },
-              onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen, arguments: event),
+              onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen,
+
+              arguments: {'eventId': event.id},
+
+              ),
                         ),
             );
         },
