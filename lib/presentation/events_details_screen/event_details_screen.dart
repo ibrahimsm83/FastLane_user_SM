@@ -59,8 +59,7 @@ class EventDetailScreen extends StatelessWidget {
                   text: 'Edit Event',
                   onTap: () {
                     Get.toNamed(
-                      AppRoutes.kCreateEventScreen,
-                      arguments: {'isEditEvent': true},
+                      AppRoutes.kEditEventScreen,
                     );
                   },
                 ),

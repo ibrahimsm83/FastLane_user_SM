@@ -23,8 +23,8 @@ class AppRoutes {
   static const String kCreateEventScreen= '/CreateEventScreen';
   static const String kSubscriptionPlanScreen= '/SubscriptionPlanScreen';
   static const String kAllAttendeesScreen= '/AllAttendeesScreen';
+  static const String kEditEventScreen= '/EditEventScreen';
 
-  // static const String kSubscriptionSettingScreen = '/SubscriptionSettingScreen';
   // static const String kSubscriptionLogScreen = '/SubscriptionLogScreen';
   // static const String kIncognitoModeScreen = '/IncognitoModeScreen';
 

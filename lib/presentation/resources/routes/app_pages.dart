@@ -60,5 +60,9 @@ class AppPages {
       name: AppRoutes.kAllAttendeesScreen,
       page: () => AllAttendeesScreen(),
     ),
+    GetPage(
+      name: AppRoutes.kEditEventScreen,
+      page: () => EditEventScreen(),
+    ),
   ];
 }
