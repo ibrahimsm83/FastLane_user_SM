@@ -84,11 +84,13 @@ class EditEventController extends GetxController {
   }
 
   Future<void> _loadInitialImages() async {
+    networkImageUrls.clear();
     final splash = Get.find<SplashController>();
     final baseUrl = splash.imageBaseUrl.value;
 
     // final imageUrls = profile?.media ?? [];
-    final imageUrls = splashController.userInfo.value?.userImages ?? [];
+    final imageUrls = eventDetailsController.eventDetails.value.images??[];
+
 
     if (imageUrls.isEmpty) return;
 
@@ -144,9 +146,6 @@ class EditEventController extends GetxController {
 
       if (response.data['status'] == 1 && response.data['data'] != null) {
         print("Image removed successfully: $imageUrl");
-        // await fetchProfileDetails(
-        //   Get.find<SplashController>().userInfo.value!.id,
-        // );
       } else {
         GetToast.show("Error", responce: response.data['message']);
         if (onFailure != null) onFailure();

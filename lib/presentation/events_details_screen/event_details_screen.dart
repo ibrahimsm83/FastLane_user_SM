@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 class EventDetailScreen extends StatelessWidget {
   final int eventId;
+
   EventDetailScreen({super.key}) : eventId = Get.arguments?['eventId'] ?? 0;
 
   @override
@@ -25,7 +26,7 @@ class EventDetailScreen extends StatelessWidget {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
-         final event = controller.eventDetails.value;
+        final event = controller.eventDetails.value;
         // if (event == null) {
         //   return const Center(
         //     child: Text('Event not found', style: TextStyle(color: Colors.white)),
@@ -34,10 +35,7 @@ class EventDetailScreen extends StatelessWidget {
 
         return Column(
           children: [
-            EventHeader(
-              event: event,
-              splashController: splashController,
-            ),
+            EventHeader(event: event, splashController: splashController),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
@@ -54,13 +52,14 @@ class EventDetailScreen extends StatelessWidget {
             ),
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 10.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 21,
+                  vertical: 10.0,
+                ),
                 child: CustomButton(
                   text: 'Edit Event',
                   onTap: () {
-                    Get.toNamed(
-                      AppRoutes.kEditEventScreen,
-                    );
+                    Get.toNamed(AppRoutes.kEditEventScreen);
                   },
                 ),
               ),
@@ -71,7 +70,6 @@ class EventDetailScreen extends StatelessWidget {
     );
   }
 }
-
 
 // 🔹 HEADER WIDGET
 class EventHeader extends StatelessWidget {
@@ -91,16 +89,21 @@ class EventHeader extends StatelessWidget {
         CachedNetworkImage(
           height: 300,
           width: double.infinity,
-          imageUrl: "${splashController.imageBaseUrl.value}${event.images?.isNotEmpty == true ? event.images![0] : ''}",
+          imageUrl:
+              "${splashController.imageBaseUrl.value}${event.images?.isNotEmpty == true ? event.images![0] : ''}",
           fit: BoxFit.cover,
-          placeholder: (_, __) => const Center(
-            child: CircularProgressIndicator(color: Colors.white),
-          ),
-          errorWidget: (_, __, ___) => Container(
-            height: 300,
-            color: Colors.grey.shade800,
-            child: const Center(child: Icon(Icons.error, color: Colors.red)),
-          ),
+          placeholder:
+              (_, __) => const Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              ),
+          errorWidget:
+              (_, __, ___) => Container(
+                height: 300,
+                color: Colors.grey.shade800,
+                child: const Center(
+                  child: Icon(Icons.error, color: Colors.red),
+                ),
+              ),
         ),
         Container(
           height: 300,
@@ -112,13 +115,13 @@ class EventHeader extends StatelessWidget {
             ),
           ),
         ),
-        _buildHeaderButtons(context),
+        _buildHeaderButtons(context,event.id!),
         _buildEventInfo(context),
       ],
     );
   }
 
-  Positioned _buildHeaderButtons(BuildContext context) {
+  Positioned _buildHeaderButtons(BuildContext context,int eventId) {
     return Positioned(
       top: 50,
       left: 20,
@@ -132,7 +135,24 @@ class EventHeader extends StatelessWidget {
           ),
           _circleButton(
             icon: Icons.delete,
-            onTap: () => _confirmDelete(context),
+            onTap: () {
+              showDialog(
+                context: context,
+                builder:
+                    (_) => CustomConfirmationDialog(
+                  icon: ImageAssets.kDeleteIcon,
+                  title: 'Delete Event!',
+                  message: 'Are you sure you want to delete this event?',
+                  primaryButtonText: 'Yes',
+                  secondaryButtonText: 'No',
+                  onSecondaryPressed: () => Get.back(),
+                  onPrimaryPressed: () {
+                    Get.back();
+                    Get.find<EventDetailsController>().deleteAccount(context, eventId);
+                  },
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -152,35 +172,9 @@ class EventHeader extends StatelessWidget {
     );
   }
 
-  void _confirmDelete(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (_) => CustomConfirmationDialog(
-        icon: ImageAssets.kDeleteIcon,
-        title: 'Delete Event!',
-        message: 'Are you sure you want to delete this event?',
-        primaryButtonText: 'Yes',
-        secondaryButtonText: 'No',
-        onSecondaryPressed: () => Navigator.pop(context),
-        onPrimaryPressed: () {
-          Navigator.pop(context);
-          showDialog(
-            context: context,
-            builder: (_) => CustomConfirmationDialog(
-              icon: ImageAssets.kDeleteIcon,
-              title: 'Event Deleted!',
-              message: 'Event deleted successfully.',
-              primaryButtonText: 'Ok',
-              onPrimaryPressed: () {
-                Navigator.pop(context);
-                Get.back();
-              },
-            ),
-          );
-        },
-      ),
-    );
-  }
+  // void _confirmDelete(BuildContext context) {
+  //
+  // }
 
   Positioned _buildEventInfo(BuildContext context) {
     return Positioned(
@@ -208,9 +202,11 @@ class EventHeader extends StatelessWidget {
             ],
           ),
           GestureDetector(
-            onTap: () => Get.toNamed(AppRoutes.kStatisticsScreen,
-              arguments: {'eventId': event.id},
-            ),
+            onTap:
+                () => Get.toNamed(
+                  AppRoutes.kStatisticsScreen,
+                  arguments: {'eventId': event.id},
+                ),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
@@ -237,6 +233,7 @@ class EventHeader extends StatelessWidget {
 //
 class EventDateTimeSection extends StatelessWidget {
   final EventDetails event;
+
   const EventDateTimeSection({super.key, required this.event});
 
   String _formatDate(String? date, String format) {
@@ -252,7 +249,7 @@ class EventDateTimeSection extends StatelessWidget {
         _dateColumn(),
         _dayTimeColumn(),
         Container(
-          decoration:  BoxDecoration(
+          decoration: BoxDecoration(
             color: ColorManager.kHintTextColor,
             shape: BoxShape.circle,
           ),
@@ -303,6 +300,7 @@ class EventDateTimeSection extends StatelessWidget {
 //
 class EventDescriptionSection extends StatelessWidget {
   final EventDetails event;
+
   const EventDescriptionSection({super.key, required this.event});
 
   @override
@@ -310,7 +308,10 @@ class EventDescriptionSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Description', style: getboldStyle(color: Colors.white, fontSize: 18)),
+        Text(
+          'Description',
+          style: getboldStyle(color: Colors.white, fontSize: 18),
+        ),
         const SizedBox(height: 8),
         Text(
           event.description ?? 'No description available.',

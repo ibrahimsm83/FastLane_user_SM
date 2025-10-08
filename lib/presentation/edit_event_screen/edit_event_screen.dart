@@ -180,7 +180,6 @@ class EditEventScreen extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final totalNetwork =
                           controller.networkImageUrls.length;
-
                       if (index < totalNetwork) {
                         return Obx(
                               () => Stack(

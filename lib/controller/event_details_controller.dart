@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../export_fastilne_user.dart';
 
@@ -34,4 +35,39 @@ class EventDetailsController extends GetxController {
       isLoading.value = false;
     }
   }
+
+  Future<void> deleteAccount(BuildContext context,int eventId) async {
+    try {
+      // API call
+      final response = await networkManager.deleteRequest(
+        'event/event_delete/${eventId}', // <-- API endpoint
+        withAuth: true, // Auth required if token check hoti hai
+      );
+
+      if (response.data['status'] == 1) {
+        // SharedPreferences clear
+
+        showDialog(
+          context: context,
+          builder: (_) => CustomConfirmationDialog(
+            icon: ImageAssets.kDeleteIcon,
+            title: 'Event Deleted!',
+            message: 'Event deleted successfully.',
+            primaryButtonText: 'Ok',
+            onPrimaryPressed: ()async  {
+              Get.back();
+              // Optionally log out the user or redirect to login screen
+              Get.offAllNamed(AppRoutes.kDashboardScreen);
+            },
+          ),
+        );
+
+      } else {
+        GetToast.show("Error", responce: response);
+      }
+    } catch (e) {
+      GetToast.show("Error", e: e);
+    }
+  }
+
 }
