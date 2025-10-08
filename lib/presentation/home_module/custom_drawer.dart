@@ -133,11 +133,11 @@ class CustomDrawer extends StatelessWidget {
                       label: AppStrings.kAboutUs,
                       onTap: () => onMenuSelected("about"),
                     ),
-                    _buildMenuItem(
-                      icon: ImageAssets.kContactUs,
-                      label:AppStrings.kContactUs,
-                      onTap: () => onMenuSelected("contact"),
-                    ),
+                    // _buildMenuItem(
+                    //   icon: ImageAssets.kContactUs,
+                    //   label:AppStrings.kContactUs,
+                    //   onTap: () => onMenuSelected("contact"),
+                    // ),
                     _buildMenuItem(
                       icon: ImageAssets.kPrivacyPolicy,
                       label:AppStrings.kPrivacyPolicy,

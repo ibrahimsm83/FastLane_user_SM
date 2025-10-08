@@ -1,24 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../controller/StaticContentController.dart';
 import '../../export_fastilne_user.dart';
 
 class AboutUsScreen extends StatelessWidget {
-  // final String appBarTitle;
-  // final String heading;
-  // final String description;
+  AboutUsScreen({super.key});
 
-  const AboutUsScreen({super.key,
-    // required this.appBarTitle,
-    // required this.heading,
-    // required this.description,
-  });
+  final controller = Get.put(StaticContentController());
 
   @override
   Widget build(BuildContext context) {
-    // Read arguments from GetX
+    final StaticContentType type = Get.arguments['type'];
     final String appBarTitle = Get.arguments['appBarTitle'] ?? '';
-    final String heading = Get.arguments['heading'] ?? '';
-    final String description = Get.arguments['description'] ?? '';
+
+    // ✅ Fetch API data when screen loads
+    controller.fetchStaticContent(type);
 
     return Scaffold(
       backgroundColor: ColorManager.kAppBlackColor,
@@ -33,63 +29,66 @@ class AboutUsScreen extends StatelessWidget {
             ),
             child: IconButton(
               onPressed: () => Get.back(),
-              icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
+              icon: const Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
             ),
           ),
         ),
-        title:  Text(
-            appBarTitle,// AppStrings.kAboutUs,
-          style:getboldStyle(color: ColorManager.kWhiteColor,fontSize: 18),
+        title: Text(
+          appBarTitle,
+          style: getboldStyle(color: ColorManager.kWhiteColor, fontSize: 18),
         ),
         centerTitle: true,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children:  [
-              SizedBox(height: 16),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(
+            child: SizedBox()
+          );
+        }
 
-              // Heading
-              Text(
-                  heading,//'Lorem Ipsum',
-                style:getboldStyle(color: ColorManager.kWhiteColor,fontSize: 20),
-              ),
+        if (controller.content.value == null) {
+          return const Center(
+            child: Text(
+              "No content available",
+              style: TextStyle(color: Colors.white54),
+            ),
+          );
+        }
 
-              SizedBox(height: 12),
+        final content = controller.content.value!;
 
-              // Paragraph 1
-              Text(
-                  description,
-                style: getRegularStyle(color: Colors.white54,fontSize: 14),
-              ),
+        return Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 16),
 
-             // SizedBox(height: 16),
+                // ✅ Heading
+                Text(
+                  appBarTitle,
+                  style: getboldStyle(
+                    color: ColorManager.kWhiteColor,
+                    fontSize: 20,
+                  ),
+                ),
 
-              // Paragraph 2
-              // Text(
-              //   "It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, "
-              //   "and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-              //   style:getRegularStyle(color: Colors.white54,fontSize: 14),
-              // ),
+                const SizedBox(height: 12),
 
-             // SizedBox(height: 16),
-
-              // // Paragraph 3
-              // Text(
-              //   "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, "
-              //   "making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the "
-              //   "more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, "
-              //   "discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of 'de Finibus Bonorum et Malorum' "
-              //   "(The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during "
-              //   "the Renaissance.",
-              //   style: getRegularStyle(color: Colors.white54,fontSize: 14),
-              // ),
-            ],
+                // ✅ Description from API
+                Text(
+                  content.content,
+                  style: getRegularStyle(
+                    color: Colors.white54,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

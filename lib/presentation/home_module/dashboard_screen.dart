@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import '../../controller/StaticContentController.dart';
 import '../../export_fastilne_user.dart';
 import 'my_profile_screen.dart';
 
@@ -94,22 +95,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Get.toNamed(
                 AppRoutes.kAboutUsScreen,
                 arguments: {
+                  'type': StaticContentType.about,
                   'appBarTitle': AppStrings.kAboutUs,
-                  'heading': 'Lorem Ipsum',
-                  'description': AppStrings.kLoremIpsumDummyText,
                 },
               );
               break;
-            case 'contact':
-              Get.toNamed(AppRoutes.kContactUsScreen);
-              break;
+            // case 'contact':
+            //   Get.toNamed(AppRoutes.kContactUsScreen);
+            //   break;
             case 'privacy':
               Get.toNamed(
                 AppRoutes.kAboutUsScreen,
                 arguments: {
+                  'type': StaticContentType.privacy,
                   'appBarTitle': AppStrings.kPrivacyPolicy,
-                  'heading': 'Lorem Ipsum',
-                  'description': AppStrings.kLoremIpsumDummyText,
                 },
               );
               break;
@@ -117,9 +116,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Get.toNamed(
                 AppRoutes.kAboutUsScreen,
                 arguments: {
+                  'type': StaticContentType.terms,
                   'appBarTitle': AppStrings.kTermsAndConditions,
-                  'heading': 'Lorem Ipsum',
-                  'description': AppStrings.kLoremIpsumDummyText,
                 },
               );
               break;
