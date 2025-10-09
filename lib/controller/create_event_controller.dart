@@ -239,9 +239,25 @@ class CreateEventController extends GetxController {
     // ✅ Tickets
     int ticketIndex = 0;
     for (String tier in selectedTiers) {
+      final price = double.tryParse(pricingMap[tier]?.toString() ?? '0') ?? 0;
+      final limit = int.tryParse(limitMap[tier]?.toString() ?? '0') ?? 0;
+
+      // 🔍 Validation: for Paid Entry, both price and limit must be > 0
+      if (isFreeEntry.isFalse) {
+        if (price <= 0 || limit <= 0) {
+          Get.snackbar(
+            "Validation Error",
+            "For Paid Entry, each ticket must have a price and limit greater than 0.",
+            backgroundColor: Colors.red,
+            colorText: Colors.white,
+          );
+          return; // ⛔ stop validation process
+        }
+      }
+
       fields["tickets[$ticketIndex][tier]"] = tier.toLowerCase();
-      fields["tickets[$ticketIndex][price]"] = pricingMap[tier] ?? "0";
-      fields["tickets[$ticketIndex][limit]"] = limitMap[tier] ?? "0";
+      fields["tickets[$ticketIndex][price]"] = price.toString();
+      fields["tickets[$ticketIndex][limit]"] = limit.toString();
       // ✅ Multiple perks for this tier
       if (perksMap.containsKey(tier)) {
         for (var perk in perksMap[tier]!) {

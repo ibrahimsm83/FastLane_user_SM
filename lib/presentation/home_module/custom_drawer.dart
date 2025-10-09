@@ -45,9 +45,7 @@ class CustomDrawer extends StatelessWidget {
                   onPressed: onClose,
                 ),
               ),
-
               /// Profile
-
               // CircleAvatar(
               //   radius: 40,
               //   backgroundImage: NetworkImage(profileImageUrl),
@@ -123,11 +121,11 @@ class CustomDrawer extends StatelessWidget {
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   children: [
-                    _buildMenuItem(
-                      icon: ImageAssets.kProfileSettings,
-                      label: "All Attendees",
-                      onTap: () => onMenuSelected("attendees"),
-                    ),
+                    // _buildMenuItem(
+                    //   icon: ImageAssets.kProfileSettings,
+                    //   label: "All Attendees",
+                    //   onTap: () => onMenuSelected("attendees"),
+                    // ),
                     _buildMenuItem(
                       icon: ImageAssets.kAboutUs,
                       label: AppStrings.kAboutUs,

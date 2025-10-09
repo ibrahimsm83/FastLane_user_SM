@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../export_fastilne_user.dart';
+import '../model/attendence_model.dart';
 
 class EventDetailsController extends GetxController {
   final NetworkManagers networkManager = Get.find();
   final Rx<EventDetails> eventDetails = EventDetails.empty().obs;
   // final RxString imageBaseUrl = ''.obs;
   final RxBool isLoading = true.obs;
+
 
   @override
   void onInit() {
@@ -69,5 +71,8 @@ class EventDetailsController extends GetxController {
       GetToast.show("Error", e: e);
     }
   }
+
+
+
 
 }

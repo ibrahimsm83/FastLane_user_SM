@@ -49,18 +49,55 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>   Scaffold(
-            backgroundColor: ColorManager.kAppBlackColor,
-            body: SafeArea(
-              child: Center(
-                child: Padding(
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: ColorManager.kAppBlackColor,
+      body: SafeArea(
+        child: Center(
+          child: Obx(() {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // 🔹 App Splash Icon
+                Padding(
                   padding: EdgeInsets.symmetric(
-                      horizontal: AppSize.sizeWidth(context) * 0.2),
+                    horizontal: AppSize.sizeWidth(context) * 0.2,
+                  ),
                   child: SvgPicture.asset(
                     ImageAssets.kAppSplashIcon,
                   ),
                 ),
-              ),
-            ),
-      );
+
+                const SizedBox(height: 40), // space between icon & loader
+
+                // 🔹 Loader only visible when fetching
+                if (splashController.isLoading.value)
+                  const CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2.5,
+                  ),
+              ],
+            );
+          }),
+        ),
+      ),
+    );
+  }
 }
+
+  //   @override
+//   Widget build(BuildContext context) =>   Scaffold(
+//             backgroundColor: ColorManager.kAppBlackColor,
+//             body: SafeArea(
+//               child: Center(
+//                 child: Padding(
+//                   padding: EdgeInsets.symmetric(
+//                       horizontal: AppSize.sizeWidth(context) * 0.2),
+//                   child: SvgPicture.asset(
+//                     ImageAssets.kAppSplashIcon,
+//                   ),
+//                 ),
+//               ),
+//             ),
+//       );
+// }

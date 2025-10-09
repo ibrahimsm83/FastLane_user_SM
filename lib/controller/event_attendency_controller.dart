@@ -12,18 +12,18 @@ class EventAttendencyController extends GetxController {
   final RxList<Attendee> attendeesList = <Attendee>[].obs;
   final RxString searchQuery = ''.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchAttendees();
-  }
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  //   fetchAttendees();
+  // }
 
   /// 🧭 Fetch Attendees API
-  Future<void> fetchAttendees() async {
+  Future<void> fetchAttendees(int eventId) async {
     isLoading.value = true;
     try {
       final response =
-      await networkManager.getRequest('event/event_attendes_list/7');
+      await networkManager.getRequest('event/event_attendes_list/${eventId}');
 
       if (response.data['status'] == 1 && response.data['data'] != null) {
         final List data = response.data['data'];

@@ -9,6 +9,7 @@ import '../export_fastilne_user.dart';
 class SplashController extends GetxController {
   final NetworkManagers _networkManager = Get.find();
   final RxString imageBaseUrl = ''.obs;
+  final RxBool isLoading = false.obs; // ✅ Add this
 
   Rxn<UserData> userInfo = Rxn<UserData>();
 
@@ -25,6 +26,7 @@ class SplashController extends GetxController {
 
   Future<void> fetchAppInfo(BuildContext context) async {
     try {
+      isLoading.value = true;
       final response = await _networkManager
           .getRequest('user/project_env/Abcd@1234', withAuth: false,
         withLoader: false,
@@ -38,6 +40,9 @@ class SplashController extends GetxController {
       // You can optionally cache it here using SharedPreferences
     } catch (e) {
       debugPrint("App Info Load Error: $e");
+    }
+    finally {
+      isLoading.value = false; // ✅ stop loader
     }
   }
 

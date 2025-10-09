@@ -13,10 +13,23 @@ import 'package:get/get.dart';
 import '../../controller/event_attendency_controller.dart';
 import '../../model/attendence_model.dart';
 
-class AllAttendeesScreen extends StatelessWidget {
-  final EventAttendencyController controller = Get.put(EventAttendencyController());
+class AllAttendeesScreen extends StatefulWidget {
+  int eventId;
 
-  AllAttendeesScreen({super.key});
+  AllAttendeesScreen({super.key})  : eventId = Get.arguments?['eventID'] ?? 0;
+
+  @override
+  State<AllAttendeesScreen> createState() => _AllAttendeesScreenState();
+}
+
+class _AllAttendeesScreenState extends State<AllAttendeesScreen> {
+   final EventAttendencyController controller = Get.put(EventAttendencyController());
+
+   @override
+  void initState() {
+  controller.fetchAttendees(widget.eventId);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +94,7 @@ class AllAttendeesScreen extends StatelessWidget {
             child: Obx(() {
               if (controller.isLoading.value) {
                 return const Center(
-                  child: CircularProgressIndicator(color: Colors.white),
+                  child: SizedBox(),
                 );
               }
 

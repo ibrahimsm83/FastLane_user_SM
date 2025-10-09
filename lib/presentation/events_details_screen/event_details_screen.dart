@@ -42,9 +42,18 @@ class EventDetailScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     EventDateTimeSection(event: event),
                     const SizedBox(height: 20),
                     EventDescriptionSection(event: event),
+                    const SizedBox(height: 30),
+                    GestureDetector(
+                        onTap: (){
+                          Get.toNamed(AppRoutes.kAllAttendeesScreen,
+                            arguments: {'eventID': event.id},
+                          );
+                        },
+                        child: allAttendancy()),
                     const SizedBox(height: 30),
                   ],
                 ),
@@ -69,6 +78,37 @@ class EventDetailScreen extends StatelessWidget {
       }),
     );
   }
+}
+
+Widget allAttendancy(){
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 21.0),
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(color: ColorManager.primaryDark, width: 1),
+        color: Colors.transparent,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(ImageAssets.kProfileSettings,height: 14,width: 14,),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+              child: Text(
+                  "All Attendees",
+                  textAlign: TextAlign.center,
+                  style: getsemiboldStyle(color: ColorManager.kWhiteColor,fontSize: 14)
+              ),
+            )
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 // 🔹 HEADER WIDGET
