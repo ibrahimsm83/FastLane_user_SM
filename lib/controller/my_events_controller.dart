@@ -16,7 +16,7 @@ class MyEventsController extends GetxController {
     fetchMyEventsList(); // Fetch data when controller is initialized
   }
 
-  void fetchMyEventsList() async {
+  Future<void> fetchMyEventsList() async {
     isLoading.value = true;
     try {
       final response = await networkManager.getRequest('event/my_events',

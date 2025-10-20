@@ -253,8 +253,13 @@ class CreateEventController extends GetxController {
           return; // ⛔ stop validation process
         }
       }
+      String formattedTier = tier.toLowerCase();
 
-      fields["tickets[$ticketIndex][tier]"] = tier.toLowerCase();
+      if (tier.toLowerCase().contains(' ')) {
+        formattedTier = formattedTier.replaceAll(' ', '_');
+      }
+
+      fields["tickets[$ticketIndex][tier]"] = formattedTier;
       fields["tickets[$ticketIndex][price]"] = price.toString();
       fields["tickets[$ticketIndex][limit]"] = limit.toString();
       // ✅ Multiple perks for this tier
