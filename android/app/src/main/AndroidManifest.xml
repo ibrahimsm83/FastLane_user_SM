@@ -50,7 +50,8 @@
             android:name="flutterEmbedding"
             android:value="2" />
         <meta-data android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyBZ__aYmZxnIQdm1GZALUgTxWK4s1LpHCk"/>
+            android:value="AIzaSyCCrd6oR6711S7mXSQHjqBx6v4RRu58nS0"/>
+<!--            android:value="AIzaSyBZ__aYmZxnIQdm1GZALUgTxWK4s1LpHCk"/>-->
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

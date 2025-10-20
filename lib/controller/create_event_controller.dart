@@ -212,7 +212,6 @@ class CreateEventController extends GetxController {
       );
       return;
     }
-
 // ✅ Validation check
     if (endDateTime.isBefore(startDateTime)) {
       Get.snackbar(
@@ -280,6 +279,7 @@ class CreateEventController extends GetxController {
       final eventResponse = EventResponse.fromJson(response.data['data']);
       // Reset form after success
       resetForm();
+      Get.offAllNamed(AppRoutes.kDashboardScreen);
       print(eventResponse);
       myEventsController.fetchMyEventsList();
       showDialog(

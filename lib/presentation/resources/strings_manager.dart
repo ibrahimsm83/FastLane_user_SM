@@ -6,6 +6,7 @@ class AppStrings {
 
   static String kGoogleMapApiKey =
   "AIzaSyCCrd6oR6711S7mXSQHjqBx6v4RRu58nS0";
+  // "AIzaSyCCrd6oR6711S7mXSQHjqBx6v4RRu58nS0";
 
 
   ///Get Started

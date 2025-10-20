@@ -142,8 +142,8 @@ class SignupScreen extends StatelessWidget {
                                   ),
                                   textEditingController:
                                       controller.addressController,
-                                  googleAPIKey:
-                                      "AIzaSyB8lNsYi8H2935_nJ4pH5P6j9jzfm-NfQ4",
+                                  googleAPIKey:AppStrings.kGoogleMapApiKey,
+                                     // "AIzaSyB8lNsYi8H2935_nJ4pH5P6j9jzfm-NfQ4",
                                   debounceTime: 400,
                                   //countries: ["pk"],
                                   // restrict to Pakistan
