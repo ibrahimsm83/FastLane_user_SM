@@ -8,16 +8,24 @@ import '../../controller/create_event_controller.dart';
 import '../../export_fastilne_user.dart';
 
 class CreateEventScreen extends StatelessWidget {
-  bool isEditEvent;
+  // bool isEditEvent;
+  //
+  // CreateEventScreen({super.key})
+  //   : isEditEvent = Get.arguments?['isEditEvent'] ?? false;
+  String? isStripeAccountIdIsNull;
 
   CreateEventScreen({super.key})
-    : isEditEvent = Get.arguments?['isEditEvent'] ?? false;
+      : isStripeAccountIdIsNull = Get.arguments?['isStripeAccountIdIsNull'];
+
 
   final controller = Get.put(CreateEventController());
 
   // Tags
   @override
   Widget build(BuildContext context) {
+    final isStripeAccountMissing =
+        isStripeAccountIdIsNull == null ||
+            isStripeAccountIdIsNull == 'null';
     return GestureDetector(
       onTap: (){
         FocusScope.of(context).unfocus(); // hide keyboard
@@ -41,7 +49,7 @@ class CreateEventScreen extends StatelessWidget {
             ),
           ),
           title: Text(
-            isEditEvent ? 'Edit Event' : 'Create Event',
+          'Create Event',
             style: getboldStyle(color: ColorManager.kWhiteColor, fontSize: 18),
           ),
           centerTitle: true,
@@ -313,47 +321,29 @@ class CreateEventScreen extends StatelessWidget {
                           : TicketTiersGetXWidget(),
                 ),
                 const SizedBox(height: 24),
+
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 21),
                   child: CustomButton(
-                    text: isEditEvent ? 'Update' : "Save & Publish",
-                    onTap:
-                        () =>
-                            controller.validateAndSaveEvent(isEditEvent: isEditEvent,context: context),
-                    // onTap: () {
-                    // if(widget.isEditEvent){
-                    //   showDialog(
-                    //     context: context,
-                    //     builder: (_) => CustomConfirmationDialog(
-                    //       icon: ImageAssets.kCheckIcon,
-                    //       title: 'Successfully!',
-                    //       message: 'Event has been updated successfully.',
-                    //       primaryButtonText: 'Ok',
-                    //       onPrimaryPressed: () {
-                    //         Navigator.pop(context);
-                    //         Get.back();
-                    //       },
-                    //     ),
-                    //   );
-                    // }else{
-                    //   showDialog(
-                    //     context: context,
-                    //     builder: (_) => CustomConfirmationDialog(
-                    //       icon: ImageAssets.kCheckIcon,
-                    //       title: 'Successfully!',
-                    //       message: 'Event has been created successfully.',
-                    //       primaryButtonText: 'Ok',
-                    //       onPrimaryPressed: () {
-                    //         Navigator.pop(context);
-                    //         Get.back();
-                    //       },
-                    //     ),
-                    //   );
-                    // }
-
-                    // },
+                    text: isStripeAccountMissing ? 'Add Stripe Account' : "Save & Publish",
+                    onTap: () {
+                      if (isStripeAccountMissing) {
+                        controller.fetchStripeSetupUrl();
+                      } else {
+                        controller.validateAndSaveEvent(context: context);
+                      }
+                    },
                   ),
                 ),
+                // Padding(
+                //   padding: const EdgeInsets.symmetric(horizontal: 21),
+                //   child: CustomButton(
+                //     text: isEditEvent ? 'Update' : "Save & Publish",
+                //     onTap:
+                //         () =>
+                //             controller.validateAndSaveEvent(isEditEvent: isEditEvent,context: context),
+                //   ),
+                // ),
                 const SizedBox(height: 50),
               ],
             ),

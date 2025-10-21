@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
             onTap: () {
               Get.toNamed(
                 AppRoutes.kCreateEventScreen,
-                arguments: {'isEditEvent': false},
+                arguments: {'isStripeAccountIdIsNull': splashController.userInfo.value?.stripeAccountId},
               );
             },
           ),

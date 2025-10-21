@@ -25,14 +25,14 @@ class ProfileDetailsController extends GetxController {
     // viewProfile();
   }
 
-  Future<void> profileDetails() async {
+  Future<void> profileDetails({int? userID}) async {
     isLoading.value = true;
     try {
       final response = await _networkManager.getRequest(
         'user/profile_detail',
         withAuth: true,
         query: {
-          'user_id': userId,
+          'user_id': userID??userId,
         },
       );
       if (response.data['status'] == 1 && response.data['data'] != null) {

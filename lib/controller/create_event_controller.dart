@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../core/network/network_managers.dart';
 import '../export_fastilne_user.dart';
+import '../presentation/stripe_setup_screen/stripe_setup_screen.dart';
 import 'my_events_controller.dart';
 
 class CreateEventController extends GetxController {
@@ -16,6 +17,7 @@ class CreateEventController extends GetxController {
   final NetworkManagers networkManager = Get.find();
   final MyEventsController myEventsController = Get.find();
   final DateFormat apiDateFormat = DateFormat("yyyy-MM-dd HH:mm");
+  final RxBool isLoading = false.obs; // ✅ Add this
 
   // Form key for validation
   final formKey = GlobalKey<FormState>();
@@ -142,7 +144,7 @@ class CreateEventController extends GetxController {
   }
 
   // ✅ Validate & Save with extra checks
-  void validateAndSaveEvent({required bool isEditEvent, required BuildContext context}) async {
+  void validateAndSaveEvent({required BuildContext context}) async {
     if (!formKey.currentState!.validate()) {
       // Get.snackbar("Validation Error", "Please fill all required fields.");
       return;
@@ -309,6 +311,100 @@ class CreateEventController extends GetxController {
 
   }
 
+  Future<void> fetchStripeSetupUrl() async {
+    try {
+      isLoading.value = true;
+      final response = await networkManager.getRequest(
+        'event/stripe/connect',
+      );
+
+      if (response.data['status'] == 1 && response.data['data'] != null) {
+        final stripeUrl = response.data['data']['url'];
+        if (stripeUrl != null && stripeUrl.toString().isNotEmpty) {
+          //   print(stripeUrl);
+          //
+          // //  await openStripeInChrome(stripeUrl);
+          //      final Uri uri = Uri.parse(stripeUrl);
+          //
+          //   // if (platform.isAndroid) {
+          //     AndroidIntent intent = AndroidIntent(
+          //       action: 'action_view',
+          //       data: uri.toString(),
+          //       package: 'com.android.chrome', // ensures full browser context
+          //       flags: <int>[Flag.FLAG_ACTIVITY_NEW_TASK],
+          //     );
+          //     await intent.launch();
+          // }
+          //   print(uri);
+          // // ✅ Open Stripe setup in WebView
+          Get.to(() => StripeSetupScreen(setupUrl: stripeUrl));
+          // // ✅ Check if URL can be launched
+          // if (!await launchUrl(
+          //   uri,
+          //   mode: LaunchMode.externalNonBrowserApplication,
+          // )) {
+          //   // fallback
+          //   await launchUrl(uri, mode: LaunchMode.externalApplication);
+          // }
+          // if (await canLaunchUrl(url)) {
+          //   await launchUrl(
+          //     url,
+          //     mode: LaunchMode.externalApplication, // opens in Safari / Chrome
+          //   );
+          // } else {
+          //   Get.snackbar(
+          //     "Error",
+          //     "Could not launch Stripe setup link.",
+          //     backgroundColor: Colors.red,
+          //     colorText: Colors.white,
+          //   );
+          // }
+        }
+      } else {
+        Get.snackbar(
+          "Error",
+          response.data['message'] ?? "Unable to fetch Stripe setup link.",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      debugPrint("Stripe setup error: $e");
+      Get.snackbar(
+        "Error",
+        "Something went wrong while fetching Stripe setup link.",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+
+  // Future<void> openStripeInChrome(String url) async {
+  //   final Uri uri = Uri.parse(url);
+  //
+  //   // ✅ Force open in Chrome (Android only)
+  //   const chromePackage = 'com.android.chrome';
+  //
+  //   try {
+  //     final bool launched = await launchUrl(
+  //       uri,
+  //       mode: LaunchMode.externalApplication,
+  //       webViewConfiguration: const WebViewConfiguration(enableJavaScript: true),
+  //     );
+  //
+  //     if (!launched) {
+  //       // fallback: open normally (maybe user doesn't have Chrome)
+  //       await launchUrl(uri, mode: LaunchMode.externalApplication);
+  //     }
+  //   } catch (e) {
+  //     debugPrint('Error launching Stripe URL: $e');
+  //     // fallback again
+  //     await launchUrl(uri, mode: LaunchMode.externalApplication);
+  //   }
+  // }
 
   // ✅ Combine Date + Time into DateTime
   DateTime? combineDateAndTime(String date, String time) {
