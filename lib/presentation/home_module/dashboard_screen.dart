@@ -17,22 +17,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  // late PageController _pagecontroller;
-  // var _currentIndex = 0;
-  // AppInfoModel? _appInfo;
-  //
-  // final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  // late final GlobalKey<AnimatedDrawerContainerState> _drawerKey;
-  // final HomeController homeController = Get.put(HomeController());
-  // final splashController = Get.find<SplashController>();
-  //
-  // void changePage(int index) {
-  //   setState(() {
-  //     _currentIndex = index;
-  //   });
-  //   _pagecontroller.jumpToPage(index);
-  // }
-  //
+
   AppInfoModel? _appInfo;
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -42,25 +27,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void initState() {
-    // _pagecontroller = PageController(initialPage: _currentIndex);
-    // _drawerKey = GlobalKey<AnimatedDrawerContainerState>();
-    // _loadUserInfo();
     _drawerKey = GlobalKey<AnimatedDrawerContainerState>();
     _loadUserInfo();
     super.initState();
   }
 
-  // void _loadUserInfo() async {
-  //   // final user = await SharedPreferencesHelper.getUserInfo();
-  //   final appInfoModel = await SharedPreferencesHelper.getAppInfo();
-  //   print("-------app info model ");
-  //   print(appInfoModel);
-  //   if (appInfoModel !=null) {
-  //     setState(() {
-  //       _appInfo=appInfoModel;
-  //     });
-  //   }
-  // }
   void _loadUserInfo() async {
     final appInfoModel = await SharedPreferencesHelper.getAppInfo();
     if (appInfoModel != null) {

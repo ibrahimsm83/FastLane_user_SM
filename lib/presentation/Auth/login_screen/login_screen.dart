@@ -34,8 +34,8 @@ class LoginPage extends StatelessWidget {
                           SizedBox(height: 60),
                           GestureDetector(
                             onTap: () {
-                              controller.emailController.text = "abc@gmail.com";
-                              controller.passwordController.text = "Abcd@1234";
+                              // controller.emailController.text = "abc@gmail.com";
+                              // controller.passwordController.text = "Abcd@1234";
                             },
                             child: AppLogoView(),
                           ),

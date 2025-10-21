@@ -39,15 +39,15 @@ class SignupScreen extends StatelessWidget {
                               const SizedBox(height: 40),
                               GestureDetector(
                                 onTap: () {
-                                  controller.clubNameController.text = "Hanton";
-                                  controller.phoneNumberController.text =
-                                      "025896125585";
-                                  controller.emailController.text =
-                                      "abc@gmail.com";
-                                  controller.passwordController.text =
-                                      "Abcd@1234";
-                                  controller.addressController.text =
-                                      "Los Angeles ";
+                                  // controller.clubNameController.text = "Hanton";
+                                  // controller.phoneNumberController.text =
+                                  //     "025896125585";
+                                  // controller.emailController.text =
+                                  //     "abc@gmail.com";
+                                  // controller.passwordController.text =
+                                  //     "Abcd@1234";
+                                  // controller.addressController.text =
+                                  //     "Los Angeles ";
                                 },
                                 child: AppLogoView(),
                               ),
