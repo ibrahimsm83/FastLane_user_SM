@@ -1,15 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:fastline_user/presentation/all_attendees_screen/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-
-import 'package:fastline_user/export_fastilne_user.dart';
-import 'package:fastline_user/presentation/all_attendees_screen/controller.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
-
 import '../../controller/event_attendency_controller.dart';
 import '../../model/attendence_model.dart';
 
@@ -132,8 +126,30 @@ class _AllAttendeesScreenState extends State<AllAttendeesScreen> {
           CircleAvatar(
             radius: 28,
             backgroundColor: Colors.grey.shade800,
-            backgroundImage: NetworkImage(attendee.userImage!),
+            child: ClipOval(
+              child: (attendee.userImage != null && attendee.userImage!.isNotEmpty)
+                  ? CachedNetworkImage(
+                imageUrl: attendee.userImage!,
+                fit: BoxFit.cover,
+                width: 56,
+                height: 56,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(strokeWidth: 1.5),
+                ),
+                errorWidget: (context, url, error) => const Icon(
+                  Icons.person,
+                  color: Colors.white54,
+                  size: 32,
+                ),
+              )
+                  : const Icon(
+                Icons.person,
+                color: Colors.white54,
+                size: 32,
+              ),
+            ),
           ),
+
           const SizedBox(width: 12),
 
           // 👤 Name + Tier
