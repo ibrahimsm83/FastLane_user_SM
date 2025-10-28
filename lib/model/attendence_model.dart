@@ -3,12 +3,14 @@ class Attendee {
   String? userName;
   String? userImage;
   String? ticketTier;
+  num? ticketQuantity;
 
   Attendee({
     this.userId,
     this.userName,
     this.userImage,
     this.ticketTier,
+    this.ticketQuantity,
   });
 
   // ✅ fromJson factory (safe null handling)
@@ -21,6 +23,7 @@ class Attendee {
       userName: json['user_name']?.toString(),
       userImage: json['user_image']?.toString(),
       ticketTier: json['ticket_tier']?.toString(),
+      ticketQuantity: json['ticket_quantity']??0,
     );
   }
 

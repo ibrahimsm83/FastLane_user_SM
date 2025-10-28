@@ -12,11 +12,14 @@ class EventAttendencyController extends GetxController {
   final RxList<Attendee> attendeesList = <Attendee>[].obs;
   final RxString searchQuery = ''.obs;
 
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   fetchAttendees();
-  // }
+  @override
+  void onInit() {
+    super.onInit();
+    // Debounce searchQuery changes to avoid too many rebuilds
+    debounce(searchQuery, (_) {
+      update(); // or simply refresh filteredAttendees indirectly
+    }, time: const Duration(milliseconds: 300));
+  }
 
   /// 🧭 Fetch Attendees API
   Future<void> fetchAttendees(int eventId) async {

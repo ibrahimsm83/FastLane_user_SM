@@ -11,9 +11,8 @@ class EventStats {
     this.tiers,
   });
 
-  // 🟢 Empty constructor
   EventStats.empty() {
-    totalRevenue = '';
+    totalRevenue = '0';
     totalTicketsSold = 0;
     totalTicketsAvailable = 0;
     tiers = [];
@@ -21,12 +20,13 @@ class EventStats {
 
   factory EventStats.fromJson(Map<String, dynamic> json) {
     return EventStats(
-      totalRevenue: json['total_revenue'],
-      totalTicketsSold: json['total_tickets_sold'],
-      totalTicketsAvailable: json['total_tickets_available'],
+      totalRevenue: json['total_revenue']?.toString() ?? '0',
+      totalTicketsSold: _toInt(json['total_tickets_sold']),
+      totalTicketsAvailable: _toInt(json['total_tickets_available']),
       tiers: (json['tiers'] as List?)
-          ?.map((e) => Tier.fromJson(e))
-          .toList(),
+          ?.map((e) => Tier.fromJson(Map<String, dynamic>.from(e)))
+          .toList() ??
+          [],
     );
   }
 
@@ -37,6 +37,14 @@ class EventStats {
       'total_tickets_available': totalTicketsAvailable,
       'tiers': tiers?.map((e) => e.toJson()).toList(),
     };
+  }
+
+  static int _toInt(dynamic val) {
+    if (val == null) return 0;
+    if (val is int) return val;
+    if (val is String) return int.tryParse(val) ?? 0;
+    if (val is double) return val.toInt();
+    return 0;
   }
 }
 
@@ -51,7 +59,6 @@ class Tier {
     this.available,
   });
 
-  // 🟢 Empty constructor
   Tier.empty() {
     tier = '';
     sold = 0;
@@ -60,9 +67,9 @@ class Tier {
 
   factory Tier.fromJson(Map<String, dynamic> json) {
     return Tier(
-      tier: json['tier'],
-      sold: json['sold'],
-      available: json['available'],
+      tier: json['tier']?.toString() ?? '',
+      sold: EventStats._toInt(json['sold']),
+      available: EventStats._toInt(json['available']),
     );
   }
 

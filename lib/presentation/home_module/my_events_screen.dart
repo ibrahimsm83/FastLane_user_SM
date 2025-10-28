@@ -16,7 +16,6 @@ class MyEventsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      print(controller.myEventsList.isEmpty);
       if (controller.isLoading.value) {
         return Center(child: CircularProgressIndicator());
       }
@@ -120,37 +119,40 @@ class TicketCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          children: [
-                            //date
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Date: ",
-                                  style: getRegularStyle(color: Colors.grey),
-                                ),
-                                Text(
-                                  ticket['date'],
-                                  style: getRegularStyle(
-                                    color: ColorManager.kBlackColor,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              //date
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Date: ",
+                                    style: getRegularStyle(color: Colors.grey),
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            //Location
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Venue",
-                                  style: getRegularStyle(color: Colors.grey),
-                                ),
-                                Text(ticket['venue']),
-                              ],
-                            ),
-                          ],
+                                  Text(
+                                    ticket['date'],
+                                    style: getRegularStyle(
+                                      color: ColorManager.kBlackColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              //Location
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Venue",
+                                    style: getRegularStyle(color: Colors.grey),
+                                  ),
+                                  Text(ticket['venue']),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

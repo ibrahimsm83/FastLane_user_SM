@@ -224,22 +224,24 @@ class EventHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                event.name ?? '',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  event.name ?? '',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              Text(
-                event.userAddress ?? '',
-                style: getmediumStyle(color: Colors.white, fontSize: 12),
-              ),
-            ],
+                Text(
+                  event.userAddress ?? '',
+                  style: getmediumStyle(color: Colors.white, fontSize: 12),
+                ),
+              ],
+            ),
           ),
           GestureDetector(
             onTap:
