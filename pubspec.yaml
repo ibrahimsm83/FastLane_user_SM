@@ -67,6 +67,8 @@ dependencies:
 #    path: packages/alice
   webview_flutter: ^4.13.0
   webview_flutter_wkwebview: ^3.23.0
+  qr_code_scanner_plus: ^2.0.13
+  url_launcher: ^6.3.2
 
 
 

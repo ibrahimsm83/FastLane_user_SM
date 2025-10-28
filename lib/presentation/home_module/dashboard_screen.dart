@@ -1,10 +1,12 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:fastline_user/presentation/home_module/controller/dashboard_controller.dart';
+import 'package:fastline_user/presentation/home_module/qr_scanner_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../controller/StaticContentController.dart';
 import '../../export_fastilne_user.dart';
 import 'my_profile_screen.dart';
@@ -205,6 +207,48 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
 
         extendBody: true,
+
+    /// 👇 Floating Action Button for Barcode Scanner
+        floatingActionButton: FloatingActionButton(
+          backgroundColor: ColorManager.primary,
+          child: const Icon(Icons.qr_code_scanner, color: Colors.white),
+          onPressed: () async {
+            final result = await Get.to(() => const QRScannerScreen());
+
+            if (result != null && result.toString().isNotEmpty) {
+              final url = result.toString();
+
+              // 👇 Check if it's a valid URL and launch it
+              if (Uri.tryParse(url)?.hasAbsolutePath ?? false) {
+                if (await canLaunchUrl(Uri.parse(url))) {
+                  await launchUrl(
+                    Uri.parse(url),
+                    mode: LaunchMode.externalApplication, // opens in browser
+                  );
+                } else {
+                  Get.snackbar(
+                    'Error',
+                    'Could not open link',
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.redAccent,
+                    colorText: Colors.white,
+                  );
+                }
+              } else {
+                Get.snackbar(
+                  'Invalid QR',
+                  'Scanned code is not a valid link',
+                  snackPosition: SnackPosition.BOTTOM,
+                  backgroundColor: Colors.redAccent,
+                  colorText: Colors.white,
+                );
+              }
+            }
+          },
+        ),
+
+
+
         body: SafeArea(
           child: Column(
             children: [
