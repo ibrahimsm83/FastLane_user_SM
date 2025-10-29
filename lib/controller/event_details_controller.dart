@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../export_fastilne_user.dart';
 import '../model/attendence_model.dart';
+import 'my_events_controller.dart';
 
 class EventDetailsController extends GetxController {
   final NetworkManagers networkManager = Get.find();
@@ -58,6 +59,7 @@ class EventDetailsController extends GetxController {
             primaryButtonText: 'Ok',
             onPrimaryPressed: ()async  {
               Get.back();
+              Get.find<MyEventsController>().fetchMyEventsList();
               // Optionally log out the user or redirect to login screen
               Get.offAllNamed(AppRoutes.kDashboardScreen);
             },

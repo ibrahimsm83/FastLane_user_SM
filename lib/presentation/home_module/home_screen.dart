@@ -8,47 +8,60 @@ import 'package:shimmer/shimmer.dart';
 import '../../controller/my_events_controller.dart';
 import 'controller/dashboard_controller.dart';
 
-
 class HomeScreen extends StatelessWidget {
   String imageBaseUrl;
 
-   HomeScreen({super.key, required this.imageBaseUrl});
+  HomeScreen({super.key, required this.imageBaseUrl});
+
   final splashController = Get.find<SplashController>();
-  final myEventsController    =  Get.put(MyEventsController());
+  final myEventsController = Get.put(MyEventsController());
 
   @override
   Widget build(BuildContext context) {
     final HomeController controller = Get.put(HomeController());
 
-
-
-    return ListView(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      children: [
-        editRow("My Club"),
-        _buildClubBox(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 20.0),
-          child: CustomButton(
-            text: AppStrings.kCreateEvent,
-            onTap: () {
-              Get.toNamed(
-                AppRoutes.kCreateEventScreen,
-                arguments: {'isStripeAccountIdIsNull': splashController.userInfo.value?.stripeAccountId},
-              );
-            },
+    return RefreshIndicator(
+      color: ColorManager.primary,
+      onRefresh: () async {
+        await myEventsController.fetchMyEventsList();
+      },
+      child: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        children: [
+          editRow("My Club"),
+          _buildClubBox(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 20.0),
+            child: CustomButton(
+              text: AppStrings.kCreateEvent,
+              onTap: () {
+                Get.toNamed(
+                  AppRoutes.kCreateEventScreen,
+                  arguments: {
+                    'isStripeAccountIdIsNull':
+                        splashController.userInfo.value?.stripeAccountId,
+                  },
+                );
+              },
+            ),
           ),
-        ),
-        _buildSectionHeader("My Events", controller),
-        // _buildHorizontalCardList(latestClubs),
-        Obx(() {
-          return _buildHorizontalCardList(
-            myEventsController.myEventsList,
-            myEventsController.isLoading.value,
-          );
-        }),
-        const SizedBox(height: 10),
-      ],
+          _buildSectionHeader("My Events", controller),
+          // _buildHorizontalCardList(latestClubs),
+          // Obx(() {
+          //   return _buildHorizontalCardList(
+          //     myEventsController.myEventsList,
+          //     myEventsController.isLoading.value,
+          //   );
+          // }),
+          Obx(() {
+            return _buildHorizontalCardList(
+              myEventsController.myEventsList,
+              myEventsController.isLoading.value,
+            );
+          }),
+          const SizedBox(height: 10),
+        ],
+      ),
     );
   }
 
@@ -56,9 +69,7 @@ class HomeScreen extends StatelessWidget {
     return Container(
       height: 200,
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: Stack(
@@ -66,43 +77,45 @@ class HomeScreen extends StatelessWidget {
             /// Check image available or not
             (splashController.userInfo.value?.userImages?.isNotEmpty ?? false)
                 ? CachedNetworkImage(
-              imageUrl:
-              "$imageBaseUrl/${splashController.userInfo.value!.userImages!.first}",
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
-              placeholder: (context, url) => const Center(
-                child: CircularProgressIndicator(),
-              ),
-              errorWidget: (context, url, error) => Container(
-                color: Colors.black,
-                child: const Center(
-                  child: Text(
-                    "No Image",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                  imageUrl:
+                      "$imageBaseUrl/${splashController.userInfo.value!.userImages!.first}",
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
+                  placeholder:
+                      (context, url) =>
+                          const Center(child: CircularProgressIndicator()),
+                  errorWidget:
+                      (context, url, error) => Container(
+                        color: Colors.black,
+                        child: const Center(
+                          child: Text(
+                            "No Image",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                )
+                : Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: Colors.black,
+                  child: const Center(
+                    child: Text(
+                      "No Image",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            )
-                : Container(
-              width: double.infinity,
-              height: double.infinity,
-              color: Colors.black,
-              child: const Center(
-                child: Text(
-                  "No Image",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
+
             /// Overlay content (Name + Address)
             Padding(
               padding: const EdgeInsets.only(left: 10.0, bottom: 10.0),
@@ -159,10 +172,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           GestureDetector(
-            onTap:
-                () => Get.toNamed(
-                  AppRoutes.kClubEditProfileScreen,
-                ),
+            onTap: () => Get.toNamed(AppRoutes.kClubEditProfileScreen),
             child: Padding(
               padding: const EdgeInsets.all(8.0),
               child: Container(
@@ -196,8 +206,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           TextButton(
-            onPressed:
-                () => controller.viewAll(),
+            onPressed: () => controller.viewAll(),
             child: Text(
               "View all",
               style: TextStyle(
@@ -216,8 +225,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHorizontalCardList(List<EventListModel> event,bool isLoading) {
-
+  Widget _buildHorizontalCardList(List<EventListModel> event, bool isLoading) {
     if (isLoading) {
       // 👇 Shimmer Placeholder List
       return SizedBox(
@@ -268,141 +276,166 @@ class HomeScreen extends StatelessWidget {
         itemCount: event.length,
         itemBuilder: (_, index) {
           return GestureDetector(
-            onTap: () => Get.toNamed(AppRoutes.kEventDetailScreen,
-              arguments: {'eventId': event[index].id},
-            ),
-            child:Container(
-            width: 160,
-            margin: const EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Stack(
-                children: [
-                  /// Cached Network Image
-                  CachedNetworkImage(
-                    imageUrl: "${imageBaseUrl}/${event[index].images ?? ''}",
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    height: double.infinity,
-                    placeholder: (context, url) => Container(
-                      color: Colors.grey.shade300,
-                      child: const Center(child: CircularProgressIndicator()),
-                    ),
-                    errorWidget: (context, url, error) => Container(
-                      color: Colors.grey.shade400,
-                      child: const Center(
-                        child: Icon(Icons.error, color: Colors.red),
-                      ),
-                    ),
-                  ),
-
-                  /// Overlay Content
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Align(
-                        alignment: Alignment.topRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(10.0),
-                          child: Container(
-                            height: 30,
-                            width: 30,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.6),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    event[index].startDatetime != null
-                                        ? DateFormat('dd').format(DateTime.parse(event[index].startDatetime!))
-                                        : '',
-                                    style: getmediumStyle(
-                                      color: ColorManager.kWhiteColor,
-                                      fontSize: 8,
-                                    ),
-                                  ),
-                                  Text(
-                                    event[index].startDatetime != null
-                                        ? DateFormat('MMM').format(DateTime.parse(event[index].startDatetime!))
-                                        : '',
-                                    style: getmediumStyle(
-                                      color: ColorManager.kWhiteColor,
-                                      fontSize: 8,
-                                    ),
-                                  ),
-                                ],
-                              ),
+            onTap:
+                () => Get.toNamed(
+                  AppRoutes.kEventDetailScreen,
+                  arguments: {'eventId': event[index].id},
+                ),
+            child: Container(
+              width: 160,
+              margin: const EdgeInsets.only(right: 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Stack(
+                  children: [
+                    /// Cached Network Image
+                    CachedNetworkImage(
+                      imageUrl: "${imageBaseUrl}/${event[index].images ?? ''}",
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+                      placeholder:
+                          (context, url) => Container(
+                            color: Colors.grey.shade300,
+                            child: const Center(
+                              child: CircularProgressIndicator(),
                             ),
                           ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 8.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    event[index].name ?? "",
-                                    style: getboldStyle(
-                                      color: ColorManager.kWhiteColor,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: ColorManager.primary,
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
-                                    child: Text(
-                                      event[index].entryType ?? '',
-                                      style: getboldStyle(
+                      errorWidget:
+                          (context, url, error) => Container(
+                            color: Colors.grey.shade400,
+                            child: const Center(
+                              child: Icon(Icons.error, color: Colors.red),
+                            ),
+                          ),
+                    ),
+
+                    /// Overlay Content
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: Padding(
+                            padding: const EdgeInsets.all(10.0),
+                            child: Container(
+                              height: 30,
+                              width: 30,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.6),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      event[index].startDatetime != null
+                                          ? DateFormat('dd').format(
+                                            DateTime.parse(
+                                              event[index].startDatetime!,
+                                            ),
+                                          )
+                                          : '',
+                                      style: getmediumStyle(
                                         color: ColorManager.kWhiteColor,
                                         fontSize: 8,
                                       ),
                                     ),
-                                  ),
+                                    Text(
+                                      event[index].startDatetime != null
+                                          ? DateFormat('MMM').format(
+                                            DateTime.parse(
+                                              event[index].startDatetime!,
+                                            ),
+                                          )
+                                          : '',
+                                      style: getmediumStyle(
+                                        color: ColorManager.kWhiteColor,
+                                        fontSize: 8,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              event[index].userAddress ?? '',
-                              style: getmediumStyle(
-                                color: ColorManager.kWhiteColor,
-                                fontSize: 10,
                               ),
                             ),
-                            Text(
-                              event[index].startDatetime != null
-                                  ? DateFormat('hh:mm a').format(DateTime.parse(event[index].startDatetime!))
-                                  : '',
-                              style: getmediumStyle(
-                                color: ColorManager.kWhiteColor,
-                                fontSize: 8,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5.0,
+                            vertical: 8.0,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      event[index].name ?? "",
+                                      style: getboldStyle(
+                                        color: ColorManager.kWhiteColor,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: ColorManager.primary,
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0,
+                                        vertical: 5.0,
+                                      ),
+                                      child: Text(
+                                        event[index].entryType ?? '',
+                                        style: getboldStyle(
+                                          color: ColorManager.kWhiteColor,
+                                          fontSize: 8,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                event[index].userAddress ?? '',
+                                style: getmediumStyle(
+                                  color: ColorManager.kWhiteColor,
+                                  fontSize: 10,
+                                ),
+                              ),
+                              Text(
+                                event[index].startDatetime != null
+                                    ? DateFormat('hh:mm a').format(
+                                      DateTime.parse(
+                                        event[index].startDatetime!,
+                                      ),
+                                    )
+                                    : '',
+                                style: getmediumStyle(
+                                  color: ColorManager.kWhiteColor,
+                                  fontSize: 8,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
           );
         },
       ),

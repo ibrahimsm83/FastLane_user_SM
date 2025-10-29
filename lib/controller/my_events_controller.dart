@@ -23,7 +23,6 @@ class MyEventsController extends GetxController {
         withLoader: false,
       );
 
-
       if (response.data['status'] == 1 && response.data['data'] != null) {
         final data = response.data['data'] as List;
         myEventsList.value = data.map((e) => EventListModel.fromJson(e)).toList();

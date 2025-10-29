@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../controller/StaticContentController.dart';
 import '../../export_fastilne_user.dart';
+import '../in_app_web_view_screen/in_app_web_view_screen.dart';
 import 'my_profile_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -218,22 +219,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             if (result != null && result.toString().isNotEmpty) {
               final url = result.toString();
 
-              // 👇 Check if it's a valid URL and launch it
+              // 👇 Check valid URL
               if (Uri.tryParse(url)?.hasAbsolutePath ?? false) {
-                if (await canLaunchUrl(Uri.parse(url))) {
-                  await launchUrl(
-                    Uri.parse(url),
-                    mode: LaunchMode.externalApplication, // opens in browser
-                  );
-                } else {
-                  Get.snackbar(
-                    'Error',
-                    'Could not open link',
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: Colors.redAccent,
-                    colorText: Colors.white,
-                  );
-                }
+                // Open In-App WebView instead of system browser
+                Get.to(() => InAppWebViewScreen(url: url, title: "Ticket View"));
               } else {
                 Get.snackbar(
                   'Invalid QR',
@@ -246,6 +235,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             }
           },
         ),
+
 
 
 
@@ -268,7 +258,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     MyEventsScreen(imageBaseUrl: _appInfo?.appImageUrl ?? ''),
                     MyProfileScreen(appInfo: _appInfo ?? AppInfoModel.empty()),
                     // FavoritesScreen(),MyProfileScreen
-                    NotificationScreen(),
+                    NotificationScreen(imageBaseUrl: _appInfo?.appImageUrl??'',),
                   ],
                 ),
               ),

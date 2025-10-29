@@ -69,6 +69,7 @@ dependencies:
   webview_flutter_wkwebview: ^3.23.0
   qr_code_scanner_plus: ^2.0.13
   url_launcher: ^6.3.2
+  timeago: ^3.7.1
 
 
 

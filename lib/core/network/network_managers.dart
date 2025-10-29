@@ -127,6 +127,7 @@ class NetworkManagers extends GetxService {
       String path,
       dynamic data,{
     bool withAuth = true,
+        bool withLoader = true, // 👈 new flag
         bool isMultipart = false,
   }) async {
     try {
@@ -136,7 +137,9 @@ class NetworkManagers extends GetxService {
         options: Options(
           headers:
           isMultipart ? {'Content-Type': 'multipart/form-data'} : null,
-          extra: {'withAuth': withAuth},
+          extra: {'withAuth': withAuth,
+            'withLoader': withLoader,
+          },
         ),
       );
     } on DioException catch (e) {
