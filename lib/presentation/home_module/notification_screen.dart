@@ -22,7 +22,7 @@ class NotificationScreen extends StatelessWidget {
         return Center(child: CircularProgressIndicator());
       }
       if (controller.notificationList.isEmpty) {
-        return Center(child: Text("No Events Found",
+        return Center(child: Text("No Notification Found",
           style: getmediumStyle(color: ColorManager.kWhiteColor),));
       }
       return RefreshIndicator(

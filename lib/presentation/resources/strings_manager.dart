@@ -33,7 +33,7 @@ class AppStrings {
   static const String kEnterOldPassword = "Enter Old Password";
   static const String kOrContinueWith= "Or Continue With";
   static const String kLoginToYourAccount = "Login to your account";
-  static const String kForgotPassword = "Forget Password?";
+  static const String kForgotPassword = "Forgot Password?";
   static const String kDontHaveAnAccount = "Don’t have an account?";
 
   ///Signup

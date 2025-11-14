@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:fastline_user/controller/notification_controller.dart';
 import 'package:fastline_user/presentation/home_module/controller/dashboard_controller.dart';
 import 'package:fastline_user/presentation/home_module/qr_scanner_screen.dart';
 import 'package:flutter/material.dart';
@@ -202,6 +203,33 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ),
                       ]
+                  // 🔥🔥 NEW CONDITION FOR NOTIFICATION TAB (index = 3)
+                      : homeController.currentIndex.value == 3
+                      ? [
+                    /// Get NotificationController
+                    GetBuilder<NotificationController>(
+                      init: NotificationController(),
+                      builder: (notifyController) {
+                        return Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: ColorManager.kHintTextColor,
+                              shape: BoxShape.circle,
+                            ),
+                            child: IconButton(
+                              iconSize: 22,
+                              icon: Icon(Icons.refresh, color: Colors.white),
+                              // 🔥 API CALL
+                              onPressed: () {
+                                notifyController.fetchNotificationList();
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ]
                       : [],
             ),
           ),

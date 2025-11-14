@@ -11,11 +11,12 @@ class SignupController extends GetxController {
   // Controllers
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
   final clubNameController = TextEditingController();
   final phoneNumberController = TextEditingController();
   final addressController = TextEditingController();
   // final userNameController = TextEditingController();
-
+  bool isPasswordMismatch=false;
   /// Selected address ko observable rakho
   var selectedAddress = ''.obs;
 
@@ -42,6 +43,7 @@ class SignupController extends GetxController {
   final node1 = FocusNode();
   final node2 = FocusNode();
   final node3 = FocusNode();
+  final node4 = FocusNode();
 
   // Form key
   final formKey = GlobalKey<FormState>();

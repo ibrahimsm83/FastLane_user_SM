@@ -111,6 +111,33 @@ class SignupScreen extends StatelessWidget {
                                   return AppStrings.passwordvalidator;
                                 },
                               ),
+                              const SizedBox(height: 25),
+                              CustomeTextFormField(
+                                controller: controller.confirmPasswordController,
+                                obscureText: true,
+                                focusNode: controller.node4,
+                                hintText: AppStrings.enterConfirmPassword,
+                                prefixIcon: CustomPrefixIcon(
+                                  iconPath: ImageAssets.kLock,
+                                ),
+                                validator: (String? val) {
+                                  if (val == null || val.isEmpty) {
+                                    return AppStrings.enterConfirmPassword;
+                                  } else if (!val.isValidPassword) {
+                                    return AppStrings.passwordvalidator;
+                                  } else if (val != controller.passwordController.text) {
+                                    // setState(() {
+                                    controller.isPasswordMismatch = true;
+                                    // });
+                                    return AppStrings.kPasswordDidNotMatch;
+                                  }
+
+                                  // setState(() {
+                                  controller.isPasswordMismatch = false;
+                                  // });
+                                  return null;
+                                },
+                              ),
 
                               // ---------- Club Info ----------
                               const SizedBox(height: 20),
