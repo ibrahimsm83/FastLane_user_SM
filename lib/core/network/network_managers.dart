@@ -11,7 +11,7 @@ class NetworkManagers extends GetxService {
   late Dio _dio;
   // late Alice alice;
   static const String baseUrl =
-      'http://168.231.74.154/backend/laravel_project/fast-line-backend/public/api/';
+      'https://admin.fastlanee.com/api/';
   static const int _timeout = 100000; // 1 min
 
   void _initializeDio() {
