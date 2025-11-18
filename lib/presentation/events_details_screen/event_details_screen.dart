@@ -69,7 +69,14 @@ class EventDetailScreen extends StatelessWidget {
                   horizontal: 21,
                   vertical: 10.0,
                 ),
-                child: CustomButton(
+                child:
+
+                DateTime.parse(event.startDatetime ?? '').isBefore(DateTime.now())
+                    ? SizedBox.shrink():
+
+                CustomButton(
+
+
                   text: 'Edit Event',
                   onTap: () {
                     Get.toNamed(AppRoutes.kEditEventScreen);

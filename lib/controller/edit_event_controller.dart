@@ -304,11 +304,11 @@ class EditEventController extends GetxController {
                 },
               ),
         );
-      } else {
+      } else{
         GetToast.show("Error", responce: response.data['message']);
       }
     } catch (e) {
-      GetToast.show("Error", responce: e.toString());
+       GetToast.show("Error",e:e.toString());
     } finally {
       isLoading.value = false;
     }
