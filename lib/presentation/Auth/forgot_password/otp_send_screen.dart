@@ -14,11 +14,17 @@ class OtpSendScreen extends StatefulWidget {
 }
 
 class _OtpSendScreenState extends State<OtpSendScreen> {
-  final ForgotPasswordController _forgotPasswordController = Get.put(
-    ForgotPasswordController(),
-  );
-  // final _formKey = GlobalKey<FormState>();
-  // final _emailController = TextEditingController();
+  // final ForgotPasswordController _forgotPasswordController = Get.put(
+  //   ForgotPasswordController(),tag: "otp"
+  // );
+  late ForgotPasswordController _forgotPasswordController;
+
+  @override
+  void initState() {
+    super.initState();
+    _forgotPasswordController = Get.put(ForgotPasswordController(), tag: "otp", permanent: true);
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +32,7 @@ class _OtpSendScreenState extends State<OtpSendScreen> {
     //   _emailController.text = "user@gmail.com";
     // }
     return GetBuilder<ForgotPasswordController>(
+      tag: "otp",
       builder: (controller) {
         return Scaffold(
           backgroundColor: ColorManager.kAppBlackColor,
@@ -85,11 +92,6 @@ class _OtpSendScreenState extends State<OtpSendScreen> {
                             child: CustomButton(
                               text: AppStrings.kContinue,
                               onTap:_forgotPasswordController.sentOTP,
-                              // onTap: () {
-                              //   if (_formKey.currentState!.validate()) {
-                              //     Get.toNamed(AppRoutes.kOtpVerifyScreen);
-                              //   }
-                              // },
                             ),
                           ),
                           SizedBox(height: 17),

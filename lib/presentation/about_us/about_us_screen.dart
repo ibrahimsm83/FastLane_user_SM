@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import '../../controller/StaticContentController.dart';
 import '../../export_fastilne_user.dart';
@@ -17,7 +18,8 @@ class AboutUsScreen extends StatelessWidget {
     controller.fetchStaticContent(type);
 
     return Scaffold(
-      backgroundColor: ColorManager.kAppBlackColor,
+      backgroundColor:
+      ColorManager.kAppBlackColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         leading: Padding(
@@ -55,7 +57,7 @@ class AboutUsScreen extends StatelessWidget {
           );
         }
 
-        final content = controller.content.value!;
+         final content = controller.content.value!;
 
         return Padding(
           padding: const EdgeInsets.all(16.0),
@@ -77,12 +79,14 @@ class AboutUsScreen extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // ✅ Description from API
-                Text(
-                  content.content,
-                  style: getRegularStyle(
-                    color: Colors.white54,
-                    fontSize: 14,
-                  ),
+                Html(
+                  data:content.content,
+                  style: {
+                    "body": Style(
+                      color: Colors.white,   // <-- Text color
+                      // fontSize: FontSize.M,
+                    ),
+                  },
                 ),
               ],
             ),

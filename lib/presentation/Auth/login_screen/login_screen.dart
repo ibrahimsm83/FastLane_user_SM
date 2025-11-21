@@ -9,101 +9,119 @@ class LoginPage extends StatelessWidget {
   LoginPage({super.key});
 
   final controller = Get.put(LoginController());
-
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>(); // ✔ CORRECT
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        FocusScope.of(context).unfocus(); // hide keyboard
+    return WillPopScope(
+      onWillPop: () async {
+        // false return karne ka matlab hai "back button ko ignore karo"
+        return false;
       },
-      child: Scaffold(
-        backgroundColor: ColorManager.kAppBlackColor,
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                  child: IntrinsicHeight(
-                    child: Form(
-                      key: controller.formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          SizedBox(height: 60),
-                          GestureDetector(
-                            onTap: () {
-                              // controller.emailController.text = "abc@gmail.com";
-                              // controller.passwordController.text = "Abcd@1234";
-                            },
-                            child: AppLogoView(),
-                          ),
-                          SizedBox(height: 25),
-                          CustomTitleDesWidget(title: AppStrings.kSignIn),
-                          SizedBox(height: 45),
-                          CustomeTextFormField(
-                            hintText: AppStrings.kEmailHintText,
-                            prefixIcon: CustomPrefixIcon(
-                              iconPath: ImageAssets.kEmailIcon,
+      child: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus(); // hide keyboard
+        },
+        child: Scaffold(
+          backgroundColor: ColorManager.kAppBlackColor,
+          body: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Form(
+                        key: formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(height: 60),
+                            GestureDetector(
+                              onTap: () {
+                                // controller.emailController.text = "abc@gmail.com";
+                                // controller.passwordController.text = "Abcd@1234";
+                              },
+                              child: AppLogoView(),
                             ),
-                            focusNode:FocusNode()
-                              ..addListener(() => controller.formatEmail()),
-                            controller:  controller.emailController,
-                            validator: (String? val) {
-                              controller.formatEmail();
-                              if (val == null || val.isEmpty) {
-                                return AppStrings.enterEmailAddress;
-                              } else if (val.isValidEmail) {
-                                return null;
-                              }
-                              return 'Invalid Email';
-                            },
-                          ),
-                          SizedBox(height: 32),
-                          CustomeTextFormField(
-                            controller:  controller.passwordController,
-                            obscureText: true,
-                            prefixIcon: CustomPrefixIcon(
-                              iconPath: ImageAssets.kLock,
+                            SizedBox(height: 25),
+                            CustomTitleDesWidget(title: AppStrings.kSignIn),
+                            SizedBox(height: 45),
+                            CustomeTextFormField(
+                              hintText: AppStrings.kEmailHintText,
+                              prefixIcon: CustomPrefixIcon(
+                                iconPath: ImageAssets.kEmailIcon,
+                              ),
+                              focusNode:
+                                  FocusNode()..addListener(
+                                    () => controller.formatEmail(),
+                                  ),
+                              controller: controller.emailController,
+                              validator: (String? val) {
+                                controller.formatEmail();
+                                if (val == null || val.isEmpty) {
+                                  return AppStrings.enterEmailAddress;
+                                } else if (val.isValidEmail) {
+                                  return null;
+                                }
+                                return 'Invalid Email';
+                              },
                             ),
-                            hintText: AppStrings.kEnterPassword,
-                            validator: (String? val) {
-                              if (val == null || val.isEmpty) {
-                                return AppStrings.enterPassword;
-                              } else if (val.isValidPassword) {
-                                return null;
-                              }
-                              return AppStrings.passwordvalidator;
-                            },
-                          ),
-                          // SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Obx(() => Checkbox(
-                                      value: controller.rememberMe.value,
-                                      onChanged: controller.toggleRememberMe,
-                                      activeColor: ColorManager.primary,
-                                      checkColor: ColorManager.kWhiteColor,
-                                    )),
-                                    Text(
-                                      AppStrings.kRememberMe,
-                                      style: getsemiboldStyle(
-                                        color: ColorManager.primary,
-                                        fontSize: AppSize.s14,
-                                        lineHeight: 11,
+                            SizedBox(height: 32),
+                            CustomeTextFormField(
+                              controller: controller.passwordController,
+                              obscureText: true,
+                              prefixIcon: CustomPrefixIcon(
+                                iconPath: ImageAssets.kLock,
+                              ),
+                              hintText: AppStrings.kEnterPassword,
+                              validator: (String? val) {
+                                if (val == null || val.isEmpty) {
+                                  return AppStrings.enterPassword;
+                                } else if (val.isValidPassword) {
+                                  return null;
+                                }
+                                return AppStrings.passwordvalidator;
+                              },
+                            ),
+                            // SizedBox(height: 10),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12.0,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Obx(
+                                        () => Checkbox(
+                                          value: controller.rememberMe.value,
+                                          onChanged:
+                                              controller.toggleRememberMe,
+                                          activeColor: ColorManager.primary,
+                                          checkColor: ColorManager.kWhiteColor,
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
+                                      Text(
+                                        AppStrings.kRememberMe,
+                                        style: getsemiboldStyle(
+                                          color: ColorManager.primary,
+                                          fontSize: AppSize.s14,
+                                          lineHeight: 11,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
 
-                                GestureDetector(
-                                    onTap: () => Get.toNamed(AppRoutes.kOtpSendScreen),
+                                  GestureDetector(
+                                    onTap:
+                                        () => Get.toNamed(
+                                          AppRoutes.kOtpSendScreen,
+                                        ),
                                     child: Padding(
                                       padding: const EdgeInsets.only(
                                         top: 20,
@@ -119,44 +137,46 @@ class LoginPage extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-
-                                ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: 40),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 21,
+                              ),
+                              child: CustomButton(
+                                text: AppStrings.kSignIn,
+                                onTap: () => controller.login(formKey),
+                              ),
+                            ),
+                            SizedBox(height: 30),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _socialIcon(ImageAssets.kGoogleIcon),
+                                if (Platform.isIOS) const SizedBox(width: 32),
+                                if (Platform.isIOS)
+                                  _socialIcon(ImageAssets.kAppleIcon),
                               ],
                             ),
-                          ),
-                          SizedBox(height: 40),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 21),
-                            child: CustomButton(
-                              text: AppStrings.kSignIn,
-                              onTap: () => controller.login(),
+                            Spacer(),
+                            // 👈 This now works due to IntrinsicHeight
+                            BottomTextSpan(
+                              text1: AppStrings.kDontHaveAnAccount,
+                              text2: AppStrings.kSignup,
+                              onTap: () => Get.toNamed(AppRoutes.kSignupScreen),
                             ),
-                          ),
-                          SizedBox(height: 30),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              _socialIcon(ImageAssets.kGoogleIcon),
-                              if (Platform.isIOS) const SizedBox(width: 32),
-                              if (Platform.isIOS)
-                                _socialIcon(ImageAssets.kAppleIcon),
-                            ],
-                          ),
-                          Spacer(),
-                          // 👈 This now works due to IntrinsicHeight
-                          BottomTextSpan(
-                            text1: AppStrings.kDontHaveAnAccount,
-                            text2: AppStrings.kSignup,
-                            onTap: () => Get.toNamed(AppRoutes.kSignupScreen),
-                          ),
-                          SizedBox(height: 10),
-                        ],
+                            SizedBox(height: 10),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),

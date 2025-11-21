@@ -8,14 +8,8 @@ import '../../controller/create_event_controller.dart';
 import '../../export_fastilne_user.dart';
 
 class CreateEventScreen extends StatelessWidget {
-  // bool isEditEvent;
-  //
-  // CreateEventScreen({super.key})
-  //   : isEditEvent = Get.arguments?['isEditEvent'] ?? false;
-  String? isStripeAccountIdIsNull;
 
-  CreateEventScreen({super.key})
-      : isStripeAccountIdIsNull = Get.arguments?['isStripeAccountIdIsNull'];
+  CreateEventScreen({super.key});
 
 
   final controller = Get.put(CreateEventController());
@@ -23,9 +17,6 @@ class CreateEventScreen extends StatelessWidget {
   // Tags
   @override
   Widget build(BuildContext context) {
-    final isStripeAccountMissing =
-        isStripeAccountIdIsNull == null ||
-            isStripeAccountIdIsNull == 'null';
     return GestureDetector(
       onTap: (){
         FocusScope.of(context).unfocus(); // hide keyboard
@@ -325,13 +316,14 @@ class CreateEventScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 21),
                   child: CustomButton(
-                    text: isStripeAccountMissing ? 'Add Stripe Account' : "Save & Publish",
+                    text: "Save & Publish",
                     onTap: () {
-                      if (isStripeAccountMissing) {
-                        controller.fetchStripeSetupUrl();
-                      } else {
-                        controller.validateAndSaveEvent(context: context);
-                      }
+                      controller.validateAndSaveEvent(context: context);
+                      // if (isStripeAccountMissing) {
+                      //   controller.fetchStripeSetupUrl();
+                      // } else {
+                      //   controller.validateAndSaveEvent(context: context);
+                      // }
                     },
                   ),
                 ),

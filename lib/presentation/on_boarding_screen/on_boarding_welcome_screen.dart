@@ -16,19 +16,22 @@ class _OnBoardingWelcomeScreenState extends State<OnBoardingWelcomeScreen> {
 
   final List<OnboardData> pages = [
     OnboardData(
-      title: "Welcome",
+      title: "Streamline Entry & Control",
+      subtitle: "Seamless Entry. Zero Chaos.",
       description:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ac pharetra sem. Donec consectetur libero nec urna ornare laoreet. Fusce id varius lectus.",
+          "Take control of your lines and entrances. Fast Lane gives verified guests direct access through private lanes, keeping crowds organized and your brand experience flawless.",
     ),
     OnboardData(
-      title: "Celebrate",
+      title: "Earn More. Do Less.",
+      subtitle: "Monetize Every Moment",
       description:
-          "Celebrate your wins and moments with us. Enjoy the experience through personalized interactions that bring joy to your screen.",
+          "Earn from Fast Lane passes and digital ticketing with automated payouts. Whether it’s a table reservation, concert ticket, or club entry we handle the transactions, you enjoy the profits.",
     ),
     OnboardData(
-      title: "Join Now",
+      title: "Elevate the Experience",
+      subtitle: "Partner with Purpose",
       description:
-          "Be a part of our growing community. Start your journey with fun, freedom, and flair. Let's get started today!",
+          "Fast Lane is building a new standard for nightlife connecting venues, artists, and fans through technology. Be part of the network shaping the future of how people experience the night.",
     ),
   ];
 
@@ -87,7 +90,15 @@ class _OnBoardingWelcomeScreenState extends State<OnBoardingWelcomeScreen> {
                           data.title,
                           style: getboldStyle(
                             color: ColorManager.kWhiteColor,
-                            fontSize: 32,
+                            fontSize: 24,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        Text(
+                          data.subtitle,
+                          style: getboldStyle(
+                            color: ColorManager.kWhiteColor,
+                            fontSize: 16,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -96,7 +107,7 @@ class _OnBoardingWelcomeScreenState extends State<OnBoardingWelcomeScreen> {
                           data.description,
                           style: getRegularStyle(
                             color: ColorManager.kWhiteColor,
-                            fontSize: 16,
+                            fontSize: 14,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -148,7 +159,8 @@ class _OnBoardingWelcomeScreenState extends State<OnBoardingWelcomeScreen> {
 
 class OnboardData {
   final String title;
+  final String subtitle;
   final String description;
 
-  OnboardData({required this.title, required this.description});
+  OnboardData({required this.title,required this.subtitle, required this.description});
 }

@@ -10,7 +10,7 @@ class LoginController extends GetxController {
   final passwordController = TextEditingController();
   final rememberMe = false.obs;
 
-  final formKey = GlobalKey<FormState>();
+  // final formKey = GlobalKey<FormState>();
 
   void toggleRememberMe(bool? val) {
     if (val != null) rememberMe.value = val;
@@ -36,7 +36,7 @@ class LoginController extends GetxController {
   }
 
   ///Login
-  void login() async {
+  void login(GlobalKey<FormState> formKey) async {
     if (formKey.currentState!.validate()) {
       final data = {
         'user_email': emailController.text.trim(),

@@ -28,16 +28,27 @@ class OnboardingScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      AppStrings.kLoremIpsumDolorSitAmetConsectetur,
+                      "Welcome to Fast Lane Partners",
+                      // AppStrings.kLoremIpsumDolorSitAmetConsectetur,
                       style: getsemiboldStyle(
                         color: ColorManager.kWhiteColor,
                         fontSize: 20,
                       ),
                       textAlign: TextAlign.center,
                     ),
+                    Text(
+                      "Grow Your Reach. Elevate the Experience.",
+                      // AppStrings.kLoremIpsumDolorSitAmetConsectetur,
+                      style: getRegularStyle(
+                        color: ColorManager.kWhiteColor,
+                        fontSize: 14,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 12),
                     Text(
-                      AppStrings.kLoremIpsumDolorSitAmetConsecteturDesc,
+                      "Whether you run a nightclub, host concerts, or organize private events Fast Lane helps you manage access, sell tickets, and connect with high-value guests, all in one platform.",
+                      //AppStrings.kLoremIpsumDolorSitAmetConsecteturDesc,
                       style: getsemiboldStyle(
                         color: ColorManager.kWhiteColor,
                         fontSize: 10,
@@ -52,7 +63,7 @@ class OnboardingScreen extends StatelessWidget {
               // Get Started Button
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 21),
-                child: CustomButton(text: AppStrings.kGetStarted, onTap: () {
+                child: CustomButton(text: "Let’s Get Started", onTap: () {
                   Get.offNamed(AppRoutes.kOnboardingWelcomeScreen);
                 }),
               ),

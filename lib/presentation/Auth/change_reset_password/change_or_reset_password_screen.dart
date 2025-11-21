@@ -21,7 +21,7 @@ class ChangeOrResetPasswordScreen extends StatefulWidget {
 class _ChangeOrResetPasswordScreenState
     extends State<ChangeOrResetPasswordScreen> {
   final ForgotPasswordController _forgotPasswordController = Get.put(
-    ForgotPasswordController(),
+    ForgotPasswordController(),tag: "change"
   );
   final _formKey = GlobalKey<FormState>();
 
@@ -42,6 +42,7 @@ class _ChangeOrResetPasswordScreenState
     //   _confirmPasswordController.text = "Abcd@1234";
     // }
     return GetBuilder<ForgotPasswordController>(
+      tag: "change",
       builder: (controller) {
         return Scaffold(
           backgroundColor: ColorManager.kAppBlackColor,
@@ -55,7 +56,17 @@ class _ChangeOrResetPasswordScreenState
                   shape: BoxShape.circle,
                 ),
                 child: IconButton(
-                  onPressed: () => Get.back(),
+                  onPressed:() {
+                    if (widget.isChangePassword == false) {
+                      // Direct OtpSendScreen par le jao
+                       Get.offNamed(AppRoutes.kLogin);
+                      //Get.offAllNamed(AppRoutes.kLogin);
+                    } else {
+                      // normal back
+                      Get.back();
+                    }
+                  },
+                      //() => Get.back(),
                   icon: Icon(Icons.arrow_back_ios_sharp, color: Colors.white),
                 ),
               ),

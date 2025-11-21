@@ -35,13 +35,35 @@ class HomeScreen extends StatelessWidget {
             child: CustomButton(
               text: AppStrings.kCreateEvent,
               onTap: () {
-                Get.toNamed(
-                  AppRoutes.kCreateEventScreen,
-                  arguments: {
-                    'isStripeAccountIdIsNull':
-                        splashController.userInfo.value?.stripeAccountId,
-                  },
-                );
+                final isStripeAccountMissing =
+                splashController.userInfo.value?.stripeAccountId == null ||
+                splashController.userInfo.value?.stripeAccountId == 'null';
+if(isStripeAccountMissing){
+  showDialog(
+    context: context,
+    builder: (_) => CustomConfirmationDialog(
+      icon: ImageAssets.kCheckIcon,
+      title: 'Alert!',
+      message: "1st you have to set your merchant after that you can  create event" ,//'Event has been created successfully.',
+      primaryButtonText: 'Ok',
+      onPrimaryPressed: () {
+        myEventsController.fetchStripeSetupUrl();
+
+        Get.back();
+      },
+    ),
+  );
+}else{
+  Get.toNamed(
+    AppRoutes.kCreateEventScreen,
+    arguments: {
+      'isStripeAccountIdIsNull':
+          splashController.userInfo.value?.stripeAccountId,
+    },
+  );
+}
+
+
               },
             ),
           ),
