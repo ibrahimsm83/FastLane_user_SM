@@ -1,5 +1,5 @@
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
-
 import '../export_fastilne_user.dart';
 
 class NotificationService {
@@ -16,33 +16,37 @@ class NotificationService {
     );
 
     if (settings.authorizationStatus != AuthorizationStatus.authorized) {
-      print("User ne notification permission deny ki");
+      print("❌ Notification permission denied");
       return;
     }
 
-    // 2️⃣ iOS ONLY – APNs token ka wait
-    String? apnsToken = await _firebaseMessaging.getAPNSToken();
+    // 2️⃣ iOS ONLY – APNs token
+    if (Platform.isIOS) {
+      String? apnsToken = await _firebaseMessaging.getAPNSToken();
 
-    if (apnsToken == null) {
-      print("APNs token abhi available nahi hai, retry...");
-      await Future.delayed(const Duration(seconds: 2));
-      apnsToken = await _firebaseMessaging.getAPNSToken();
+      if (apnsToken == null) {
+        print("⏳ APNs token not available, retry...");
+        await Future.delayed(const Duration(seconds: 2));
+        apnsToken = await _firebaseMessaging.getAPNSToken();
+      }
+
+      if (apnsToken == null) {
+        print("❌ APNs token still null (iOS)");
+        return;
+      }
+
+      print("✅ APNs Token: $apnsToken");
     }
 
-    if (apnsToken == null) {
-      print("❌ APNs token still null");
-      return;
-    }
-
-    print("✅ APNs Token: $apnsToken");
-
-    // 3️⃣ Ab FCM token lo
+    // 3️⃣ FCM token (Android + iOS both)
     String? fcmToken = await _firebaseMessaging.getToken();
 
-    if (fcmToken != null) {
-      await SharedPreferencesHelper.saveDeviceToken(fcmToken);
-      print("✅ FCM Token: $fcmToken");
+    if (fcmToken == null) {
+      print("❌ FCM token null");
+      return;
     }
+
+    await SharedPreferencesHelper.saveDeviceToken(fcmToken);
+    print("🔥 FCM Token: $fcmToken");
   }
 }
-
