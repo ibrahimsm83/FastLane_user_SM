@@ -37,20 +37,7 @@ class SignupScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               const SizedBox(height: 40),
-                              GestureDetector(
-                                onTap: () {
-                                  // controller.clubNameController.text = "Hanton";
-                                  // controller.phoneNumberController.text =
-                                  //     "025896125585";
-                                  // controller.emailController.text =
-                                  //     "abc@gmail.com";
-                                  // controller.passwordController.text =
-                                  //     "Abcd@1234";
-                                  // controller.addressController.text =
-                                  //     "Los Angeles ";
-                                },
-                                child: AppLogoView(),
-                              ),
+                              AppLogoView(),
                               const SizedBox(height: 25),
                               CustomTitleDesWidget(title: AppStrings.kSignup),
 
@@ -113,7 +100,8 @@ class SignupScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 25),
                               CustomeTextFormField(
-                                controller: controller.confirmPasswordController,
+                                controller:
+                                    controller.confirmPasswordController,
                                 obscureText: true,
                                 focusNode: controller.node4,
                                 hintText: AppStrings.enterConfirmPassword,
@@ -125,7 +113,8 @@ class SignupScreen extends StatelessWidget {
                                     return AppStrings.enterConfirmPassword;
                                   } else if (!val.isValidPassword) {
                                     return AppStrings.passwordvalidator;
-                                  } else if (val != controller.passwordController.text) {
+                                  } else if (val !=
+                                      controller.passwordController.text) {
                                     // setState(() {
                                     controller.isPasswordMismatch = true;
                                     // });
@@ -169,8 +158,8 @@ class SignupScreen extends StatelessWidget {
                                   ),
                                   textEditingController:
                                       controller.addressController,
-                                  googleAPIKey:AppStrings.kGoogleMapApiKey,
-                                     // "AIzaSyB8lNsYi8H2935_nJ4pH5P6j9jzfm-NfQ4",
+                                  googleAPIKey: AppStrings.kGoogleMapApiKey,
+                                  // "AIzaSyB8lNsYi8H2935_nJ4pH5P6j9jzfm-NfQ4",
                                   debounceTime: 400,
                                   //countries: ["pk"],
                                   // restrict to Pakistan
@@ -397,9 +386,7 @@ class SignupScreen extends StatelessWidget {
                                           ],
                                         );
                                       } else {
-                                        return
-
-                                          GestureDetector(
+                                        return GestureDetector(
                                           onTap: () {
                                             Utils.showImageSourceSheet(
                                               context: context,
@@ -454,7 +441,9 @@ class SignupScreen extends StatelessWidget {
                                 child: CustomButton(
                                   text: AppStrings.kSignup,
                                   onTap: () {
-                                    controller.signupUser(context); // <-- direct call
+                                    controller.signupUser(
+                                      context,
+                                    ); // <-- direct call
                                     // if (controller.validateAll()) {
                                     //   // Get.back();
                                     //   // CustomSnacksBar.showSnackBar(

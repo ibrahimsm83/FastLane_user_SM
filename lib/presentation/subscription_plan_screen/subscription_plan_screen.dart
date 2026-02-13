@@ -3,10 +3,33 @@ import 'package:fastline_user/presentation/subscription_plan_screen/controller.d
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SubscriptionPlanScreen extends StatelessWidget {
-  final controller = Get.put(SubscriptionPlanController());
+import '../../services/subscription/subscription_service.dart';
+
+class SubscriptionPlanScreen extends StatefulWidget {
 
   SubscriptionPlanScreen({super.key});
+
+  @override
+  State<SubscriptionPlanScreen> createState() => _SubscriptionPlanScreenState();
+}
+
+class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
+  final service = SubscriptionService();
+
+  final controller = Get.put(SubscriptionPlanController());
+
+  @override
+  void initState() {
+    super.initState();
+    service.init().then((_) => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    service.dispose();
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -33,29 +56,58 @@ class SubscriptionPlanScreen extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Obx(() => Column(
-          children: [
-            _buildPlanTile(
-              context,
-              label: 'Monthly',
-              price: '\$9.99',
-              selected: controller.selectedPlan.value == 'Monthly',
-              onTap: () => controller.selectPlan('Monthly'),
+      body: service.products.isEmpty
+          ? const Center(child: CircularProgressIndicator())
+          : ListView.builder(
+        itemCount: service.products.length,
+        itemBuilder: (context, index) {
+          final product = service.products[index];
+
+          return Card(
+            margin: const EdgeInsets.all(12),
+            child: ListTile(
+              title: Text(product.title),
+              subtitle: Text(product.description),
+              trailing: Text(product.price),
+              onTap: () {
+                service.buy(product);
+              },
             ),
-            const SizedBox(height: 16),
-            _buildPlanTile(
-              context,
-              label: 'Yearly',
-              price: '\$59.99',
-              subtitle: '\$4.99 / Month',
-              selected: controller.selectedPlan.value == 'Yearly',
-              onTap: () => controller.selectPlan('Yearly'),
-            ),
-          ],
-        )),
+          );
+        },
       ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ElevatedButton(
+          onPressed: () async {
+            await service.restorePurchases();
+          },
+          child: const Text("Restore Purchases"),
+        ),
+      ),
+      // body: Padding(
+      //   padding: const EdgeInsets.all(16),
+      //   child: Obx(() => Column(
+      //     children: [
+      //       _buildPlanTile(
+      //         context,
+      //         label: 'Monthly',
+      //         price: '\$9.99',
+      //         selected: controller.selectedPlan.value == 'Monthly',
+      //         onTap: () => controller.selectPlan('Monthly'),
+      //       ),
+      //       const SizedBox(height: 16),
+      //       _buildPlanTile(
+      //         context,
+      //         label: 'Yearly',
+      //         price: '\$59.99',
+      //         subtitle: '\$4.99 / Month',
+      //         selected: controller.selectedPlan.value == 'Yearly',
+      //         onTap: () => controller.selectPlan('Yearly'),
+      //       ),
+      //     ],
+      //   )),
+      // ),
     );
   }
 

@@ -72,6 +72,8 @@ dependencies:
   timeago: ^3.7.1
   flutter_html: ^3.0.0
 
+  in_app_purchase: ^3.2.3
+
 
 
 
