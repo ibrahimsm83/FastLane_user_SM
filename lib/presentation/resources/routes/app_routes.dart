@@ -21,7 +21,6 @@ class AppRoutes {
   static const String kClubEditProfileScreen= '/ClubEditProfileScreen';
   static const String kStatisticsScreen= '/StatisticsScreen';
   static const String kCreateEventScreen= '/CreateEventScreen';
-  static const String kSubscriptionPlanScreen= '/SubscriptionPlanScreen';
   static const String kAllAttendeesScreen= '/AllAttendeesScreen';
   static const String kEditEventScreen= '/EditEventScreen';
 

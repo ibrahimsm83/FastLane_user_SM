@@ -162,26 +162,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               centerTitle: true,
               actions:
-                  homeController.currentIndex.value == 1
-                      ? [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: ColorManager.kHintTextColor,
-                              shape: BoxShape.circle,
-                            ),
-                            child: IconButton(
-                              iconSize: 24,
-                              icon: Icon(Icons.add, color: Colors.white),
-                              onPressed: () {
-                                Get.toNamed(AppRoutes.kSubscriptionPlanScreen);
-                              },
-                            ),
-                          ),
-                        ),
-                      ]
-                      : homeController.currentIndex.value == 2
+                  // homeController.currentIndex.value == 1
+                  //     ? [
+                  //       Padding(
+                  //         padding: const EdgeInsets.all(8.0),
+                  //         child: Container(
+                  //           decoration: BoxDecoration(
+                  //             color: ColorManager.kHintTextColor,
+                  //             shape: BoxShape.circle,
+                  //           ),
+                  //           child: IconButton(
+                  //             iconSize: 24,
+                  //             icon: Icon(Icons.add, color: Colors.white),
+                  //             onPressed: () {
+                  //               Get.toNamed(AppRoutes.kSubscriptionPlanScreen);
+                  //             },
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ]
+                  //     :
+                  homeController.currentIndex.value == 2
                       ? [
                         Padding(
                           padding: const EdgeInsets.all(8.0),

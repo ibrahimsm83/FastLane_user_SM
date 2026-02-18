@@ -39,13 +39,7 @@ class LoginPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             SizedBox(height: 60),
-                            GestureDetector(
-                              onTap: () {
-                                // controller.emailController.text = "abc@gmail.com";
-                                // controller.passwordController.text = "Abcd@1234";
-                              },
-                              child: AppLogoView(),
-                            ),
+                            AppLogoView(),
                             SizedBox(height: 25),
                             CustomTitleDesWidget(title: AppStrings.kSignIn),
                             SizedBox(height: 45),
@@ -151,16 +145,54 @@ class LoginPage extends StatelessWidget {
                                 onTap: () => controller.login(formKey),
                               ),
                             ),
-                            SizedBox(height: 30),
-                            Row(
+                           // SizedBox(height: 30),
+                           /* Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                _socialIcon(ImageAssets.kGoogleIcon),
+                                // _socialIcon(ImageAssets.kGoogleIcon),
+
+                                GestureDetector(
+                                  onTap: controller.isGoogleLoading.value
+                                      ? null
+                                      : () => controller.signInWithGoogle(),
+                                  child: Obx(
+                                        () => controller.isGoogleLoading.value
+                                        ? const Padding(
+                                      padding: EdgeInsets.all(12.0),
+                                      child: CircularProgressIndicator(color: Colors.white),
+                                    )
+                                        : _socialIcon(ImageAssets.kGoogleIcon),
+                                  ),
+                                ),
+
+
                                 if (Platform.isIOS) const SizedBox(width: 32),
                                 if (Platform.isIOS)
-                                  _socialIcon(ImageAssets.kAppleIcon),
+                                  Obx(() => GestureDetector(
+                                    onTap: controller.isAppleLoading.value
+                                        ? null
+                                        : () => controller.signInWithApple(),
+                                    child: controller.isAppleLoading.value
+                                        ? const Padding(
+                                      padding: EdgeInsets.all(12.0),
+                                      child: CircularProgressIndicator(color: Colors.white),
+                                    )
+                                        : _socialIcon(ImageAssets.kAppleIcon),
+                                  )),
+                                // _socialIcon(ImageAssets.kAppleIcon),
+
+
                               ],
-                            ),
+                            ),*/
+                            // Row(
+                            //   mainAxisAlignment: MainAxisAlignment.center,
+                            //   children: [
+                            //     _socialIcon(ImageAssets.kGoogleIcon),
+                            //     if (Platform.isIOS) const SizedBox(width: 32),
+                            //     if (Platform.isIOS)
+                            //       _socialIcon(ImageAssets.kAppleIcon),
+                            //   ],
+                            // ),
                             Spacer(),
                             // 👈 This now works due to IntrinsicHeight
                             BottomTextSpan(

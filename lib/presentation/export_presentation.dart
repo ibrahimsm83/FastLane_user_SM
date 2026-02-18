@@ -23,6 +23,5 @@ export 'filter_screen/filter_screen.dart';
 export 'profile/edit_profile_screen.dart';
 export 'view_statictics_screen/view_statistics_screen.dart';
 export 'create_event_screen/create_events_screen.dart';
-export 'subscription_plan_screen/subscription_plan_screen.dart';
 export 'all_attendees_screen/all_attendees_screen.dart';
 export 'edit_event_screen/edit_event_screen.dart';

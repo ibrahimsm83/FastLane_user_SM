@@ -50,12 +50,6 @@ class AppPages {
       name: AppRoutes.kCreateEventScreen,
       page: () => CreateEventScreen(),
     ),
-
-    GetPage(
-      name: AppRoutes.kSubscriptionPlanScreen,
-      page: () => SubscriptionPlanScreen(),
-    ),
-    //
     GetPage(
       name: AppRoutes.kAllAttendeesScreen,
       page: () => AllAttendeesScreen(),
