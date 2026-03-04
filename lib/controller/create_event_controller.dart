@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../core/network/network_managers.dart';
 import '../export_fastilne_user.dart';
+import '../model/ticket_category_model.dart';
 import '../presentation/stripe_setup_screen/stripe_setup_screen.dart';
 import 'my_events_controller.dart';
 
@@ -18,6 +19,8 @@ class CreateEventController extends GetxController {
   final MyEventsController myEventsController = Get.find();
   final DateFormat apiDateFormat = DateFormat("yyyy-MM-dd HH:mm");
   final RxBool isLoading = false.obs; // ✅ Add this
+
+  var ticketCategories = <TicketCategoryData>[].obs;
 
   // Form key for validation
   final formKey = GlobalKey<FormState>();
@@ -40,6 +43,13 @@ class CreateEventController extends GetxController {
   // Images
   var imagesList = <File>[].obs;
 
+  @override
+  void onInit() {
+    fetchTicketTiers();
+    super.onInit();
+  }
+
+
   void toggleEntry(bool freeSelected) {
     isFreeEntry.value = freeSelected;
   }
@@ -58,12 +68,33 @@ class CreateEventController extends GetxController {
     update();
   }
 
-  // void setPerks(String tier, String perks) {
-  //   if (perks.trim().isEmpty) return;
-  //   // split by comma
-  //   final list = perks.split(",").map((e) => e.trim()).toList();
-  //   perksMap[tier] = list;
-  // }
+
+
+
+  Future<void> fetchTicketTiers() async {
+    isLoading.value = true;
+
+    try {
+      final response = await networkManager.getRequest(
+        'event/ticket_category_list',
+        withLoader: false,
+      );
+
+      if (response.data['status'] == 1 && response.data['data'] != null) {
+        final model = TicketCategoryModel.fromJson(response.data);
+
+        ticketCategories.value = model.data ?? [];
+      } else {
+        GetToast.show("Error", responce: response);
+      }
+    } catch (e) {
+      GetToast.show("Error", e: e);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+
   void setPerks(String tier, String perks) {
     if (perks.trim().isEmpty) {
       // agar empty hua to pura clear kar do
@@ -255,13 +286,13 @@ class CreateEventController extends GetxController {
           return; // ⛔ stop validation process
         }
       }
-      String formattedTier = tier.toLowerCase();
+      // String formattedTier = tier.toLowerCase();
+      //
+      // if (tier.toLowerCase().contains(' ')) {
+      //   formattedTier = formattedTier.replaceAll(' ', '_');
+      // }
 
-      if (tier.toLowerCase().contains(' ')) {
-        formattedTier = formattedTier.replaceAll(' ', '_');
-      }
-
-      fields["tickets[$ticketIndex][tier]"] = formattedTier;
+      fields["tickets[$ticketIndex][tier]"] = tier;//formattedTier;
       fields["tickets[$ticketIndex][price]"] = price.toString();
       fields["tickets[$ticketIndex][limit]"] = limit.toString();
       // ✅ Multiple perks for this tier

@@ -2,6 +2,7 @@ import 'package:fastline_user/export_fastilne_user.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controller/create_event_controller.dart';
+import '../../model/ticket_category_model.dart';
 
 class TicketTiersGetXWidget extends StatelessWidget {
   TicketTiersGetXWidget({Key? key}) : super(key: key);
@@ -10,7 +11,8 @@ class TicketTiersGetXWidget extends StatelessWidget {
 
   final List<String> tiers = ["General", "VIP", "Early Bird"];
 
-  Widget buildTier(String title) {
+  Widget buildTier(TicketCategoryData category) {
+    final String title = category.ticketCategory ?? "";
     return Obx(() {
       final selected = controller.selectedTiers.contains(title);
       return Column(
@@ -42,10 +44,14 @@ class TicketTiersGetXWidget extends StatelessWidget {
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Set Pricing',
-                            hintStyle:getRegularStyle(color: ColorManager.kWhiteColor),
+                            hintStyle: getRegularStyle(
+                              color: ColorManager.kWhiteColor,
+                            ),
                             filled: true,
                             fillColor: Color(0xFF1E1E1E),
-                            prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPricing),
+                            prefixIcon: CustomPrefixIcon(
+                              iconPath: ImageAssets.kPricing,
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(6),
                               borderSide: BorderSide.none,
@@ -56,17 +62,19 @@ class TicketTiersGetXWidget extends StatelessWidget {
                       ),
                       SizedBox(width: 12),
                       Expanded(
-                        child:
-
-                        TextFormField(
+                        child: TextFormField(
                           style: TextStyle(color: Colors.white),
                           keyboardType: TextInputType.number,
                           decoration: InputDecoration(
                             hintText: 'Ticket Limits',
-                            hintStyle:getRegularStyle(color: ColorManager.kWhiteColor),
+                            hintStyle: getRegularStyle(
+                              color: ColorManager.kWhiteColor,
+                            ),
                             filled: true,
                             fillColor: Color(0xFF1E1E1E),
-                            prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kTicketsLimit),
+                            prefixIcon: CustomPrefixIcon(
+                              iconPath: ImageAssets.kTicketsLimit,
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(6),
                               borderSide: BorderSide.none,
@@ -102,20 +110,30 @@ class TicketTiersGetXWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 21.0),
-      color: ColorManager.kAppBlackColor,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Ticket Tiers",
-            style: getboldStyle(color: Colors.white, fontSize: 16),
-          ),
-          SizedBox(height: 12),
-          ...tiers.map(buildTier).toList(),
-        ],
-      ),
-    );
+    return Obx(() {
+
+      if (controller.isLoading.value) {
+        return const Center(
+          child: CircularProgressIndicator(),
+        );
+      }
+      final categories = controller.ticketCategories;
+
+      return Container(
+        padding: EdgeInsets.symmetric(horizontal: 21.0),
+        color: ColorManager.kAppBlackColor,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Ticket Tiers",
+              style: getboldStyle(color: Colors.white, fontSize: 16),
+            ),
+            SizedBox(height: 12),
+            ...categories.map(buildTier).toList(),
+          ],
+        ),
+      );
+    });
   }
 }
