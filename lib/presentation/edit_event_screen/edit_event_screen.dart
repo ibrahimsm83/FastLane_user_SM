@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../controller/edit_event_controller.dart';
 import '../../export_fastilne_user.dart';
+import '../create_event_screen/tickets_tires_with_getx_widget.dart';
 
 class EditEventScreen extends StatelessWidget {
   EditEventScreen({super.key});
@@ -315,6 +316,8 @@ class EditEventScreen extends StatelessWidget {
                     ),
                   );
                 }),
+
+                // TicketTiersGetXWidget(),
                 const SizedBox(height: 50),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 21),
@@ -328,6 +331,88 @@ class EditEventScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 50),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Text(
+                    "Ticket Tiers Edit",
+                    style: getboldStyle(color: Colors.white, fontSize: 16),
+                  ),
+                ),
+                SizedBox(height: 12),
+                Obx(() {
+
+                  return Column(
+                    children: List.generate(
+                      controller.tickets.length,
+                          (index) {
+print(controller.tickets.first.ticketId);
+                        final ticket = controller.tickets[index];
+
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+
+                          child: Container(
+                            padding: EdgeInsets.all(12),
+
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: ColorManager.primaryDark),
+                            ),
+
+                            child: Column(
+                              children: [
+
+                               Text(ticket.tierController.text,style: getboldStyle(color: ColorManager.primary),),
+                                // CustomeTextFormField(
+                                //   controller: ticket.tierController,
+                                //   hintText: "Ticket Tier",
+                                // ),
+
+                                SizedBox(height: 10),
+
+                                CustomeTextFormField(
+                                  hintText: "Set Pricing",
+                                  keyboardType:TextInputType.number,
+                                  prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPricing,),
+                                  controller:  ticket.priceController,
+                                ),
+
+                                SizedBox(height: 10),
+                                CustomeTextFormField(
+                                  hintText: "Ticket Limits",
+                                  keyboardType:TextInputType.number,
+                                  prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kTicketsLimit),
+                                  controller:  ticket.limitController,
+                                ),
+
+                                SizedBox(height: 10),
+                                CustomeTextFormField(
+                                  hintText: "Perks (comma separated)",
+                                  prefixIcon: CustomPrefixIcon(iconPath: ImageAssets.kPerks),
+                                   controller: ticket.perksController,
+                                ),
+
+                                SizedBox(height: 12),
+
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                                  child: CustomButton(
+
+                                    text: "Update Ticket",
+                                    onTap: () {
+                                      controller.updateSingleTicket(index);
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }),
+                SizedBox(height: 60),
               ],
             ),
           ),

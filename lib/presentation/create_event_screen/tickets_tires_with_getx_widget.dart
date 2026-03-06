@@ -9,7 +9,7 @@ class TicketTiersGetXWidget extends StatelessWidget {
 
   final CreateEventController controller = Get.put(CreateEventController());
 
-  final List<String> tiers = ["General", "VIP", "Early Bird"];
+  // final List<String> tiers = ["General", "VIP", "Early Bird"];
 
   Widget buildTier(TicketCategoryData category) {
     final String title = category.ticketCategory ?? "";

@@ -72,7 +72,6 @@ class EventResponse {
 
 class Ticket {
   int? id;
-  int? eventId;
   String? tier;
   String? price;
   int? limit;
@@ -83,7 +82,6 @@ class Ticket {
 
   Ticket({
     this.id,
-    this.eventId,
     this.tier,
     this.price,
     this.limit,
@@ -95,8 +93,7 @@ class Ticket {
 
   factory Ticket.fromJson(Map<String, dynamic> json) {
     return Ticket(
-      id: json['id'],
-      eventId: json['event_id'],
+      id: json['ticket_id'],
       tier: json['tier'],
       price: json['price'],
       limit: json['limit'],
@@ -110,7 +107,6 @@ class Ticket {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'event_id': eventId,
       'tier': tier,
       'price': price,
       'limit': limit,

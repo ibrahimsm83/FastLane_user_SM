@@ -7,6 +7,8 @@ import 'my_events_controller.dart';
 class EventDetailsController extends GetxController {
   final NetworkManagers networkManager = Get.find();
   final Rx<EventDetails> eventDetails = EventDetails.empty().obs;
+  List<Ticket>? tickets;
+
   // final RxString imageBaseUrl = ''.obs;
   final RxBool isLoading = true.obs;
 

@@ -1,3 +1,5 @@
+import 'event_create_model.dart';
+
 class EventDetails {
   int? id;
   String? name;
@@ -7,6 +9,7 @@ class EventDetails {
   List<String>? images;
   String? entryType;
   String? description;
+  List<Ticket>? tickets;
 
   EventDetails({
     this.id,
@@ -17,6 +20,8 @@ class EventDetails {
     this.images,
     this.entryType,
     this.description,
+    this.tickets,
+
   });
 
   // 🟢 Empty constructor
@@ -29,6 +34,7 @@ class EventDetails {
     images = [];
     entryType = '';
     description = '';
+    tickets = [];
   }
 
   factory EventDetails.fromJson(Map<String, dynamic> json) {
@@ -41,6 +47,9 @@ class EventDetails {
       images: (json['images'] as List?)?.map((e) => e.toString()).toList(),
       entryType: json['entry_type'],
       description: json['description'],
+      tickets: (json['tickets'] as List?)
+          ?.map((e) => Ticket.fromJson(e))
+          .toList(),
     );
   }
 
@@ -54,6 +63,7 @@ class EventDetails {
       'images': images,
       'entry_type': entryType,
       'description': description,
+      'tickets': tickets?.map((e) => e.toJson()).toList(),
     };
   }
 }

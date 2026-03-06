@@ -6,10 +6,38 @@ import 'package:intl/intl.dart';
 import 'package:dio/dio.dart' as dio;
 import '../export_fastilne_user.dart';
 
+
+class TicketEditModel {
+  int? ticketId;
+
+  TextEditingController tierController = TextEditingController();
+  TextEditingController priceController = TextEditingController();
+  TextEditingController limitController = TextEditingController();
+  TextEditingController perksController = TextEditingController();
+
+  TicketEditModel({
+    this.ticketId,
+    String? tier,
+    String? price,
+    int? limit,
+    List<String>? perks,
+  }) {
+    tierController.text = tier ?? "";
+    priceController.text = price ?? "";
+    limitController.text = limit?.toString() ?? "";
+    perksController.text = perks?.join(", ") ?? "";
+  }
+}
+
+
 class EditEventController extends GetxController {
   final NetworkManagers networkManager = Get.find();
   final EventDetailsController eventDetailsController = Get.find();
   final splashController = Get.find<SplashController>();
+
+  ///Ticket
+  RxList<TicketEditModel> tickets = <TicketEditModel>[].obs;
+
 
   // Form key for validation
   final formKey = GlobalKey<FormState>();
@@ -40,6 +68,7 @@ class EditEventController extends GetxController {
   void onInit() {
     super.onInit();
     _loadInitialImages();
+    loadTickets();   // 👈 yahan call kar do
     final event = eventDetailsController.eventDetails.value;
 
     eventNameController = TextEditingController(text: event.name);
@@ -78,6 +107,25 @@ class EditEventController extends GetxController {
     initialStartTimeValue = startTimeController.text;
     initialEndTimeValue = endTimeController.text;
   }
+
+  void loadTickets() {
+    final apiTickets = eventDetailsController.eventDetails.value.tickets ?? [];
+    tickets.clear();
+    for (var t in apiTickets) {
+
+      tickets.add(
+        TicketEditModel(
+          ticketId: t.id,
+          tier: t.tier,
+          price: t.price,
+          limit: t.limit,
+          perks: t.perks,
+        ),
+      );
+    }
+  }
+
+
 
   void toggleEditMode() {
     isEditMode.value = !isEditMode.value;
@@ -277,9 +325,6 @@ class EditEventController extends GetxController {
       }
 
       final formData = dio.FormData.fromMap(updateData);
-      print("------ibrahim---1----");
-      print(formData);
-      print("------ibrahim---2----");
       isLoading.value = true;
       final response = await networkManager.postRequest(
         'event/event_update/${event.id}',
@@ -334,6 +379,66 @@ class EditEventController extends GetxController {
       return null;
     }
   }
+
+  ///Update Tickets Method
+  Future<void> updateSingleTicket(int index) async {
+
+    final ticket = tickets[index];
+
+    final perksList = ticket.perksController.text
+        .split(",")
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+
+    final Map<String, dynamic> queryParams = {
+      "tier": ticket.tierController.text.trim(),
+      "price": ticket.priceController.text.trim(),
+      "limit": ticket.limitController.text.trim(),
+    };
+    for (int i = 0; i < perksList.length; i++) {
+      queryParams["perks[$i]"] = perksList[i];
+    }
+
+    try {
+
+      isLoading.value = true;
+
+      final response = await networkManager.putRequest(
+        "event/ticket/${ticket.ticketId}/update",
+        query: queryParams,
+      );
+
+      if (response.data['status'] == 1) {
+Get.back();
+ eventDetailsController.fetchEventDetails(eventDetailsController.eventDetails.value.id??0);
+
+
+
+        Get.snackbar(
+          "Success",
+          "Ticket updated successfully",
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+
+      } else {
+
+        GetToast.show("Error", responce: response.data['message']);
+
+      }
+
+    } catch (e) {
+
+      GetToast.show("Error", responce: e.toString());
+
+    } finally {
+
+      isLoading.value = false;
+
+    }
+  }
+
 
   @override
   void onClose() {
