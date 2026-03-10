@@ -62,7 +62,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
       if (!isScanned) {
         isScanned = true;
         controller.pauseCamera();
-        log('✅ QR Code: ${scanData.code}');
+        // log('✅ QR Code: ${scanData.code}');
         Get.back(result: scanData.code); // return scanned result to HomeScreen
       }
     });

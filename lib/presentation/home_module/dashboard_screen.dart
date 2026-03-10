@@ -21,7 +21,6 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-
   AppInfoModel? _appInfo;
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -204,33 +203,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ),
                       ]
-                  // 🔥🔥 NEW CONDITION FOR NOTIFICATION TAB (index = 3)
+                      // 🔥🔥 NEW CONDITION FOR NOTIFICATION TAB (index = 3)
                       : homeController.currentIndex.value == 3
                       ? [
-                    /// Get NotificationController
-                    GetBuilder<NotificationController>(
-                      init: NotificationController(),
-                      builder: (notifyController) {
-                        return Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: ColorManager.kHintTextColor,
-                              shape: BoxShape.circle,
-                            ),
-                            child: IconButton(
-                              iconSize: 22,
-                              icon: Icon(Icons.refresh, color: Colors.white),
-                              // 🔥 API CALL
-                              onPressed: () {
-                                notifyController.fetchNotificationList();
-                              },
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ]
+                        /// Get NotificationController
+                        GetBuilder<NotificationController>(
+                          init: NotificationController(),
+                          builder: (notifyController) {
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: ColorManager.kHintTextColor,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: IconButton(
+                                  iconSize: 22,
+                                  icon: Icon(
+                                    Icons.refresh,
+                                    color: Colors.white,
+                                  ),
+                                  // 🔥 API CALL
+                                  onPressed: () {
+                                    notifyController.fetchNotificationList();
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ]
                       : [],
             ),
           ),
@@ -238,7 +240,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
         extendBody: true,
 
-    /// 👇 Floating Action Button for Barcode Scanner
+        /// 👇 Floating Action Button for Barcode Scanner
         floatingActionButton: FloatingActionButton(
           backgroundColor: ColorManager.primary,
           child: const Icon(Icons.qr_code_scanner, color: Colors.white),
@@ -246,12 +248,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
             final result = await Get.to(() => const QRScannerScreen());
 
             if (result != null && result.toString().isNotEmpty) {
+              print("ibrahim qr code is :");
               final url = result.toString();
+              Uri uri = Uri.parse(url);
+              String? purchaseId = uri.queryParameters['ticket_purchase'];
+
+              if (purchaseId != null) {
+                // API call
+               await homeController.ticketStatusUpdate(context, int.parse(purchaseId));
+              }
 
               // 👇 Check valid URL
               if (Uri.tryParse(url)?.hasAbsolutePath ?? false) {
                 // Open In-App WebView instead of system browser
-                Get.to(() => InAppWebViewScreen(url: url, title: "Ticket View"));
+                Get.to(
+                  () => InAppWebViewScreen(url: url, title: "Ticket View"),
+                );
               } else {
                 Get.snackbar(
                   'Invalid QR',
@@ -264,9 +276,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             }
           },
         ),
-
-
-
 
         body: SafeArea(
           child: Column(
@@ -287,7 +296,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     MyEventsScreen(imageBaseUrl: _appInfo?.appImageUrl ?? ''),
                     MyProfileScreen(appInfo: _appInfo ?? AppInfoModel.empty()),
                     // FavoritesScreen(),MyProfileScreen
-                    NotificationScreen(imageBaseUrl: _appInfo?.appImageUrl??'',),
+                    NotificationScreen(
+                      imageBaseUrl: _appInfo?.appImageUrl ?? '',
+                    ),
                   ],
                 ),
               ),
@@ -317,7 +328,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           child: Obx(
-            ()=> BottomNavigationBar(
+            () => BottomNavigationBar(
               type: BottomNavigationBarType.fixed,
               currentIndex: homeController.currentIndex.value,
               backgroundColor: Colors.transparent,

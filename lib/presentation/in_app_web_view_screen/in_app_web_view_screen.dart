@@ -58,7 +58,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
             },
 
             child: const Text(
-              'Mark Attended',
+              'Go Back',
               style: TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),

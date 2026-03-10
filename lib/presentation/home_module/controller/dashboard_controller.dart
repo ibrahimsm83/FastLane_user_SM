@@ -25,6 +25,43 @@ class HomeController extends GetxController {
     changeTab(1);
   }
 
+  Future<void> ticketStatusUpdate(BuildContext context,int purchaseId) async {
+    try {
+      // API call
+      final response = await _networkManager.putRequest(
+        'event/ticket_status_update/${purchaseId}', // <-- API endpoint
+        withAuth: true, // Auth required if token check hoti hai
+      );
+
+      if (response.data['status'] == 1) {
+        // SharedPreferences clear
+        GetToast.show("Success", responce: response);
+        showDialog(
+          context: context,
+          builder: (_) => CustomConfirmationDialog(
+            icon: ImageAssets.kCheckIcon,
+            title: 'Mark Attendance!',
+            message: 'Attendance mark successfully done.',
+            primaryButtonText: 'Ok',
+            onPrimaryPressed: ()async  {
+              Get.back();
+              Get.back();
+              // Get.find<MyEventsController>().fetchMyEventsList();
+              // Optionally log out the user or redirect to login screen
+              // Get.offAllNamed(AppRoutes.kDashboardScreen);
+            },
+          ),
+        );
+
+      } else {
+        GetToast.show("Error", responce: response);
+      }
+    } catch (e) {
+      GetToast.show("Error", e: e);
+    }
+  }
+
+
   Future<void> logout() async {
     try {
       final response = await _networkManager.getRequest(
